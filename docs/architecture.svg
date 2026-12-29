@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" role="img" aria-labelledby="t d" font-family="'Readex Pro','Segoe UI',system-ui,sans-serif">
+  <title id="t">Zubda in production</title>
+  <desc id="d">Web and iOS apps talk to an API. The API stores jobs and results in Postgres. A worker takes each job through a fallback chain of services, a quality check, translation and summary by a language model, and an evidence check, then saves the result. Uploaded audio waits in object storage. Everything reports to monitoring.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#54707f"/></marker>
+    <style>
+      .box{fill:#fff;stroke:#b9cbd4;stroke-width:1.5}
+      .step{fill:#dfeaef}
+      .h{font-size:17px;font-weight:600;fill:#062b3b}
+      .p{font-size:14px;fill:#3d5866}
+      .l{font-size:13px;fill:#3d5866}
+      .f{fill:none;stroke:#54707f;stroke-width:1.6}
+    </style>
+  </defs>
+  <rect width="1200" height="590" fill="#f2f7f9"/>
+
+  <!-- apps -->
+  <rect class="box" x="30" y="60" width="170" height="92"/>
+  <text class="h" x="46" y="92">Web app</text>
+  <text class="h" x="46" y="117">iOS app</text>
+  <text class="p" x="46" y="139">Arabic, English</text>
+
+  <!-- api -->
+  <rect class="box" x="310" y="60" width="200" height="92"/>
+  <text class="h" x="326" y="92">API</text>
+  <text class="p" x="326" y="115">Sign-in, usage limits,</text>
+  <text class="p" x="326" y="135">live progress</text>
+
+  <!-- postgres -->
+  <rect class="box" x="310" y="250" width="200" height="132"/>
+  <text class="h" x="326" y="282">Postgres</text>
+  <text class="p" x="326" y="306">Job queue with retries</text>
+  <text class="p" x="326" y="326">Cache of texts and results</text>
+  <text class="p" x="326" y="346">Health of each route</text>
+  <text class="p" x="326" y="366">Backed up daily</text>
+
+  <!-- worker -->
+  <rect class="box" x="620" y="60" width="230" height="322"/>
+  <text class="h" x="636" y="92">Worker</text>
+  <text class="p" x="710" y="92">8 videos at a time</text>
+  <rect class="step" x="636" y="108" width="198" height="62"/>
+  <text class="h" x="648" y="134" font-size="15">Get the words</text>
+  <text class="l" x="648" y="155">First route that works</text>
+  <rect class="step" x="636" y="178" width="198" height="56"/>
+  <text class="h" x="648" y="201" font-size="15">Check the text</text>
+  <text class="l" x="648" y="221">Speech? Right language?</text>
+  <rect class="step" x="636" y="242" width="198" height="56"/>
+  <text class="h" x="648" y="265" style="font-size:16px">Translate, summarise</text>
+  <text class="l" x="648" y="285">In parallel parts</text>
+  <rect class="step" x="636" y="306" width="198" height="60" style="fill:#f7dd5e"/>
+  <text class="h" x="648" y="330" font-size="15">Check the evidence</text>
+  <text class="l" x="648" y="351" style="fill:#062b3b">Every point needs its quote</text>
+
+  <!-- services -->
+  <text class="l" x="960" y="50">Tried in this order</text>
+  <g>
+    <rect class="box" x="960" y="60" width="210" height="38"/><text class="p" x="976" y="84">1  Supadata captions</text>
+    <rect class="box" x="960" y="106" width="210" height="38"/><text class="p" x="976" y="130">2  ScrapeCreators captions</text>
+    <rect class="box" x="960" y="152" width="210" height="38"/><text class="p" x="976" y="176">3  Gemini, reads the link</text>
+    <rect class="box" x="960" y="198" width="210" height="38"/><text class="p" x="976" y="222">4  Cohere, hears the audio</text>
+  </g>
+  <rect class="box" x="960" y="262" width="210" height="38"/><text class="p" x="976" y="286">Claude</text>
+
+  <!-- storage -->
+  <rect class="box" x="310" y="430" width="540" height="58"/>
+  <text class="h" x="326" y="455">Object storage</text>
+  <text class="p" x="326" y="476">Audio that creators upload themselves. Deleted after 24 hours.</text>
+
+  <!-- monitoring -->
+  <rect x="30" y="520" width="1140" height="44" fill="#062b3b"/>
+  <text x="46" y="547" font-size="15" font-weight="600" fill="#f2f7f9">Monitoring</text>
+  <text x="146" y="547" font-size="14" fill="#c5d8e0">Success, time and cost of every route. Points dropped by the evidence check. 20 test videos a day, half of them Arabic.</text>
+
+  <!-- flows -->
+  <path class="f" d="M200 92H302" marker-end="url(#a)"/>
+  <text class="l" x="212" y="81">Link, language</text>
+  <path class="f" d="M310 126H208" marker-end="url(#a)"/>
+  <text class="l" x="212" y="146">Progress, result</text>
+
+  <path class="f" d="M380 152V242" marker-end="url(#a)"/>
+  <text class="l" x="322" y="202">New job</text>
+  <path class="f" d="M440 250V160" marker-end="url(#a)"/>
+  <text class="l" x="450" y="202">Saved result</text>
+
+  <path class="f" d="M510 290H565V139H628" marker-end="url(#a)"/>
+  <text class="l" x="516" y="128">Next job</text>
+  <path class="f" d="M636 336H518" marker-end="url(#a)"/>
+  <text class="l" x="546" y="356">Result</text>
+
+  <path class="f" d="M834 139H905V79H952" marker-end="url(#a)"/>
+  <path class="f" d="M905 125H952" marker-end="url(#a)"/>
+  <path class="f" d="M905 139V171H952" marker-end="url(#a)"/>
+  <path class="f" d="M905 171V217H952" marker-end="url(#a)"/>
+  <path class="f" d="M834 281H952" marker-start="url(#a)" marker-end="url(#a)"/>
+
+  <path class="f" d="M115 152V459H302" marker-end="url(#a)"/>
+  <text class="l" x="125" y="449">Uploads</text>
+  <path class="f" d="M850 459H1186V217H1178" marker-end="url(#a)"/>
+</svg>
