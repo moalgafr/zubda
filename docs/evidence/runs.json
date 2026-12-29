@@ -1,0 +1,800 @@
+{
+ "arj7oStGLkU:ar": {
+  "id": "arj7oStGLkU",
+  "asked": "ar",
+  "what": "English talk, captions by people",
+  "without": "",
+  "when": "2026-12-30 00:45",
+  "title": "Inside the Mind of a Master Procrastinator | Tim Urban | TED",
+  "minutes": 14.1,
+  "outcome": "ok",
+  "spoken": "en",
+  "source": "captions",
+  "route": "captions",
+  "detail": "human captions",
+  "flags": [],
+  "attempts": [
+   {
+    "route": "captions",
+    "status": "ok",
+    "ms": 2089
+   }
+  ],
+  "words": 2246,
+  "passages": 47,
+  "translation": {
+   "status": "done",
+   "engine": "human captions + OPUS-MT (on this device)"
+  },
+  "summary": {
+   "mode": "extractive",
+   "engine": "LexRank (on this device)",
+   "points": 5,
+   "evidence": {
+    "extract": 5
+   },
+   "dropped": 0
+  },
+  "seconds": {
+   "look_up": 1.2,
+   "transcript": 2.1,
+   "translation": 0.2,
+   "summary": 5.4,
+   "total": 8.9
+  },
+  "cost_usd": 0,
+  "hosted_estimate_usd": 0.0574,
+  "cached_ms": 5
+ },
+ "lgyPlO5ydSU:en": {
+  "id": "lgyPlO5ydSU",
+  "asked": "en",
+  "what": "Arabic talk, captions by people",
+  "without": "",
+  "when": "2026-12-30 00:45",
+  "title": "كل أحد يموت بس مو كل أحد يعيش | Abdulrahman Al-Marri | TEDxYU Khobar",
+  "minutes": 9.0,
+  "outcome": "ok",
+  "spoken": "ar",
+  "source": "captions",
+  "route": "captions",
+  "detail": "human captions",
+  "flags": [],
+  "attempts": [
+   {
+    "route": "captions",
+    "status": "ok",
+    "ms": 1551
+   }
+  ],
+  "words": 1081,
+  "passages": 31,
+  "translation": {
+   "status": "done",
+   "engine": "OPUS-MT (on this device)"
+  },
+  "summary": {
+   "mode": "extractive",
+   "engine": "LexRank (on this device)",
+   "points": 5,
+   "evidence": {
+    "extract": 5
+   },
+   "dropped": 0
+  },
+  "seconds": {
+   "look_up": 0.9,
+   "transcript": 1.6,
+   "translation": 21.2,
+   "summary": 4.3,
+   "total": 27.9
+  },
+  "cost_usd": 0,
+  "hosted_estimate_usd": 0.1172,
+  "cached_ms": 2
+ },
+ "foBHMKhSHu4:en": {
+  "id": "foBHMKhSHu4",
+  "asked": "en",
+  "what": "Arabic talk, automatic captions only",
+  "without": "",
+  "when": "2026-12-30 00:46",
+  "title": "اسمِع العالَم صوتك | Abdullah Alalawi | TEDxKAU",
+  "minutes": 18.0,
+  "outcome": "ok",
+  "spoken": "ar",
+  "source": "captions",
+  "route": "captions",
+  "detail": "automatic captions",
+  "flags": [
+   "arabic_auto"
+  ],
+  "attempts": [
+   {
+    "route": "captions",
+    "status": "ok",
+    "ms": 1652
+   }
+  ],
+  "words": 1768,
+  "passages": 63,
+  "translation": {
+   "status": "done",
+   "engine": "OPUS-MT (on this device)"
+  },
+  "summary": {
+   "mode": "extractive",
+   "engine": "LexRank (on this device)",
+   "points": 6,
+   "evidence": {
+    "extract": 6
+   },
+   "dropped": 0
+  },
+  "seconds": {
+   "look_up": 0.7,
+   "transcript": 1.7,
+   "translation": 30.3,
+   "summary": 1.9,
+   "total": 34.6
+  },
+  "cost_usd": 0,
+  "hosted_estimate_usd": 0.1698,
+  "cached_ms": 3
+ },
+ "jGwO_UgTS7I:ar": {
+  "id": "jGwO_UgTS7I",
+  "asked": "ar",
+  "what": "English lecture over an hour, captions by people",
+  "without": "",
+  "when": "2026-12-30 00:46",
+  "title": "Stanford CS229: Machine Learning Lecture 1 - Andrew Ng (Autumn 2018)",
+  "minutes": 75.3,
+  "outcome": "ok",
+  "spoken": "en",
+  "source": "captions",
+  "route": "captions",
+  "detail": "human captions",
+  "flags": [],
+  "attempts": [
+   {
+    "route": "captions",
+    "status": "ok",
+    "ms": 1987
+   }
+  ],
+  "words": 12762,
+  "passages": 242,
+  "translation": {
+   "status": "done",
+   "engine": "OPUS-MT (on this device)"
+  },
+  "summary": {
+   "mode": "extractive",
+   "engine": "LexRank (on this device)",
+   "points": 8,
+   "evidence": {
+    "extract": 8
+   },
+   "dropped": 0
+  },
+  "seconds": {
+   "look_up": 1.2,
+   "transcript": 2.0,
+   "translation": 209.0,
+   "summary": 6.7,
+   "total": 218.9
+  },
+  "cost_usd": 0,
+  "hosted_estimate_usd": 0.8874,
+  "cached_ms": 15
+ },
+ "6GI89f8TuCc:ar": {
+  "id": "6GI89f8TuCc",
+  "asked": "ar",
+  "what": "Arabic podcast over an hour, captions by people",
+  "without": "",
+  "when": "2026-12-30 00:50",
+  "title": "أيش حل التشتت وقلة التركيز | بودكاست فنجان",
+  "minutes": 74.9,
+  "outcome": "ok",
+  "spoken": "ar",
+  "source": "captions",
+  "route": "captions",
+  "detail": "human captions",
+  "flags": [],
+  "attempts": [
+   {
+    "route": "captions",
+    "status": "ok",
+    "ms": 1918
+   }
+  ],
+  "words": 7146,
+  "passages": 228,
+  "translation": {
+   "status": "not_needed",
+   "engine": ""
+  },
+  "summary": {
+   "mode": "extractive",
+   "engine": "LexRank (on this device)",
+   "points": 7,
+   "evidence": {
+    "extract": 7
+   },
+   "dropped": 0
+  },
+  "seconds": {
+   "look_up": 1.1,
+   "transcript": 1.9,
+   "translation": 0.0,
+   "summary": 0.1,
+   "total": 3.1
+  },
+  "cost_usd": 0,
+  "hosted_estimate_usd": 0.129,
+  "cached_ms": 5
+ },
+ "Dgj9fQYbCZY:en": {
+  "id": "Dgj9fQYbCZY",
+  "asked": "en",
+  "what": "Arabic talk in Egyptian dialect, no captions",
+  "without": "",
+  "when": "2026-12-30 01:01",
+  "title": "انهض! واترك الكسل | Aliaa Essameldin | TEDxYouth@AlDafna",
+  "minutes": 12.6,
+  "outcome": "ok",
+  "spoken": "ar",
+  "source": "speech_recognition",
+  "route": "local",
+  "detail": "cohere-transcribe-2.0-nano (int8)",
+  "flags": [],
+  "attempts": [
+   {
+    "route": "captions",
+    "status": "skipped",
+    "code": "NO_CAPTIONS"
+   },
+   {
+    "route": "ytdlp",
+    "status": "skipped",
+    "code": "NO_CAPTIONS"
+   },
+   {
+    "route": "supadata",
+    "status": "skipped",
+    "code": "NO_CAPTIONS"
+   },
+   {
+    "route": "cohere",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "groq",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "gemini",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "local",
+    "status": "ok",
+    "ms": 305508
+   }
+  ],
+  "words": 1806,
+  "passages": 41,
+  "translation": {
+   "status": "done",
+   "engine": "OPUS-MT (on this device)"
+  },
+  "summary": {
+   "mode": "extractive",
+   "engine": "LexRank (on this device)",
+   "points": 5,
+   "evidence": {
+    "extract": 5
+   },
+   "dropped": 0
+  },
+  "seconds": {
+   "look_up": 0.9,
+   "transcript": 305.5,
+   "translation": 42.9,
+   "summary": 9.2,
+   "total": 358.5
+  },
+  "cost_usd": 0,
+  "hosted_estimate_usd": 0.1792,
+  "cached_ms": 3
+ },
+ "now2Yu5WduU:ar": {
+  "id": "now2Yu5WduU",
+  "asked": "ar",
+  "what": "Arabic talk, no captions, answered in Arabic",
+  "without": "",
+  "when": "2026-12-30 01:07",
+  "title": "The Diary Of a Stressed Student: Hesham Selim at TEDxYouth@Alexandria",
+  "minutes": 7.5,
+  "outcome": "ok",
+  "spoken": "ar",
+  "source": "speech_recognition",
+  "route": "local",
+  "detail": "cohere-transcribe-2.0-nano (int8)",
+  "flags": [],
+  "attempts": [
+   {
+    "route": "captions",
+    "status": "skipped",
+    "code": "NO_CAPTIONS"
+   },
+   {
+    "route": "ytdlp",
+    "status": "skipped",
+    "code": "NO_CAPTIONS"
+   },
+   {
+    "route": "supadata",
+    "status": "skipped",
+    "code": "NO_CAPTIONS"
+   },
+   {
+    "route": "cohere",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "groq",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "gemini",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "local",
+    "status": "ok",
+    "ms": 175373
+   }
+  ],
+  "words": 1005,
+  "passages": 25,
+  "translation": {
+   "status": "not_needed",
+   "engine": ""
+  },
+  "summary": {
+   "mode": "extractive",
+   "engine": "LexRank (on this device)",
+   "points": 5,
+   "evidence": {
+    "extract": 5
+   },
+   "dropped": 0
+  },
+  "seconds": {
+   "look_up": 0.8,
+   "transcript": 175.4,
+   "translation": 0.0,
+   "summary": 0.0,
+   "total": 176.2
+  },
+  "cost_usd": 0,
+  "hosted_estimate_usd": 0.0587,
+  "cached_ms": 1
+ },
+ "vw8WxcIoixY:en": {
+  "id": "vw8WxcIoixY",
+  "asked": "en",
+  "what": "Rain, no speech",
+  "without": "",
+  "when": "2026-12-30 01:10",
+  "title": "5 Minutes of Rain and Thunderstorm Sounds For Focus, Relaxing and Sleep ⛈️ Epidemic ASMR",
+  "minutes": 5.0,
+  "outcome": "NO_SPEECH",
+  "seconds": {
+   "total": 13.3
+  },
+  "attempts": [
+   {
+    "route": "captions",
+    "status": "skipped",
+    "code": "NO_CAPTIONS"
+   },
+   {
+    "route": "ytdlp",
+    "status": "skipped",
+    "code": "NO_CAPTIONS"
+   },
+   {
+    "route": "supadata",
+    "status": "skipped",
+    "code": "NO_CAPTIONS"
+   },
+   {
+    "route": "cohere",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "groq",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "gemini",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "local",
+    "status": "failed",
+    "code": "NO_SPEECH",
+    "ms": 12386
+   }
+  ]
+ },
+ "yZIXLfi8CZQ:en": {
+  "id": "yZIXLfi8CZQ",
+  "asked": "en",
+  "what": "Private",
+  "without": "",
+  "when": "2026-12-30 01:10",
+  "outcome": "VIDEO_PRIVATE",
+  "seconds": {
+   "total": 0.5
+  },
+  "attempts": []
+ },
+ "6SJNVb0GnPI:en": {
+  "id": "6SJNVb0GnPI",
+  "asked": "en",
+  "what": "Removed",
+  "without": "",
+  "when": "2026-12-30 01:10",
+  "outcome": "VIDEO_REMOVED",
+  "seconds": {
+   "total": 0.4
+  },
+  "attempts": []
+ },
+ "HtVdAasjOgU:en": {
+  "id": "HtVdAasjOgU",
+  "asked": "en",
+  "what": "Age-restricted",
+  "without": "",
+  "when": "2026-12-30 01:10",
+  "outcome": "AGE_RESTRICTED",
+  "seconds": {
+   "total": 0.6
+  },
+  "attempts": []
+ },
+ "Q39EVAstoRM:en": {
+  "id": "Q39EVAstoRM",
+  "asked": "en",
+  "what": "Does not exist",
+  "without": "",
+  "when": "2026-12-30 01:10",
+  "outcome": "VIDEO_NOT_FOUND",
+  "seconds": {
+   "total": 0.3
+  },
+  "attempts": []
+ },
+ "arj7oStGLkU:ar:refused": {
+  "id": "arj7oStGLkU",
+  "asked": "ar",
+  "what": "English talk, captions by people",
+  "without": "",
+  "when": "2026-12-30 01:12",
+  "title": "Inside the Mind of a Master Procrastinator | Tim Urban | TED",
+  "minutes": 14.1,
+  "outcome": "ok",
+  "spoken": "en",
+  "source": "speech_recognition",
+  "route": "local",
+  "detail": "cohere-transcribe-2.0-nano (int8)",
+  "flags": [],
+  "attempts": [
+   {
+    "route": "captions",
+    "status": "failed",
+    "code": "BLOCKED",
+    "ms": 2504
+   },
+   {
+    "route": "ytdlp",
+    "status": "skipped",
+    "code": "SAME_UPSTREAM"
+   },
+   {
+    "route": "supadata",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "cohere",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "groq",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "gemini",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "local",
+    "status": "ok",
+    "ms": 226988
+   }
+  ],
+  "words": 2258,
+  "passages": 51,
+  "translation": {
+   "status": "done",
+   "engine": "OPUS-MT (on this device)"
+  },
+  "summary": {
+   "mode": "extractive",
+   "engine": "LexRank (on this device)",
+   "points": 5,
+   "evidence": {
+    "extract": 5
+   },
+   "dropped": 0
+  },
+  "seconds": {
+   "look_up": 1.2,
+   "transcript": 229.5,
+   "translation": 36.7,
+   "summary": 6.5,
+   "total": 274.0
+  },
+  "cost_usd": 0,
+  "hosted_estimate_usd": 0.207,
+  "cached_ms": 3
+ },
+ "r_Yrf3KmgdU:en": {
+  "id": "r_Yrf3KmgdU",
+  "asked": "en",
+  "what": "Arabic news report, no captions",
+  "without": "",
+  "when": "2026-12-30 01:26",
+  "title": "نشرة الرابعة | \"كاوست\" السعودية تنجح في رسم أدق صورة ثلاثية الأبعاد لكورونا",
+  "minutes": 3.3,
+  "outcome": "ok",
+  "spoken": "ar",
+  "source": "speech_recognition",
+  "route": "local",
+  "detail": "cohere-transcribe-2.0-nano (int8)",
+  "flags": [],
+  "attempts": [
+   {
+    "route": "captions",
+    "status": "skipped",
+    "code": "NO_CAPTIONS"
+   },
+   {
+    "route": "ytdlp",
+    "status": "skipped",
+    "code": "NO_CAPTIONS"
+   },
+   {
+    "route": "supadata",
+    "status": "skipped",
+    "code": "NO_CAPTIONS"
+   },
+   {
+    "route": "cohere",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "groq",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "gemini",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "local",
+    "status": "ok",
+    "ms": 87979
+   }
+  ],
+  "words": 259,
+  "passages": 11,
+  "translation": {
+   "status": "done",
+   "engine": "OPUS-MT (on this device)"
+  },
+  "summary": {
+   "mode": "extractive",
+   "engine": "LexRank (on this device)",
+   "points": 4,
+   "evidence": {
+    "extract": 4
+   },
+   "dropped": 0
+  },
+  "seconds": {
+   "look_up": 1.0,
+   "transcript": 88.0,
+   "translation": 5.7,
+   "summary": 8.3,
+   "total": 102.9
+  },
+  "cost_usd": 0,
+  "hosted_estimate_usd": 0.0613,
+  "cached_ms": 1
+ },
+ "dh0pJdgY6Lc:ar": {
+  "id": "dh0pJdgY6Lc",
+  "asked": "ar",
+  "what": "English talk, no captions",
+  "without": "",
+  "when": "2026-12-30 01:19",
+  "title": "2014 Three Minute Thesis winning presentation by Emily Johnston",
+  "minutes": 3.3,
+  "outcome": "ok",
+  "spoken": "en",
+  "source": "speech_recognition",
+  "route": "local",
+  "detail": "cohere-transcribe-2.0-nano (int8)",
+  "flags": [],
+  "attempts": [
+   {
+    "route": "captions",
+    "status": "skipped",
+    "code": "NO_CAPTIONS"
+   },
+   {
+    "route": "ytdlp",
+    "status": "skipped",
+    "code": "NO_CAPTIONS"
+   },
+   {
+    "route": "supadata",
+    "status": "skipped",
+    "code": "NO_CAPTIONS"
+   },
+   {
+    "route": "cohere",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "groq",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "gemini",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "local",
+    "status": "ok",
+    "ms": 95371
+   }
+  ],
+  "words": 575,
+  "passages": 11,
+  "translation": {
+   "status": "done",
+   "engine": "OPUS-MT (on this device)"
+  },
+  "summary": {
+   "mode": "extractive",
+   "engine": "LexRank (on this device)",
+   "points": 4,
+   "evidence": {
+    "extract": 4
+   },
+   "dropped": 0
+  },
+  "seconds": {
+   "look_up": 0.9,
+   "transcript": 95.4,
+   "translation": 9.6,
+   "summary": 6.4,
+   "total": 112.4
+  },
+  "cost_usd": 0,
+  "hosted_estimate_usd": 0.0824,
+  "cached_ms": 1
+ },
+ "jGwO_UgTS7I:en:captions,ytdlp,supadata": {
+  "id": "jGwO_UgTS7I",
+  "asked": "en",
+  "what": "The same lecture, caption routes switched off",
+  "without": "captions,ytdlp,supadata",
+  "when": "2026-12-30 01:28",
+  "title": "Stanford CS229: Machine Learning Lecture 1 - Andrew Ng (Autumn 2018)",
+  "minutes": 75.3,
+  "outcome": "ok",
+  "spoken": "en",
+  "source": "speech_recognition",
+  "route": "local",
+  "detail": "cohere-transcribe-2.0-nano (int8)",
+  "flags": [],
+  "attempts": [
+   {
+    "route": "captions",
+    "status": "skipped",
+    "code": "DISABLED"
+   },
+   {
+    "route": "ytdlp",
+    "status": "skipped",
+    "code": "DISABLED"
+   },
+   {
+    "route": "supadata",
+    "status": "skipped",
+    "code": "DISABLED"
+   },
+   {
+    "route": "cohere",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "groq",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "gemini",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "local",
+    "status": "ok",
+    "ms": 1195067
+   }
+  ],
+  "words": 11812,
+  "passages": 259,
+  "translation": {
+   "status": "not_needed",
+   "engine": ""
+  },
+  "summary": {
+   "mode": "extractive",
+   "engine": "LexRank (on this device)",
+   "points": 8,
+   "evidence": {
+    "extract": 8
+   },
+   "dropped": 0
+  },
+  "seconds": {
+   "look_up": 1.1,
+   "transcript": 1195.1,
+   "translation": 0.0,
+   "summary": 0.5,
+   "total": 1196.8
+  },
+  "cost_usd": 0,
+  "hosted_estimate_usd": 0.232
+ }
+}

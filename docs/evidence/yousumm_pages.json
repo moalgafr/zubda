@@ -1,0 +1,138 @@
+{
+ "what": "Aggregate statistics from public summary pages on yousumm.com. No page addresses, titles or user data are kept.",
+ "how": "The site's robots.txt allows crawling and its sitemap lists every public summary. About 22 pages were drawn at random for each month and the JSON embedded in each page was read.",
+ "collected": "2026-12-29",
+ "pages_in_sitemap": 113307,
+ "pages_sampled": 478,
+ "months": [
+  "2024-11",
+  "2026-08"
+ ],
+ "extraction_method": {
+  "youtube": {
+   "pages": 387,
+   "first_month": "2025-01",
+   "last_month": "2026-08",
+   "pages_with_caption_tracks": 387,
+   "median_seconds": {
+    "list_tracks": 2.4,
+    "fetch_track": 2.9,
+    "insights": 13.7,
+    "format_text": 19.1
+   }
+  },
+  "not recorded (before Feb 2025)": {
+   "pages": 54,
+   "first_month": "2024-11",
+   "last_month": "2025-01",
+   "pages_with_caption_tracks": 54,
+   "median_seconds": {
+    "list_tracks": 1.8,
+    "fetch_track": 2.7,
+    "insights": 11.9,
+    "format_text": 40.4
+   }
+  },
+  "supabase": {
+   "pages": 35,
+   "first_month": "2025-02",
+   "last_month": "2026-08",
+   "pages_with_caption_tracks": 35,
+   "median_seconds": {
+    "list_tracks": 0,
+    "fetch_track": null,
+    "insights": 15.0,
+    "format_text": 21.8
+   }
+  },
+  "deepgram": {
+   "pages": 2,
+   "first_month": "2025-03",
+   "last_month": "2025-03",
+   "pages_with_caption_tracks": 0,
+   "median_seconds": {
+    "list_tracks": null,
+    "fetch_track": 27.6,
+    "insights": 12.7,
+    "format_text": null
+   }
+  }
+ },
+ "by_video_length": {
+  "under 10 min": {
+   "pages": 106,
+   "median_insights": 5.0,
+   "median_seconds_insights": 9.3,
+   "median_seconds_format_text": 5.6
+  },
+  "10-30 min": {
+   "pages": 197,
+   "median_insights": 7,
+   "median_seconds_insights": 13.4,
+   "median_seconds_format_text": 15.9
+  },
+  "30-60 min": {
+   "pages": 90,
+   "median_insights": 9.5,
+   "median_seconds_insights": 15.9,
+   "median_seconds_format_text": 33.6
+  },
+  "1-2 h": {
+   "pages": 62,
+   "median_insights": 15.5,
+   "median_seconds_insights": 15.2,
+   "median_seconds_format_text": 40.1
+  },
+  "over 2 h": {
+   "pages": 23,
+   "median_insights": 40,
+   "median_seconds_insights": 34.0,
+   "median_seconds_format_text": 53.7
+  }
+ },
+ "first_caption_track": {
+  "automatic": 396,
+  "human": 80,
+  "none": 2
+ },
+ "human_and_automatic_in_same_language": {
+  "pages": 36,
+  "human_listed_first": 36
+ },
+ "source_languages": {
+  "en": 317,
+  "es": 29,
+  "ar": 23,
+  "ru": 17,
+  "ko": 14,
+  "fr": 12,
+  "de": 12,
+  "it": 7,
+  "ja": 7,
+  "th": 7
+ },
+ "arabic_sources": {
+  "pages": 23,
+  "automatic": 20,
+  "human": 3,
+  "speech_recognition": 0
+ },
+ "seconds_all_stages": {
+  "median": 44.6,
+  "p90": 127.1
+ },
+ "formatted_to_raw_length_ratio": 1.0,
+ "video_minutes": {
+  "median": 20.5,
+  "mean_capped_at_4_h": 35.9,
+  "p90": 78.7,
+  "share_over_60_min": 0.178,
+  "share_over_4_h": 0.015
+ },
+ "characters_per_minute": {
+  "en": 907,
+  "ar": 600
+ },
+ "share_reusing_a_saved_transcript": 0.083,
+ "caveat": "Only finished summaries are public, so failures and private use cannot be seen here."
+}

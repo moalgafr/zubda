@@ -1,0 +1,57 @@
+{
+ "lgyPlO5ydSU": {
+  "spoken": "ar",
+  "human_words": 1070,
+  "youtube_automatic": {
+   "wer": 18.6,
+   "words": 1102,
+   "wrong": 131,
+   "missing": 18,
+   "extra": 50
+  },
+  "cohere-transcribe-2.0-nano (int8)": {
+   "wer": 16.3,
+   "words": 1107,
+   "wrong": 121,
+   "missing": 8,
+   "extra": 45,
+   "seconds": 232.4
+  }
+ },
+ "pQSzrbIet8Q": {
+  "spoken": "ar",
+  "human_words": 1787,
+  "youtube_automatic": {
+   "wer": 29.0,
+   "words": 1832,
+   "wrong": 362,
+   "missing": 56,
+   "extra": 101
+  },
+  "cohere-transcribe-2.0-nano (int8)": {
+   "wer": 29.9,
+   "words": 1812,
+   "wrong": 371,
+   "missing": 69,
+   "extra": 94,
+   "seconds": 310.4
+  }
+ },
+ "jGwO_UgTS7I": {
+  "spoken": "en",
+  "human_words": 13127,
+  "cohere-transcribe-2.0-nano (int8)": {
+   "wer": 16.1,
+   "words": 12139,
+   "wrong": 729,
+   "missing": 1183,
+   "extra": 195,
+   "wer_without_ums": 11.8,
+   "seconds_off": {
+    "half_within": 0.5,
+    "95%_within": 1.9
+   },
+   "seconds": 1195.1
+  }
+ }
+}
