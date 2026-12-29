@@ -1,0 +1,273 @@
+import itertools
+import json
+
+import httpx
+import numpy as np
+import pytest
+import respx
+from conftest import make_video
+from zubda.audio import SR, AudioFile, chunks, encode_ogg, group, quiet_cut
+from zubda.errors import SourceError, VideoError
+from zubda.models import CaptionTrack
+from zubda.sources import Context
+from zubda.sources.captions import choose, human_target, parse_json3
+from zubda.sources.gemini_url import GeminiUrl, read_interaction, seconds
+from zubda.sources.hosted_asr import CohereASR, GroqASR
+from zubda.sources.supadata import URL as SUPADATA
+from zubda.sources.supadata import Supadata
+
+
+def tracks(*spec):
+    return [CaptionTrack(lang=s.rstrip("*"), auto=s.endswith("*")) for s in spec]
+
+
+def pick(spec, target="en", **video):
+    t = choose(tracks(*spec), make_video(**video), target)
+    return t and t.lang + ("*" if t.auto else "")
+
+
+def test_human_captions_in_the_spoken_language_win():
+    assert pick(["fr", "en*", "en-US"], spoken="en") == "en-US"
+
+
+def test_auto_captions_of_the_original_audio_beat_those_of_a_dub():
+    assert pick(["ar*", "bn*", "en*", "hi*"], target="ar", spoken="en") == "en*"
+
+
+def test_arabic_title_settles_an_ambiguous_language():
+    assert pick(["en", "ar"], spoken=None, title="كيف تتعلم البرمجة") == "ar"
+
+
+def test_no_tracks():
+    assert choose([], make_video(), "en") is None
+
+
+def test_human_translation_is_preferred_over_machine_translation():
+    all_ = tracks("en", "ar", "fr")
+    assert human_target(all_, all_[0], "ar").lang == "ar"
+    assert human_target(tracks("en", "ar*"), all_[0], "ar") is None
+    assert human_target(all_, all_[0], "en") is None
+
+
+def test_json3_drops_scroll_events_and_trims_overlap():
+    body = {
+        "events": [
+            {"tStartMs": 0, "dDurationMs": 5000, "segs": [{"utf8": "hello "}, {"utf8": "there"}]},
+            {"tStartMs": 2000, "dDurationMs": 100, "aAppend": 1, "segs": [{"utf8": "\n"}]},
+            {"tStartMs": 2500, "dDurationMs": 4000, "segs": [{"utf8": "general"}]},
+            {"tStartMs": 9000},
+        ]
+    }
+    cues = parse_json3(json.dumps(body))
+    assert [(c.start, c.end, c.text) for c in cues] == [
+        (0, 2.5, "hello there"),
+        (2.5, 6.5, "general"),
+    ]
+
+
+def test_empty_caption_file_means_blocked():
+    with pytest.raises(SourceError) as e:
+        parse_json3("")
+    assert e.value.code == "BLOCKED"
+
+
+# --- Supadata -------------------------------------------------------------------------
+
+
+@pytest.fixture
+async def ctx(settings):
+    from pydantic import SecretStr
+
+    for name in ("supadata", "cohere", "groq", "gemini"):
+        setattr(settings, f"{name}_api_key", SecretStr("test-value"))
+    async with httpx.AsyncClient() as http:
+        video = make_video()
+        yield Context(
+            video=video, target="ar", settings=settings, http=http, audio=AudioFile(video, settings)
+        )
+
+
+CONTENT = {
+    "lang": "en",
+    "content": [{"text": "hi there", "offset": 1500, "duration": 2000, "lang": "en"}],
+}
+
+
+@respx.mock
+async def test_supadata_direct_answer(ctx):
+    route = respx.get(url__startswith=SUPADATA).respond(json=CONTENT)
+    t = await Supadata().fetch(ctx)
+    assert (t.cues[0].start, t.cues[0].end, t.origin) == (1.5, 3.5, "third_party_api")
+    assert t.auto  # YouTube's own track list says the only English track is automatic
+    assert route.calls[0].request.url.params["mode"] == "native"
+    assert ctx.costs[0].usd > 0
+
+
+@respx.mock
+async def test_supadata_long_video_is_polled(ctx):
+    source = Supadata()
+    source.poll_every = 0
+    respx.get(f"{SUPADATA}/job-1").mock(
+        side_effect=[
+            httpx.Response(200, json={"status": "active"}),
+            httpx.Response(200, json={"status": "completed"} | CONTENT),
+        ]
+    )
+    respx.get(SUPADATA).respond(202, json={"jobId": "job-1"})
+    assert (await source.fetch(ctx)).cues[0].text == "hi there"
+
+
+@respx.mock
+@pytest.mark.parametrize(
+    ("status", "code"),
+    [(206, "NO_CAPTIONS"), (401, "AUTH"), (402, "QUOTA"), (429, "QUOTA"), (500, "UPSTREAM")],
+)
+async def test_supadata_errors(ctx, status, code):
+    respx.get(url__startswith=SUPADATA).respond(status)
+    with pytest.raises(SourceError) as e:
+        await Supadata().fetch(ctx)
+    assert e.value.code == code
+    assert ctx.costs == []
+
+
+# --- Audio ------------------------------------------------------------------------------
+
+
+def tone(seconds, level=8000):
+    t = np.arange(int(seconds * SR)) / SR
+    return (np.sin(2 * np.pi * 220 * t) * level).astype(np.int16)
+
+
+def test_long_audio_is_cut_in_silence():
+    audio = np.concatenate([tone(9), np.zeros(SR, np.int16), tone(12)])
+    cut = quiet_cut(audio, 11 * SR)
+    assert 9 * SR <= cut <= 10 * SR
+    spans = chunks(audio, 10)
+    assert spans[0][0] == 0
+    assert spans[-1][1] == len(audio)
+    assert all(a[1] == b[0] for a, b in itertools.pairwise(spans))
+
+
+def test_speech_segments_are_joined_up_to_a_limit():
+    spans = [(i * 3 * SR, (i * 3 + 2) * SR + SR // 2) for i in range(12)]
+    grouped = group(spans)
+    assert all((b - a) / SR <= 20 for a, b in grouped)
+    assert len(grouped) < len(spans)
+
+
+def test_encoded_audio_is_small_and_valid():
+    data = encode_ogg(tone(30))
+    assert data[:4] == b"OggS"
+    assert len(data) < 200_000
+
+
+# --- Hosted speech ------------------------------------------------------------------------
+
+
+def with_audio(ctx, seconds=30, speech=True):
+    samples = tone(seconds)
+    ctx.audio._samples = samples
+    ctx.audio._speech = [(0, len(samples))] if speech else []
+    return ctx
+
+
+@respx.mock
+async def test_no_voice_means_no_request_and_no_charge(ctx):
+    """A speech model given silence may invent words, so it is never given silence."""
+    route = respx.post(CohereASR.url)
+    with pytest.raises(VideoError) as e:
+        await CohereASR().fetch(with_audio(ctx, speech=False))
+    assert e.value.code == "NO_SPEECH"
+    assert not route.called
+    assert ctx.costs == []
+
+
+@respx.mock
+async def test_cohere_words_become_captions(ctx):
+    words = [
+        {"word": "Hello", "start": 0.5, "end": 0.9},
+        {"word": "there.", "start": 1.0, "end": 1.4},
+        {"word": "Next", "start": 1.6, "end": 1.9},
+        {"word": "bit", "start": 2.0, "end": 2.2},
+        {"word": "later", "start": 9.0, "end": 9.4},
+    ]
+    respx.post(CohereASR.url).respond(json={"text": "x", "language": "en", "words": words})
+    t = await CohereASR().fetch(with_audio(ctx))
+    assert [c.text for c in t.cues] == ["Hello there.", "Next bit", "later"]
+    assert t.timing == "word"
+    assert ctx.costs[0].usd == pytest.approx(0.09 * 30 / 3600, abs=1e-6)
+
+
+@respx.mock
+async def test_whisper_segments_it_doubts_itself_are_dropped(ctx):
+    segments = [
+        {"start": 0, "end": 4, "text": " Real speech.", "no_speech_prob": 0.01, "avg_logprob": -0.2},
+        {"start": 4, "end": 8, "text": " Made up.", "no_speech_prob": 0.9, "avg_logprob": -1.4},
+        {"start": 8, "end": 9, "text": " na na na", "compression_ratio": 5.1},
+    ]  # fmt: skip
+    respx.post(GroqASR.url).respond(json={"language": "English", "segments": segments})
+    t = await GroqASR().fetch(with_audio(ctx))
+    assert [c.text for c in t.cues] == ["Real speech."]
+
+
+@respx.mock
+async def test_long_audio_is_sent_in_parts_with_correct_times(ctx):
+    segment = {"start": 1, "end": 3, "text": "part"}
+    route = respx.post(GroqASR.url).respond(json={"language": "English", "segments": [segment]})
+    t = await GroqASR().fetch(with_audio(ctx, seconds=1500))
+    assert route.call_count == len(t.cues) >= 2
+    assert t.cues[1].start > 550
+
+
+@respx.mock
+async def test_one_failed_part_fails_the_route_with_its_reason(ctx):
+    respx.post(GroqASR.url).respond(429, headers={"retry-after": "7"})
+    with pytest.raises(SourceError) as e:
+        await GroqASR().fetch(with_audio(ctx, seconds=1500))
+    assert (e.value.code, e.value.retry_after) == ("QUOTA", 7)
+
+
+# --- Gemini ---------------------------------------------------------------------------------
+
+
+def interaction(lines, status="completed"):
+    text = json.dumps({"language": "ar", "lines": lines})
+    return {
+        "status": status,
+        "steps": [
+            {"type": "thought"},
+            {"type": "model_output", "content": [{"type": "text", "text": text}]},
+        ],
+        "usage": {"total_input_tokens": 100, "total_output_tokens": 20, "total_thought_tokens": 5},
+    }
+
+
+def test_gemini_times_are_placed_on_the_videos_clock():
+    lines = [{"start": "00:05", "text": "أ"}, {"start": "01:10", "text": "ب"}]
+    cues, lang, usage = read_interaction(interaction(lines), 1200, 2400)
+    assert [c.start for c in cues] == [1205, 1270]
+    assert (lang, usage.input, usage.output) == ("ar", 100, 25)
+    absolute = [{"start": "20:05", "text": "أ"}, {"start": "21:10", "text": "ب"}]
+    assert [c.start for c in read_interaction(interaction(absolute), 1200, 2400)[0]] == [1205, 1270]
+
+
+def test_gemini_bad_answers():
+    for data in (interaction([], "failed"), {"status": "completed", "steps": []}):
+        with pytest.raises(SourceError):
+            read_interaction(data, 0, 60)
+
+
+def test_gemini_stamps():
+    assert (seconds("01:05"), seconds("1:01:05"), seconds("soon")) == (65, 3665, None)
+
+
+@respx.mock
+async def test_gemini_is_asked_for_audio_only(ctx):
+    route = respx.post(url__startswith="https://generativelanguage").respond(
+        json=interaction([{"start": "00:01", "text": "hello"}])
+    )
+    t = await GeminiUrl().fetch(ctx)
+    sent = json.loads(route.calls[0].request.content)
+    assert sent["input"][0]["processing"]["content_layers"] == ["audio"]
+    assert sent["input"][0]["uri"] == ctx.video.url
+    assert t.origin == "speech_recognition"
