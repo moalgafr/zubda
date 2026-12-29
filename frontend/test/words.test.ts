@@ -1,0 +1,42 @@
+import { describe, expect, it } from "vitest";
+import { clock, direction, format, modelName, note } from "../src/words";
+
+describe("wording", () => {
+  it("writes positions like a video player", () => {
+    expect([5, 755, 4520.9].map(clock)).toEqual(["0:05", "12:35", "1:15:20"]);
+  });
+  it("writes durations in the largest useful units", () => {
+    const { span } = format("en");
+    expect([9, 3_240, 59_949, 59_999, 339_200, 4_500_000].map(span)).toEqual([
+      "9 ms",
+      "3.2 s",
+      "59.9 s",
+      "1 min 0 s",
+      "5 min 39 s",
+      "1 h 15 min",
+    ]);
+  });
+  it("keeps small sums apart", () => {
+    const { usd } = format("ar");
+    expect([0, 0.0004, 0.0567, 1.5, 860.6, 12_345].map(usd)).toEqual(["$0", "$0.0004", "$0.057", "$1.50", "$861", "$12,345"]);
+  });
+  it("translates the server's progress notes", () => {
+    expect(note("Fetching the audio", "ar")).toBe("جلب الصوت");
+    expect(note("about 3 min left", "ar")).toBe("بقي نحو 3 د");
+    expect(note("Translated 4 of 9 parts", "ar")).toBe("4 من 9");
+    expect(note("Fetching the audio", "en")).toBe("Fetching the audio");
+  });
+  it("shows nothing rather than a phrase it cannot translate", () => {
+    expect(note("Something new", "ar")).toBe("");
+  });
+  it("names models the way their makers do", () => {
+    expect(["claude-opus-5-6", "gemini-3.5-flash-lite", "OPUS-MT"].map(modelName)).toEqual([
+      "Claude Opus 5.6",
+      "Gemini 3.5 Flash Lite",
+      "OPUS-MT",
+    ]);
+  });
+  it("knows which languages run right to left", () => {
+    expect(["ar", "ur", "en", "fr", "arz"].map(direction)).toEqual(["rtl", "rtl", "ltr", "ltr", "ltr"]);
+  });
+});

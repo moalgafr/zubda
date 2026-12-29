@@ -1,0 +1,209 @@
+/** One video being processed: everything the server has told us so far. */
+
+import { useCallback, useEffect, useReducer, useRef } from "react";
+import * as api from "./api";
+import type { Ask, Attempt, Cue, Failure, Lang, Passage, Result, Summary, TranscriptMeta, Translation, Video } from "./api";
+
+export interface Progress {
+  step: string;
+  done: number | null;
+  note: string;
+}
+
+export interface RunState {
+  phase: "idle" | "running" | "done" | "failed";
+  ask: Ask | null;
+  job: string | null;
+  video: Video | null;
+  attempts: Attempt[];
+  /** Latest word from each stage. Translation and summary can run side by side. */
+  progress: Record<string, Progress>;
+  /** Text as it is recognised, before the final passages exist. */
+  heard: Cue[];
+  transcript: TranscriptMeta | null;
+  passages: Passage[];
+  translation: Translation | null;
+  summary: Summary | null;
+  result: Result | null;
+  failure: Failure | null;
+}
+
+export const IDLE: RunState = {
+  phase: "idle",
+  ask: null,
+  job: null,
+  video: null,
+  attempts: [],
+  progress: {},
+  heard: [],
+  transcript: null,
+  passages: [],
+  translation: null,
+  summary: null,
+  result: null,
+  failure: null,
+};
+
+export type Event =
+  | { event: "begin"; data: Ask }
+  | { event: "job"; data: string }
+  | { event: "reset"; data: null }
+  | { event: "video"; data: Video }
+  | { event: "attempt"; data: Attempt }
+  | { event: "progress"; data: Progress }
+  | { event: "partial"; data: { cues: Cue[] } }
+  | { event: "transcript"; data: TranscriptMeta & { passages: Passage[] } }
+  | { event: "lines"; data: { lines: Record<string, string> } }
+  | { event: "translation"; data: Translation }
+  | { event: "summary"; data: Summary }
+  | { event: "result"; data: Result }
+  | { event: "failed"; data: Failure };
+
+export const SERVER_EVENTS = [
+  "video",
+  "attempt",
+  "progress",
+  "partial",
+  "transcript",
+  "lines",
+  "translation",
+  "summary",
+  "result",
+  "failed",
+] as const;
+
+export function reduce(s: RunState, e: Event): RunState {
+  switch (e.event) {
+    case "begin":
+      return { ...IDLE, phase: "running", ask: e.data };
+    case "reset":
+      return IDLE;
+    case "job":
+      return { ...s, job: e.data };
+    case "video":
+      return { ...s, video: e.data };
+    case "attempt": {
+      // "running" is replaced by the outcome of the same route.
+      const i = s.attempts.findIndex((a) => a.route === e.data.route);
+      const attempts = i < 0 ? [...s.attempts, e.data] : s.attempts.with(i, e.data);
+      // A route that failed halfway leaves nothing behind.
+      return { ...s, attempts, heard: e.data.status === "running" ? [] : s.heard };
+    }
+    case "progress":
+      return { ...s, progress: { ...s.progress, [e.data.step]: e.data } };
+    case "partial":
+      return { ...s, heard: [...s.heard, ...e.data.cues].sort((a, b) => a.start - b.start) };
+    case "transcript": {
+      const { passages, ...transcript } = e.data;
+      return { ...s, transcript, passages, heard: [] };
+    }
+    case "lines":
+      return {
+        ...s,
+        passages: s.passages.map((p) => (p.i in e.data.lines ? { ...p, translation: e.data.lines[p.i] } : p)),
+      };
+    case "translation":
+      return { ...s, translation: e.data };
+    case "summary":
+      return { ...s, summary: e.data };
+    case "result": {
+      const r = e.data;
+      return {
+        ...s,
+        phase: "done",
+        job: null,
+        video: r.video,
+        attempts: r.run.attempts,
+        progress: {},
+        heard: [],
+        transcript: r.transcript,
+        passages: r.passages,
+        translation: r.translation,
+        summary: r.summary,
+        result: r,
+      };
+    }
+    case "failed":
+      return e.data.code === "CANCELLED" ? IDLE : { ...s, phase: "failed", job: null, failure: e.data };
+  }
+}
+
+export function useRun() {
+  const [state, dispatch] = useReducer(reduce, IDLE);
+  const stream = useRef<EventSource | null>(null);
+  const turn = useRef(0);
+
+  const close = useCallback(() => {
+    stream.current?.close();
+    stream.current = null;
+  }, []);
+  useEffect(() => close, [close]);
+
+  const begin = useCallback(
+    async (ask: Ask) => {
+      close();
+      const mine = ++turn.current;
+      dispatch({ event: "begin", data: ask });
+      try {
+        const started = await api.start(ask);
+        if (mine !== turn.current) return;
+        if (started.status === "done") {
+          dispatch({ event: "result", data: started.result });
+          return;
+        }
+        dispatch({ event: "job", data: started.id });
+        const es = new EventSource(`/api/jobs/${started.id}/events`);
+        stream.current = es;
+        for (const name of SERVER_EVENTS) {
+          es.addEventListener(name, (m) => {
+            dispatch({ event: name, data: JSON.parse((m as MessageEvent).data) } as Event);
+            if (name === "result" || name === "failed") close();
+          });
+        }
+        // The browser reconnects by itself and the server replays what was missed. If the
+        // job is gone (the server restarted), say so instead of retrying forever.
+        es.onerror = () => {
+          if (es.readyState !== EventSource.CLOSED) return;
+          close();
+          api.system().then(
+            () => dispatch({ event: "failed", data: LOST }),
+            (e) => dispatch({ event: "failed", data: (e as api.Refused).failure }),
+          );
+        };
+      } catch (e) {
+        if (mine === turn.current) {
+          dispatch({ event: "failed", data: e instanceof api.Refused ? e.failure : LOST });
+        }
+      }
+    },
+    [close],
+  );
+
+  /** Opens a finished result. Does nothing if this video hasn't been processed. */
+  const show = useCallback(async (id: string, lang: Lang) => {
+    const mine = ++turn.current;
+    const found = await api.result(id, lang).catch(() => null);
+    if (!found || mine !== turn.current) return;
+    dispatch({ event: "begin", data: { url: id, lang } });
+    dispatch({ event: "result", data: found });
+  }, []);
+
+  const reset = useCallback(() => {
+    turn.current++;
+    close();
+    if (state.job) void api.cancel(state.job).catch(() => {});
+    dispatch({ event: "reset", data: null });
+  }, [close, state.job]);
+
+  return { state, begin, show, reset };
+}
+
+const LOST: Failure = {
+  code: "LOST",
+  detail: "",
+  title: { en: "The connection to this run was lost", ar: "انقطع الاتصال بهذه المعالجة" },
+  help: {
+    en: "The server restarted while it was working. Start the video again.",
+    ar: "أُعيد تشغيل الخادم أثناء العمل. ابدأ الفيديو من جديد.",
+  },
+};
