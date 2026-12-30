@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { KeyPoint, Lang, Summary } from "./api";
 import { Icon } from "./icons";
-import { clock, direction, modelName, useWords } from "./words";
+import { clock, direction, useWords } from "./words";
 
 function asText(s: Summary, title: string): string {
   const points = s.points.map((p) => `${clock(p.start)}  ${p.title}${p.detail ? `\n${p.detail}` : ""}`);
@@ -15,7 +15,7 @@ export function Gist({
   spoken,
   chosen,
   onChoose,
-  writer,
+  canWrite,
   onWrite,
 }: {
   summary: Summary;
@@ -24,8 +24,8 @@ export function Gist({
   spoken: string;
   chosen: KeyPoint | null;
   onChoose: (p: KeyPoint) => void;
-  /** A language model that could replace a summary made without one. */
-  writer: string | null;
+  /** Whether a language model could replace a summary made without one. */
+  canWrite: boolean;
   onWrite: () => void;
 }) {
   const { w, ui } = useWords();
@@ -71,15 +71,15 @@ export function Gist({
         )}
         {summary.failed?.map((f) => <p key={f.engine}>{w.modelFailed(f.label, f.code)}</p>)}
         {summary.mode === "written" ? (
-          <p>{w.written(modelName(summary.engine))}</p>
+          <p>{w.written}</p>
         ) : (
           <p>
-            {w.extractive} {!writer && !summary.failed?.length && w.addKey}
+            {w.extractive} {!canWrite && !summary.failed?.length && w.addKey}
           </p>
         )}
-        {writer && summary.mode === "extractive" && (
+        {canWrite && summary.mode === "extractive" && (
           <button type="button" className="quiet" onClick={onWrite}>
-            {w.writeWith(writer)}
+            {w.writeWithAi}
           </button>
         )}
         {summary.dropped > 0 && <p>{w.dropped(summary.dropped)}</p>}

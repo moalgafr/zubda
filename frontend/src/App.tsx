@@ -184,7 +184,7 @@ function Page({ theme, onTheme, onUi }: { theme: string; onTheme: () => void; on
     [run.passages, run.heard],
   );
   const step = run.progress.transcript;
-  const model = server.system?.engines.find((e) => !e.unavailable);
+  const hasModel = !!server.system?.engines.some((e) => !e.unavailable);
   const stops = server.system ? routesFor(server.system, run) : [];
 
   return (
@@ -270,7 +270,7 @@ function Page({ theme, onTheme, onUi }: { theme: string; onTheme: () => void; on
                 spoken={run.transcript?.lang ?? "en"}
                 chosen={chosen}
                 onChoose={choose}
-                writer={(run.result && !run.result.simulated && model?.label) || null}
+                canWrite={hasModel && !!run.result && !run.result.simulated}
                 onWrite={() => run.ask && start({ url: run.ask.url, lang: run.ask.lang, rewrite: true })}
               />
             ) : (

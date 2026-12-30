@@ -114,10 +114,10 @@ const en = {
   gist: "The gist",
   copy: "Copy the gist",
   copied: "Copied",
-  written: (model: string) => `Written by ${model}. Every point quotes what was said.`,
+  written: "Written by an AI model. Every point quotes what was said.",
   extractive: "These are the speaker's own sentences, chosen on this computer.",
   addKey: "Add a language-model key to get a written summary.",
-  writeWith: (model: string) => `Have ${model} write it`,
+  writeWithAi: "Write it with AI",
   modelFailed: (model: string, code: string) =>
     `${model} was asked for a summary but ${
       { AUTH: "rejected the key", QUOTA: "its limit or credit is used up", UPSTREAM: "could not be reached" }[code] ??
@@ -265,10 +265,10 @@ const ar: Words = {
   gist: "الزبدة",
   copy: "نسخ الزبدة",
   copied: "نُسخت",
-  written: (model) => `كتبها ${model}. كل نقطة تقتبس ما قيل فعلًا.`,
+  written: "كتبها نموذج ذكاء اصطناعي. كل نقطة تقتبس ما قيل فعلًا.",
   extractive: "هذه جمل المتحدث نفسه، اختيرت على هذا الجهاز.",
   addKey: "أضف مفتاح نموذج لغوي لتحصل على ملخص مكتوب.",
-  writeWith: (model) => `اطلب من ${model} كتابته`,
+  writeWithAi: "اكتبه بالذكاء الاصطناعي",
   modelFailed: (model, code) =>
     `طُلب الملخص من ${model}، لكن ${
       { AUTH: "المفتاح مرفوض", QUOTA: "الرصيد أو الحد المسموح نفد", UPSTREAM: "الوصول إليه تعذّر" }[code] ??
