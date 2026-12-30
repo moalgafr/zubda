@@ -1,6 +1,6 @@
 """List prices, and the arithmetic that turns usage into dollars.
 
-Checked on 2026-12-29. Every figure's source and plan are in docs/PROVIDERS.md. Costs are
+Checked on 2026-12-29 and 30. Every figure's source and plan are in docs/PROVIDERS.md. Costs are
 *list* prices for the usage a run really had: on a free tier the bill is lower, never higher.
 """
 
@@ -38,6 +38,8 @@ TOKENS: dict[str, TokenPrice] = {
 
 #: US dollars per hour of audio.
 AUDIO: dict[str, float] = {
+    # Pay-as-you-go through OpenRouter. Cohere's own endpoint, which we call, has free test
+    # keys and no public price per hour.
     "cohere-transcribe-2.0": 0.09,
     "cohere-transcribe-2.0-nano": 0.03,
     "whisper-large-v3-turbo": 0.04,

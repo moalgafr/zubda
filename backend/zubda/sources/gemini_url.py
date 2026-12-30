@@ -16,9 +16,10 @@ import httpx
 
 from ..costs import Usage, token_cost
 from ..errors import SourceError
+from ..hosted import post
 from ..models import Cue, Transcript, Video
 from ..text import base_lang, clean, guess_lang
-from .base import Context, Source, all_or_nothing, raise_for_status
+from .base import PATIENCE, Context, Source, all_or_nothing, raise_for_status
 
 URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 WINDOW = 1200  # 20 minutes per request keeps the answer inside the output limit
@@ -122,8 +123,10 @@ class GeminiUrl(Source):
             "generation_config": {"max_output_tokens": 65536, "thinking_level": "low"},
         }
         try:
-            r = await ctx.http.post(
+            r = await post(
+                ctx.http,
                 URL,
+                patience=PATIENCE,
                 json=body,
                 headers={"x-goog-api-key": ctx.settings.key("gemini")},
                 timeout=300,

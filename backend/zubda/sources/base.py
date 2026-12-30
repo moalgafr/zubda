@@ -12,6 +12,7 @@ import httpx
 from ..audio import AUDIO, AudioFile
 from ..config import Settings
 from ..errors import SourceError
+from ..hosted import wrong_key
 from ..models import CostItem, Cue, Lang, Origin, Transcript, Video
 
 #: (fraction done, or None when unknown; what is happening)
@@ -31,6 +32,10 @@ class Context:
     #: Called with cues as they are recognised, so the transcript can grow on screen.
     partial: Callable[[list[Cue]], None] = lambda _: None
     costs: list[CostItem] = field(default_factory=list)
+
+
+#: Seconds a speech route may spend waiting on one request before the next route has its turn.
+PATIENCE = 100.0
 
 
 class Source(ABC):
@@ -74,7 +79,7 @@ def raise_for_status(r: httpx.Response, provider: str) -> None:
     if r.status_code < 400:
         return
     detail = f"{provider} HTTP {r.status_code}"
-    if r.status_code in (401, 403, 498):
+    if wrong_key(r):
         raise SourceError("AUTH", detail)
     if r.status_code in (402, 429):
         retry = r.headers.get("retry-after", "")

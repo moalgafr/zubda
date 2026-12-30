@@ -79,8 +79,11 @@ class Supadata(Source):
             r = await ctx.http.get(url, headers=headers, params=params, timeout=60)
         except httpx.HTTPError as e:
             raise SourceError("UPSTREAM", type(e).__name__) from e
-        if r.status_code == 206:  # documented as "transcript-unavailable"
+        if r.status_code == 206:  # documented as "transcript-unavailable", and charged for
+            ctx.costs.append(supadata_cost())
             raise SourceError("NO_CAPTIONS")
+        if r.status_code == 403:  # about this video, not about our key: a bad key is a 401
+            raise SourceError("UNSUPPORTED", "Supadata: this video is restricted")
         if r.status_code == 404:
             raise VideoError("VIDEO_NOT_FOUND", "Supadata 404")
         raise_for_status(r, "Supadata")

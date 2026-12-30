@@ -129,6 +129,18 @@ def store():
     s.close()
 
 
+@pytest.fixture
+def naps(monkeypatch):
+    """How long the code chose to wait, without the waiting."""
+    slept = []
+
+    async def nap(seconds):
+        slept.append(seconds)
+
+    monkeypatch.setattr("zubda.hosted.asyncio.sleep", nap)
+    return slept
+
+
 @pytest.fixture(autouse=True)
 def no_network(request, monkeypatch):
     """A mock that silently misses must fail the test, not call the real service."""

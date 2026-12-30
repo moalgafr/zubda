@@ -66,12 +66,14 @@ class Claude(LLM):
         usage = Usage()
         for _ in range(2):  # an answer that breaks the schema is rare; asking again helps
             r = await self._send(task, system, user, schema)
-            u = r.usage
-            usage += Usage(
-                input=u.input_tokens + (u.cache_creation_input_tokens or 0),
-                output=u.output_tokens,
-                cached=u.cache_read_input_tokens or 0,
-            )
+            # When another Claude model had to step in, both attempts are paid for, but the
+            # totals at the top only cover the last one.
+            for u in r.usage.iterations or [r.usage]:
+                usage += Usage(
+                    input=u.input_tokens + (u.cache_creation_input_tokens or 0),
+                    output=u.output_tokens,
+                    cached=u.cache_read_input_tokens or 0,
+                )
             # Look at why it stopped before reading what it said: a refusal or a cut-off
             # answer must never be mistaken for a summary.
             if r.stop_reason not in ("end_turn", "schema_enforcement_failed"):
@@ -111,6 +113,9 @@ class Claude(LLM):
         except (anthropic.RateLimitError, anthropic.PaymentRequiredError) as e:
             raise LLMError("QUOTA", "Claude rate limit or credit reached") from e
         except anthropic.APIStatusError as e:
+            # A spending limit the owner set themselves comes back as 400, named only in words.
+            if e.status_code == 400 and "API usage limits" in str(e):
+                raise LLMError("QUOTA", "Claude spending limit reached") from e
             raise LLMError("UPSTREAM", f"Claude HTTP {e.status_code}") from e
         except anthropic.APIConnectionError as e:
             raise LLMError("UPSTREAM", "Claude could not be reached") from e

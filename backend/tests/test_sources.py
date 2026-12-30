@@ -123,15 +123,22 @@ async def test_supadata_long_video_is_polled(ctx):
 
 @respx.mock
 @pytest.mark.parametrize(
-    ("status", "code"),
-    [(206, "NO_CAPTIONS"), (401, "AUTH"), (402, "QUOTA"), (429, "QUOTA"), (500, "UPSTREAM")],
+    ("status", "code", "charges"),
+    [
+        (206, "NO_CAPTIONS", 1),
+        (401, "AUTH", 0),
+        (402, "QUOTA", 0),
+        (403, "UNSUPPORTED", 0),  # a restricted video must not switch the service off for others
+        (429, "QUOTA", 0),
+        (500, "UPSTREAM", 0),
+    ],
 )
-async def test_supadata_errors(ctx, status, code):
+async def test_supadata_errors(ctx, status, code, charges):
     respx.get(url__startswith=SUPADATA).respond(status)
     with pytest.raises(SourceError) as e:
         await Supadata().fetch(ctx)
     assert e.value.code == code
-    assert ctx.costs == []
+    assert len(ctx.costs) == charges
 
 
 # --- Audio ------------------------------------------------------------------------------
@@ -225,10 +232,20 @@ async def test_long_audio_is_sent_in_parts_with_correct_times(ctx):
 
 @respx.mock
 async def test_one_failed_part_fails_the_route_with_its_reason(ctx):
-    respx.post(GroqASR.url).respond(429, headers={"retry-after": "7"})
+    respx.post(GroqASR.url).respond(429, headers={"retry-after": "900"})
     with pytest.raises(SourceError) as e:
         await GroqASR().fetch(with_audio(ctx, seconds=1500))
-    assert (e.value.code, e.value.retry_after) == ("QUOTA", 7)
+    assert (e.value.code, e.value.retry_after) == ("QUOTA", 900)
+
+
+@respx.mock
+async def test_a_limit_per_minute_does_not_lose_the_parts_already_done(ctx, naps):
+    heard = httpx.Response(200, json={"segments": [{"start": 1, "end": 3, "text": "part"}]})
+    busy = httpx.Response(429, headers={"retry-after": "20"})
+    respx.post(GroqASR.url).mock(side_effect=[heard, busy, httpx.Response(503), heard, heard])
+    t = await GroqASR().fetch(with_audio(ctx, seconds=1500))
+    assert len(t.cues) == 3
+    assert sorted(naps) in ([3.0, 20.0], [6.0, 20.0])  # the pause grows if one part met both
 
 
 # --- On this computer -----------------------------------------------------------------------
@@ -315,6 +332,15 @@ def test_gemini_bad_answers():
 
 def test_gemini_stamps():
     assert (seconds("01:05"), seconds("1:01:05"), seconds("soon")) == (65, 3665, None)
+
+
+@respx.mock
+async def test_gemini_with_a_wrong_key(ctx):
+    no = [{"error": {"code": 400, "message": "API key not valid. Please pass a valid API key."}}]
+    respx.post(url__startswith="https://generativelanguage").respond(400, json=no)
+    with pytest.raises(SourceError) as e:
+        await GeminiUrl().fetch(ctx)
+    assert e.value.code == "AUTH"
 
 
 @respx.mock

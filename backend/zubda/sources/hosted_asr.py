@@ -13,9 +13,10 @@ import httpx
 from ..audio import SR, chunks, encode_ogg, group
 from ..costs import audio_cost
 from ..errors import SourceError, VideoError
+from ..hosted import post
 from ..models import Cue, Transcript, Video
 from ..text import SENTENCE_END, base_lang, clean, guess_lang, spread
-from .base import Context, Source, all_or_nothing, raise_for_status
+from .base import PATIENCE, Context, Source, all_or_nothing, raise_for_status
 
 CHUNK_SECONDS = 600
 PARALLEL = 3
@@ -84,8 +85,10 @@ class HostedASR(Source):
 
     async def _post(self, ctx: Context, body: bytes) -> dict:
         try:
-            r = await ctx.http.post(
+            r = await post(
+                ctx.http,
                 self.url,
+                patience=PATIENCE,
                 headers={"Authorization": f"Bearer {ctx.settings.key(self.key)}"},
                 data=self.form(ctx),
                 files={"file": ("audio.ogg", body, "audio/ogg")},

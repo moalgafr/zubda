@@ -6,9 +6,7 @@ Ollama or llama.cpp. Plain HTTP on purpose: one small request does not need anot
 
 from __future__ import annotations
 
-import asyncio
 import json
-import re
 from dataclasses import dataclass
 
 import httpx
@@ -17,10 +15,9 @@ from pydantic import ValidationError
 from ..config import Settings
 from ..costs import Usage
 from ..errors import LLMError
+from ..hosted import post, wrong_key
 from .base import LLM, Reply, T, Task, strict_schema
 
-#: Limits per minute clear within this many seconds. A longer wait means the day's quota is gone.
-MAX_WAIT = 65.0
 #: Seconds to spend waiting on one request before the next engine takes over.
 PATIENCE = 180.0
 
@@ -116,11 +113,11 @@ class OpenAICompatible(LLM):
             if self._server.longest:
                 body["max_tokens"] = self._server.longest
             r = await self._post(body)
-            if r.status_code in (400, 422) and self._json_schema:
+            if r.status_code in (400, 422) and self._json_schema and not wrong_key(r):
                 self._json_schema = False  # this server only knows plain JSON mode
                 continue
             if r.status_code >= 400:
-                raise LLMError(_code(r.status_code), f"{self.label} HTTP {r.status_code}")
+                raise LLMError(_code(r), f"{self.label} HTTP {r.status_code}")
             try:
                 data = r.json()
             except ValueError as e:
@@ -158,39 +155,23 @@ class OpenAICompatible(LLM):
         return {"type": "json_object"}
 
     async def _post(self, body: dict) -> httpx.Response:
-        waited, attempt = 0.0, 0
-        while True:
-            try:
-                r = await self._http.post(
-                    f"{self._server.url}/chat/completions",
-                    json=body,
-                    headers={"Authorization": f"Bearer {self._key}"},
-                    timeout=self._server.timeout,
-                )
-            except httpx.HTTPError as e:
-                raise LLMError("UPSTREAM", f"{self.label}: {type(e).__name__}") from e
-            if r.status_code not in (429, 500, 502, 503):
-                return r
-            # Never less than our own growing pause: Gemini can say "1s" when the day is used up.
-            wait = max(_asked_to_wait(r), 3.0 * 2**attempt)
-            broken = r.status_code != 429 and attempt == 2
-            if broken or wait > MAX_WAIT or waited + wait > PATIENCE:
-                return r
-            await asyncio.sleep(wait)
-            waited, attempt = waited + wait, attempt + 1
+        try:
+            return await post(
+                self._http,
+                f"{self._server.url}/chat/completions",
+                patience=PATIENCE,
+                json=body,
+                headers={"Authorization": f"Bearer {self._key}"},
+                timeout=self._server.timeout,
+            )
+        except httpx.HTTPError as e:
+            raise LLMError("UPSTREAM", f"{self.label}: {type(e).__name__}") from e
 
 
-def _asked_to_wait(r: httpx.Response) -> float:
-    """Seconds, from the header or, as Gemini does it, from the body. 0 if it doesn't say."""
-    hint = re.fullmatch(r"(\d+(?:\.\d+)?)", r.headers.get("retry-after", "").strip())
-    hint = hint or re.search(r'"retryDelay":\s*"(\d+(?:\.\d+)?)s"', r.text)
-    return float(hint[1]) if hint else 0.0
-
-
-def _code(status: int) -> str:
-    if status in (401, 403):
+def _code(r: httpx.Response) -> str:
+    if wrong_key(r):
         return "AUTH"
-    return "QUOTA" if status in (402, 429) else "UPSTREAM"
+    return "QUOTA" if r.status_code in (402, 429) else "UPSTREAM"
 
 
 def _brief(e: Exception) -> str:

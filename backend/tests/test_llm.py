@@ -97,16 +97,14 @@ async def test_compatible_errors(groq, status, code):
     assert e.value.code == code
 
 
-@pytest.fixture
-def naps(monkeypatch):
-    """How long the code chose to wait, without the waiting."""
-    slept = []
-
-    async def nap(seconds):
-        slept.append(seconds)
-
-    monkeypatch.setattr("zubda.llm.openai_compat.asyncio.sleep", nap)
-    return slept
+@respx.mock
+async def test_googles_way_of_refusing_a_key(groq):
+    """Seen live: 400, which elsewhere means that the server can't take a JSON schema."""
+    no = [{"error": {"code": 400, "message": "Please pass a valid API key"}}]
+    route = respx.post(GROQ).respond(400, json=no)
+    with pytest.raises(LLMError) as e:
+        await groq.ask("summary", "sys", "user", Answer)
+    assert (e.value.code, route.call_count) == ("AUTH", 1)
 
 
 @respx.mock
@@ -263,8 +261,20 @@ async def test_claude_answer_after_a_fallback_is_read_from_the_last_text(claude)
     }
     body["content"] = [{"type": "text", "text": '{"val'}, hop, *body["content"]]
     claude.answers = [(200, body)]
+    first = {
+        "type": "message",
+        "model": "claude-opus-5-6",
+        "input_tokens": 90,
+        "output_tokens": 7,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+    }
+    last = first | {"type": "fallback_message", "model": "claude-opus-4-8", "output_tokens": 40}
+    body["usage"]["iterations"] = [first, last]
+    claude.answers = [(200, body)]
     reply = await claude.ask("summary", "sys", "user", Answer)
     assert (reply.data.value, reply.model) == (5, "claude-opus-4-8")
+    assert (reply.usage.input, reply.usage.output) == (180, 47)  # both attempts are billed
 
 
 async def test_claude_answer_that_breaks_the_schema_is_asked_again(claude):
@@ -286,9 +296,23 @@ async def test_claude_does_not_wait_for_hours(claude, monkeypatch):
     assert len(claude.sent) == 1
 
 
-@pytest.mark.parametrize(("status", "code"), [(401, "AUTH"), (429, "QUOTA"), (529, "UPSTREAM")])
-async def test_claude_errors(claude, status, code):
-    claude.answers = [(status, {"type": "error", "error": {"type": "x", "message": "no"}})]
+OWN_LIMIT = (
+    "You have reached your specified API usage limits. You will regain access on 2027-01-01."
+)
+
+
+@pytest.mark.parametrize(
+    ("status", "says", "code"),
+    [
+        (400, "messages: field required", "UPSTREAM"),
+        (400, OWN_LIMIT, "QUOTA"),
+        (401, "no", "AUTH"),
+        (429, "no", "QUOTA"),
+        (529, "no", "UPSTREAM"),
+    ],
+)
+async def test_claude_errors(claude, status, says, code):
+    claude.answers = [(status, {"type": "error", "error": {"type": "x", "message": says}})]
     with pytest.raises(LLMError) as e:
         await claude.ask("summary", "sys", "user", Answer)
     assert e.value.code == code
