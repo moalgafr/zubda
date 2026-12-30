@@ -13,7 +13,6 @@ export interface Progress {
 export interface RunState {
   phase: "idle" | "running" | "done" | "failed";
   ask: Ask | null;
-  job: string | null;
   video: Video | null;
   attempts: Attempt[];
   /** Latest word from each stage. Translation and summary can run side by side. */
@@ -31,7 +30,6 @@ export interface RunState {
 export const IDLE: RunState = {
   phase: "idle",
   ask: null,
-  job: null,
   video: null,
   attempts: [],
   progress: {},
@@ -46,7 +44,6 @@ export const IDLE: RunState = {
 
 export type Event =
   | { event: "begin"; data: Ask }
-  | { event: "job"; data: string }
   | { event: "reset"; data: null }
   | { event: "video"; data: Video }
   | { event: "attempt"; data: Attempt }
@@ -78,8 +75,6 @@ export function reduce(s: RunState, e: Event): RunState {
       return { ...IDLE, phase: "running", ask: e.data };
     case "reset":
       return IDLE;
-    case "job":
-      return { ...s, job: e.data };
     case "video":
       return { ...s, video: e.data };
     case "attempt": {
@@ -111,7 +106,6 @@ export function reduce(s: RunState, e: Event): RunState {
       return {
         ...s,
         phase: "done",
-        job: null,
         video: r.video,
         attempts: r.run.attempts,
         progress: {},
@@ -124,7 +118,7 @@ export function reduce(s: RunState, e: Event): RunState {
       };
     }
     case "failed":
-      return e.data.code === "CANCELLED" ? IDLE : { ...s, phase: "failed", job: null, failure: e.data };
+      return e.data.code === "CANCELLED" ? IDLE : { ...s, phase: "failed", failure: e.data };
   }
 }
 
@@ -132,6 +126,10 @@ export function useRun() {
   const [state, dispatch] = useReducer(reduce, IDLE);
   const stream = useRef<EventSource | null>(null);
   const turn = useRef(0);
+  /** Runs started here that may still be going, with the video each is about. Changing the
+   * language starts a second run for the same video, and Stop has to end both. */
+  const going = useRef(new Map<string, string>());
+  const video = useRef("");
 
   const close = useCallback(() => {
     stream.current?.close();
@@ -143,21 +141,25 @@ export function useRun() {
     async (ask: Ask) => {
       close();
       const mine = ++turn.current;
+      const id = api.videoId(ask.url) ?? ask.url;
+      video.current = id;
       dispatch({ event: "begin", data: ask });
       try {
         const started = await api.start(ask);
+        if (started.status !== "done") going.current.set(started.id, id);
         if (mine !== turn.current) return;
         if (started.status === "done") {
           dispatch({ event: "result", data: started.result });
           return;
         }
-        dispatch({ event: "job", data: started.id });
         const es = new EventSource(`/api/jobs/${started.id}/events`);
         stream.current = es;
         for (const name of SERVER_EVENTS) {
           es.addEventListener(name, (m) => {
             dispatch({ event: name, data: JSON.parse((m as MessageEvent).data) } as Event);
-            if (name === "result" || name === "failed") close();
+            if (name !== "result" && name !== "failed") return;
+            going.current.delete(started.id);
+            close();
           });
         }
         // The browser reconnects by itself and the server replays what was missed. If the
@@ -188,14 +190,24 @@ export function useRun() {
     dispatch({ event: "result", data: found });
   }, []);
 
-  const reset = useCallback(() => {
+  /** Back to the start page. The run goes on without us, and can be joined again. */
+  const leave = useCallback(() => {
     turn.current++;
     close();
-    if (state.job) void api.cancel(state.job).catch(() => {});
     dispatch({ event: "reset", data: null });
-  }, [close, state.job]);
+  }, [close]);
 
-  return { state, begin, show, reset };
+  /** Ends all work on this video. */
+  const stop = useCallback(() => {
+    for (const [job, about] of going.current) {
+      if (about !== video.current) continue;
+      going.current.delete(job);
+      void api.cancel(job).catch(() => {});
+    }
+    leave();
+  }, [leave]);
+
+  return { state, begin, show, leave, stop };
 }
 
 const LOST: Failure = {

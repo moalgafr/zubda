@@ -74,7 +74,7 @@ export function App() {
 
 function Page({ theme, onTheme, onUi }: { theme: string; onTheme: () => void; onUi: () => void }) {
   const { w, ui } = useWords();
-  const { state: run, begin, show, reset } = useRun();
+  const { state: run, begin, show, leave, stop } = useRun();
   const server = useServer(run.phase);
   const [link, setLink] = useState("");
   const [lang, setLang] = useSaved<Lang>("zubda.lang", ui);
@@ -112,10 +112,10 @@ function Page({ theme, onTheme, onUi }: { theme: string; onTheme: () => void; on
   };
   const home = useCallback(() => {
     fresh();
-    reset();
+    stop();
     setLink("");
     if (window.location.search) window.history.pushState(null, "", window.location.pathname);
-  }, [fresh, reset]);
+  }, [fresh, stop]);
 
   // A link to a finished video opens it. For any other video it only fills in the form, so
   // that following a link never starts work nobody asked for.
@@ -123,7 +123,7 @@ function Page({ theme, onTheme, onUi }: { theme: string; onTheme: () => void; on
     const open = () => {
       const wanted = fromAddress();
       fresh();
-      reset();
+      leave();
       if (!wanted) return;
       setLink(`https://www.youtube.com/watch?v=${wanted.id}`);
       if (wanted.lang) setLang(wanted.lang);

@@ -108,7 +108,7 @@ class Jobs:
     async def _work(self, job: Job) -> None:
         try:
             if self._gate.locked():
-                note = "Waiting for a free slot"
+                note = "Waiting for another video to finish"
                 job.emit("progress", {"step": "queue", "done": None, "note": note})
             async with self._gate:
                 result = await self._pipeline.run(job.req, job.emit)

@@ -320,6 +320,7 @@ export const modelName = (id: string) =>
 /** The server describes its progress in English. These are the phrases it uses. */
 const NOTES: [RegExp, string][] = [
   [/^Asking YouTube/, "نسأل يوتيوب عن الفيديو"],
+  [/^Another run/, "معالجة أخرى تستخرج كلام هذا الفيديو الآن"],
   [/^Fetching the audio/, "جلب الصوت"],
   [/^Reading the audio/, "قراءة الصوت"],
   [/^Finding where people speak/, "تحديد مواضع الكلام"],
@@ -330,7 +331,8 @@ const NOTES: [RegExp, string][] = [
   [/^about (\d+) min left/, "بقي نحو $1 د"],
   [/^about (\d+) s left/, "بقي نحو $1 ث"],
   [/^Sending (\d+) parts to (.+)/, "إرسال $1 أجزاء إلى $2"],
-  [/^(?:Recognised|Translated|Summarising part) (\d+) of (\d+).*/, "$1 من $2"],
+  [/^Gemini is listening/, "يستمع Gemini إلى الفيديو"],
+  [/^(?:Recognised|Listened to|Translated|Summarising part) (\d+) of (\d+)/, "$1 من $2"],
   [/^(?:Translating|Summarising) with (.+)/, "باستخدام $1"],
   [/^Choosing the most central/, "اختيار أهم الجمل"],
   [/^Adding points/, "إضافة نقاط من النص نفسه"],
@@ -338,8 +340,12 @@ const NOTES: [RegExp, string][] = [
 
 export function note(text: string, ui: Lang): string {
   if (ui === "en" || !text) return text;
-  const hit = NOTES.find(([pattern]) => pattern.test(text));
-  return hit ? text.replace(hit[0], hit[1]) : "";
+  for (const [pattern, arabic] of NOTES) {
+    const found = pattern.exec(text);
+    // Only what the phrase picks up is kept, so no English is left at the end of the line.
+    if (found) return arabic.replace(/\$(\d)/g, (_, i) => found[i]);
+  }
+  return "";
 }
 
 export function format(ui: Lang) {

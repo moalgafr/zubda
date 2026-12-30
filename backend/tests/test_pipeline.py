@@ -108,10 +108,16 @@ async def test_two_languages_at_once_fetch_one_transcript(build):
         await asyncio.sleep(0.05)
         return make_transcript()
 
+    def second(name, data):
+        if name == "progress":
+            notes.append(data["note"])
+
+    notes = []
     source = FakeSource("captions", slow)
     pipe = build([source])
-    await asyncio.gather(pipe.run(Request(URL, "ar")), pipe.run(Request(URL, "en")))
+    await asyncio.gather(pipe.run(Request(URL, "ar")), pipe.run(Request(URL, "en"), second))
     assert source.calls == 1
+    assert notes[0] == "Another run is getting the words of this video"
 
 
 async def test_private_video_fails_clearly_and_is_remembered(build):

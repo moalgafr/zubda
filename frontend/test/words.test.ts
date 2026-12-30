@@ -26,6 +26,27 @@ describe("wording", () => {
     expect(note("Translated 4 of 9 parts", "ar")).toBe("4 من 9");
     expect(note("Fetching the audio", "en")).toBe("Fetching the audio");
   });
+  it("leaves no English in an Arabic note", () => {
+    const notes = [
+      "Asking YouTube about the video",
+      "Another run is getting the words of this video",
+      "Waiting for another video to finish",
+      "Finding where people speak",
+      "Loading the speech model",
+      "Loading Whisper",
+      "Downloading the translation model once (485 MB)",
+      "Identifying the language",
+      "Recognised 1 of 3 parts",
+      "Listened to 2 of 5 parts",
+      "Summarising part 2 of 4",
+      "Translated 4 of 9 passages",
+      "Choosing the most central sentences",
+      "Adding points from the transcript itself",
+    ];
+    for (const text of notes) expect(note(text, "ar"), text).toMatch(/^[^A-Za-z]+$/);
+    expect(note("Sending 3 parts to Groq Whisper", "ar")).toBe("إرسال 3 أجزاء إلى Groq Whisper");
+    expect(note("Gemini is listening to the video", "ar")).toBe("يستمع Gemini إلى الفيديو");
+  });
   it("shows nothing rather than a phrase it cannot translate", () => {
     expect(note("Something new", "ar")).toBe("");
   });

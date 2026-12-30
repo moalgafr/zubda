@@ -184,6 +184,9 @@ class Pipeline:
 
         # Two people asking for the same video in different languages share one transcript.
         lock = self._locks.setdefault(video_id, asyncio.Lock())
+        if lock.locked():
+            note = "Another run is getting the words of this video"
+            emit("progress", {"step": "probe", "done": None, "note": note})
         async with lock:
             video, transcript = await self._transcript(video_id, req, emit, clock, run, timings)
 
