@@ -145,7 +145,14 @@ export function Player({
       {/* React never touches what is inside: YouTube's script replaces it with its own frame. */}
       <div ref={frame} className="player-frame" hidden={phase !== "open"} />
       {phase !== "open" && (
-        <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" loading="lazy" />
+        <img
+          src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+          alt=""
+          loading="lazy"
+          onError={(e) => {
+            e.currentTarget.hidden = true; // offline: an empty frame beats a broken picture
+          }}
+        />
       )}
       {phase === "poster" && (
         <button type="button" className="player-play" aria-label={w.play} onClick={() => open(time ?? 0)}>

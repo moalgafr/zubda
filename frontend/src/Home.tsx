@@ -14,10 +14,8 @@ const EXAMPLES = [
   { key: "private", id: "yZIXLfi8CZQ", time: 0 },
 ] as const;
 
-const LANGS: [Lang, string][] = [
-  ["en", "English"],
-  ["ar", "العربية"],
-];
+const LANG_NAMES: Record<Lang, string> = { en: "English", ar: "العربية" };
+const LANGS = Object.entries(LANG_NAMES) as [Lang, string][];
 
 export function LinkForm({
   value,
@@ -133,6 +131,7 @@ export function Home({
                 <li key={p.id + p.lang}>
                   <button type="button" onClick={() => onStart(p.id, p.lang)}>
                     <span dir="auto">{p.title}</span>
+                    <small lang={p.lang}>{LANG_NAMES[p.lang]}</small>
                     <time dir="ltr">{clock(p.duration)}</time>
                   </button>
                 </li>

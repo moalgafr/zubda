@@ -481,7 +481,7 @@ small {
 .tries button:not(:has(time))::after {
   visibility: hidden;
 }
-.tries time {
+.tries :is(small, time) {
   order: 2;
 }
 .tries button:hover {

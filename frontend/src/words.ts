@@ -106,7 +106,7 @@ const en = {
   perMonth: (usd: string) => `${usd} a month, if every video were like this one`,
 
   play: "Play the video",
-  cannotEmbed: "Its owner doesn't allow playing this video on other sites.",
+  cannotEmbed: "YouTube doesn't let this video play here.",
   onYouTube: (time: string) => `Open on YouTube at ${time}`,
   timeline: "Position in the video",
   keyPoint: (time: string, title: string) => `Key point at ${time}: ${title}`,
@@ -257,7 +257,7 @@ const ar: Words = {
   perMonth: (usd) => `${usd} شهريًا لو كانت كل الفيديوهات مثل هذا`,
 
   play: "تشغيل الفيديو",
-  cannotEmbed: "لا يسمح صاحب الفيديو بتشغيله في مواقع أخرى.",
+  cannotEmbed: "لا يسمح يوتيوب بتشغيل هذا الفيديو هنا.",
   onYouTube: (time) => `افتحه على يوتيوب عند ${time}`,
   timeline: "الموضع في الفيديو",
   keyPoint: (time, title) => `نقطة عند ${time}: ${title}`,
