@@ -72,6 +72,7 @@ class LocalASR(Source):
 
         total = sum(b - a for a, b in segments)
         done, began, cues = 0, time.perf_counter(), []
+        wait = Countdown(total)
         for a, b in segments:
             if stop.is_set():
                 break  # nobody is waiting for the result any more
@@ -81,9 +82,8 @@ class LocalASR(Source):
                 cues.extend(found)
                 ctx.partial(found)
             done += b - a
-            rate = (time.perf_counter() - began) / done
-            left = (total - done) * rate
-            ctx.note(done / total, f"about {_human(left)} left" if left > 1 else "")
+            left = wait.left(done, time.perf_counter() - began)
+            ctx.note(done / total, f"about {_human(left)} left" if left and left > 1 else "")
         return Transcript(
             lang=lang,
             origin="speech_recognition",
@@ -139,6 +139,26 @@ class LocalASR(Source):
             return " ".join(p.text for p in parts if p.no_speech_prob < 0.6)
 
         return speak, f"whisper-{ctx.settings.whisper_model}"
+
+
+class Countdown:
+    """How much longer it takes, steady enough to plan by.
+
+    The first moments say little about the rest, so it keeps quiet until it has seen some work.
+    After that it follows good news at once, and bad news only when it is worth hearing.
+    """
+
+    def __init__(self, total: float):
+        self._total = total
+        self._said: float | None = None
+
+    def left(self, done: float, spent: float) -> float | None:
+        if done < self._total * 0.05 and spent < 10:
+            return None
+        now = spent / done * (self._total - done)
+        if self._said is None or not self._said < now < self._said * 1.3:
+            self._said = now
+        return self._said
 
 
 def _human(seconds: float) -> str:

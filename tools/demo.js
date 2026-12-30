@@ -13,6 +13,7 @@
 
   window.fetch = async (path, init) => {
     const saved = SAVED.answers;
+    if (path.startsWith("/api/jobs?")) return answer({ id: null }); // nothing is being worked on
     if (path !== "/api/jobs") return answer(saved[path] ?? { error: NOT_HERE }, saved[path] ? 200 : 404);
     const ask = JSON.parse(init.body);
     const id = ask.url.match(/[\w-]{11}(?![\w-])/)?.[0];

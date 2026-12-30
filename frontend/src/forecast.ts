@@ -48,16 +48,20 @@ export function forecast(routes: RouteInfo[], off: ReadonlySet<string>, now: num
 
 /** The path a video has taken so far, in the order it took it. Arabic has its own order. */
 export function progress(routes: RouteInfo[], attempts: Attempt[], running: boolean): Stop[] {
+  // Whatever else kept a route out, without its key it had no part in this.
+  const locked = (a: Attempt) =>
+    a.code === "NO_KEY" || (a.status === "skipped" && !!routes.find((r) => r.id === a.route)?.unavailable);
   const tried = attempts.map((a) => ({
     ...blank,
     id: a.route,
-    doing: a.status,
+    doing: locked(a) ? ("nokey" as const) : a.status,
     code: a.code,
     detail: a.detail,
     ms: a.ms,
   }));
   const left = routes.filter((r) => !attempts.some((a) => a.route === r.id));
-  return [...tried, ...left.map((r) => ({ ...blank, id: r.id, doing: running ? "waiting" : "unused" }) as const)];
+  const later = running ? "waiting" : "unused";
+  return [...tried, ...left.map((r) => ({ ...blank, id: r.id, doing: r.unavailable ? "nokey" : later }) as const)];
 }
 
 /** The path runs through these; it arcs over all the others. */

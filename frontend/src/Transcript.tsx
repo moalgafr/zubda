@@ -1,4 +1,4 @@
-import { memo, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useDeferredValue, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { exportUrl, type KeyPoint, type Lang, type Passage, type Result, type TranscriptMeta, type Translation } from "./api";
 import { quoted, searched, split } from "./find";
 import { Icon } from "./icons";
@@ -16,6 +16,9 @@ function bring(el: Element) {
   if (far) requestAnimationFrame(() => el.scrollIntoView({ block: "center", behavior: "instant" }));
 }
 
+/** Whether the transcript is what is being read, rather than the summary above it. */
+const reading = (list: Element | null) => !!list && list.getBoundingClientRect().top < window.innerHeight / 2;
+
 /** The passage being spoken at a moment. */
 export function passageAt(passages: Passage[], time: number): number {
   let a = 0;
@@ -26,6 +29,10 @@ export function passageAt(passages: Passage[], time: number): number {
     else b = m - 1;
   }
   return a;
+}
+
+export interface TranscriptControls {
+  show: (passage: number) => void;
 }
 
 export interface TranscriptProps {
@@ -41,6 +48,7 @@ export interface TranscriptProps {
   onHits: (times: number[]) => void;
   onSeek: (time: number) => void;
   onListen: () => void;
+  controls: React.Ref<TranscriptControls>;
 }
 
 export function Transcript(props: TranscriptProps) {
@@ -66,17 +74,23 @@ export function Transcript(props: TranscriptProps) {
 
   const line = (i: number) => list.current?.children[i];
   const now = time === null ? -1 : passageAt(passages, time);
+  const played = now >= 0;
 
-  useEffect(() => {
-    const el = chosen && line(chosen.passage);
+  const show = (i: number) => {
+    const el = line(i);
     if (el) bring(el);
+  };
+  useImperativeHandle(props.controls, () => ({ show }));
+  // The page moves only for someone who is down here: the summary is not pulled out of sight.
+  useEffect(() => {
+    if (chosen && reading(list.current)) show(chosen.passage);
   }, [chosen]);
   useEffect(() => {
-    const el = follow && now >= 0 && line(now);
-    if (el) bring(el);
-  }, [now, follow]);
+    if (follow && played && reading(list.current)) show(now);
+  }, [now, played, follow]);
   // Scrolling by hand means "let me read", so stop pulling the page back.
   useEffect(() => {
+    if (!played) return;
     const mine = () => setFollow(false);
     const opts = { passive: true };
     const el = list.current;
@@ -86,7 +100,7 @@ export function Transcript(props: TranscriptProps) {
       el?.removeEventListener("wheel", mine);
       el?.removeEventListener("touchmove", mine);
     };
-  }, []);
+  }, [played]);
 
   const [step, setStep] = useState(-1);
   // biome-ignore lint: a new search starts from its first match
@@ -96,8 +110,7 @@ export function Transcript(props: TranscriptProps) {
     const to = (step + by + hits.length) % hits.length;
     setStep(to);
     setFollow(false);
-    const el = line(hits[to].i);
-    if (el) bring(el);
+    show(hits[to].i);
   };
 
   useEffect(() => {
@@ -230,23 +243,23 @@ const Line = memo(function Line({
       </button>
       {view !== "translation" && (
         <p className="original" lang={sides.original.lang} dir={sides.original.dir}>
-          <Marked text={p.text} pattern={mark ?? pattern} gist={!!mark} />
+          <Marked text={p.text} pattern={mark ?? pattern} quote={!!mark} />
         </p>
       )}
       {view !== "original" && (
         <p className="translated" lang={sides.translation.lang} dir={sides.translation.dir}>
-          {p.translation ? <Marked text={p.translation} pattern={pattern} gist={false} /> : <span className="blank" />}
+          {p.translation ? <Marked text={p.translation} pattern={pattern} quote={false} /> : <span className="blank" />}
         </p>
       )}
     </li>
   );
 });
 
-function Marked({ text, pattern, gist }: { text: string; pattern: RegExp | null; gist: boolean }) {
+function Marked({ text, pattern, quote }: { text: string; pattern: RegExp | null; quote: boolean }) {
   return split(text, pattern).map((part, i) =>
     // Odd parts are the matches, and their position never changes for a given text.
     i % 2 ? (
-      <mark key={i} data-gist={gist || undefined}>
+      <mark key={i} data-quote={quote || undefined}>
         {part}
       </mark>
     ) : (

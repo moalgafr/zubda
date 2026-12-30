@@ -103,6 +103,16 @@ def create_app(settings: Settings | None = None, pipe: Pipeline | None = None) -
         job = request.app.state.jobs.start(req)
         return JSONResponse({"status": "running", "id": job.id}, status_code=202)
 
+    @app.get("/api/jobs")
+    async def working_on(request: Request, video: str, lang: Lang = "en"):
+        """Whether a run is busy with this video, so that a reloaded page can join it again."""
+        job = request.app.state.jobs.working_on(video, lang)
+        if not job:
+            return {"id": None}
+        req = job.req
+        ask = {"url": video, "lang": lang, "disabled": sorted(req.disabled)}
+        return {"id": job.id, "ask": ask | {"from_audio": req.from_audio, "rewrite": req.rewrite}}
+
     @app.get("/api/jobs/{job_id}")
     async def state(job_id: str, request: Request):
         """For clients that prefer polling to a stream."""

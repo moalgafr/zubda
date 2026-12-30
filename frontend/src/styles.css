@@ -1,8 +1,8 @@
 @import "@fontsource-variable/readex-pro";
 
 /*
-  Two colours carry meaning. Milk is speech: what was said. Butter is the gist: key points,
-  the words quoted for them, and the button that asks for it. Nothing else uses butter.
+  Two colours carry meaning. Milk is speech: what was said. Butter is the summary: its key
+  points, the words quoted for them, and the button that asks for it. Nothing else uses butter.
 */
 :root {
   color-scheme: dark;
@@ -20,6 +20,7 @@
 
   --gutter: clamp(16px, 4vw, 56px);
   --wide: 1400px;
+  --band: 8.5rem; /* the height of the timeline, which stays in view */
   --cut: 14px;
   /* The slant of a reed pen, leaning the way the page is read. */
   --slant: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
@@ -284,7 +285,7 @@ small {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.tip[data-gist] {
+.tip[data-point] {
   background: var(--butter);
   color: var(--on-butter);
 }
@@ -410,7 +411,7 @@ small {
   padding-inline: 1rem 1.75rem;
 }
 .link-form[data-small] {
-  flex: 0 1 46rem;
+  flex: 0 1 54rem;
   font-size: 1rem;
   --cut: 9px;
 }
@@ -427,7 +428,8 @@ small {
   padding-inline: 0.5rem 1rem;
 }
 .link-form[data-small] legend {
-  display: none;
+  margin-inline-end: 0.5rem;
+  font-size: 0.9375rem;
 }
 
 /* --- Start page ------------------------------------------------------------------------ */
@@ -623,6 +625,10 @@ small {
   background: var(--dim);
   scale: 0.6;
 }
+.route-locked {
+  margin-block-start: 1.5rem;
+  color: var(--soft);
+}
 button.route-face:hover .bead {
   background: var(--milk);
 }
@@ -643,8 +649,8 @@ button.route-face:hover .bead {
 }
 .side {
   position: sticky;
-  top: 9.5rem;
-  max-height: calc(100vh - 10.5rem);
+  top: calc(var(--band) + 1rem);
+  max-height: calc(100vh - var(--band) - 2rem);
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;
@@ -670,10 +676,6 @@ button.route-face:hover .bead {
   gap: 1rem;
   align-items: baseline;
   color: var(--soft);
-}
-.later {
-  color: var(--soft);
-  margin-block-start: 1.5rem;
 }
 .player {
   position: relative;
@@ -721,36 +723,37 @@ button.route-face:hover .bead {
   color: oklch(0.255 0.05 232);
   fill: currentColor;
 }
-.player-refused {
+.player-note {
   position: absolute;
   inset: auto 0 0;
   padding: 0.75rem 1rem;
   background: var(--raised);
 }
 
-.gist {
-  margin-block-start: 1.5rem;
-}
-.gist header {
+.summary header {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-.gist h2 {
+.summary h2 {
   font-size: 1.375rem;
 }
-.gist-text {
-  font-size: 1.0625rem;
-  line-height: 1.7;
-  margin-block: 0.25rem 1.25rem;
+.summary-text {
+  max-width: 46rem;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  margin-block: 0.25rem 1rem;
 }
-.gist-text:lang(ar) {
-  line-height: 2;
+.summary-text:lang(ar) {
+  line-height: 1.95;
 }
 .points li + li {
   margin-block-start: 0.35rem;
 }
-.points button {
+.points li:has(> [aria-pressed="true"]) {
+  background: var(--raised);
+}
+.points li > button {
   position: relative;
   display: grid;
   grid-template-columns: minmax(3rem, auto) 1fr;
@@ -760,10 +763,10 @@ button.route-face:hover .bead {
   padding: 0.55rem 0.75rem 0.55rem 1.6rem;
   isolation: isolate;
 }
-[dir="rtl"] > .points button {
+[dir="rtl"] > .points li > button {
   padding: 0.55rem 1.6rem 0.55rem 0.75rem;
 }
-.points button::before {
+.points li > button::before {
   content: "";
   position: absolute;
   inset-inline-start: 0.35rem;
@@ -774,9 +777,12 @@ button.route-face:hover .bead {
   background: var(--butter);
   box-shadow: 0 0 0 1px var(--edge);
 }
-.points button:hover,
-.points button[aria-pressed="true"] {
+.points li > button:hover {
   background: var(--raised);
+}
+.point-more {
+  padding: 0 0 0.4rem;
+  padding-inline-start: 5.2rem;
 }
 .points :is(.point-title, .point-detail, q) {
   grid-column: 2;
@@ -792,55 +798,77 @@ button.route-face:hover .bead {
   line-height: 1.6;
 }
 .points q {
+  justify-self: start; /* beside its point, also when the two read in opposite directions */
   quotes: none;
   font-size: 0.9375rem;
   color: var(--soft);
   line-height: 1.6;
 }
-.gist footer {
+.summary footer {
   margin-block-start: 1.25rem;
   font-size: 0.9375rem;
   color: var(--soft);
   display: grid;
   gap: 0.5rem;
 }
-.gist footer .quiet {
+.summary footer .quiet {
   justify-self: start;
   color: var(--milk);
 }
 
 .facts {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: start;
-  gap: 1rem clamp(1.5rem, 2.4vw, 2.5rem);
+  margin-block-start: 1.1rem;
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.facts div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
 }
 .facts dt {
   color: var(--soft);
-  font-size: 0.9375rem;
 }
-.facts dd {
-  font-size: 1.25rem;
-  line-height: 1.5;
-}
-.facts dd small {
-  display: block;
-  line-height: 1.4;
-}
-.facts > button {
-  margin-inline-start: auto;
-}
-.facts > button .icon {
-  transition: rotate 0.2s;
-}
-.facts > button[aria-expanded="true"] .icon {
-  rotate: 180deg;
-}
-.receipt > .notice {
-  margin-block-start: 1rem;
+.facts small {
+  font-size: inherit;
 }
 .workings {
-  margin-block-start: 1.75rem;
+  margin-block-start: 2rem;
+}
+.workings > .notice {
+  margin-block-end: 1rem;
+}
+.workings summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+  padding: 0.7rem 1.5rem;
+  background: var(--raised);
+  clip-path: var(--slant);
+  list-style: none;
+  cursor: pointer;
+}
+.workings summary::-webkit-details-marker {
+  display: none;
+}
+.workings summary:hover small {
+  color: var(--milk);
+}
+.workings summary:focus-visible {
+  clip-path: none;
+}
+.workings summary .icon {
+  margin-inline-start: auto;
+  align-self: center;
+  transition: rotate 0.2s;
+}
+.workings [open] > summary .icon {
+  rotate: 180deg;
+}
+.workings details > div {
+  padding-block-start: 1.75rem;
   display: grid;
   gap: 2.25rem;
 }
@@ -901,6 +929,9 @@ input[type="range"] {
   width: min(16rem, 100%);
 }
 
+.summary + .working {
+  margin-block-start: 2rem;
+}
 .steps {
   display: grid;
   gap: 0.4rem;
@@ -1129,7 +1160,7 @@ mark {
   background: var(--milk);
   color: var(--ground);
 }
-mark[data-gist] {
+mark[data-quote] {
   background: var(--butter);
   color: var(--on-butter);
 }
@@ -1175,17 +1206,40 @@ mark[data-gist] {
 /* --- Smaller screens ------------------------------------------------------------------------------ */
 
 @media (max-width: 1080px) {
-  .work {
-    grid-template-columns: minmax(0, 1fr);
+  .link-form[data-small] legend {
+    display: none;
   }
-  .side {
-    position: static;
-    max-height: none;
-    overflow: visible;
-    padding: 0;
+}
+@media (max-width: 960px) {
+  /* One column: the video, the summary, the facts, then the rest. */
+  .work {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .side,
+  .body {
+    display: contents;
+  }
+  .facts {
+    order: 1;
+    margin-block-start: 2rem;
+  }
+  .body > :not(.summary) {
+    order: 2;
+  }
+  .summary,
+  .working {
+    margin-block-start: 1.5rem;
   }
   .player {
     max-width: 34rem;
+  }
+}
+@media (max-width: 782px) {
+  :root {
+    --band: 6rem;
   }
 }
 @media (max-width: 860px) {
@@ -1309,8 +1363,8 @@ mark[data-gist] {
   .lines[data-view="both"] .translated {
     color: var(--soft);
   }
-  .facts > button {
-    margin-inline-start: 0;
+  .point-more {
+    padding-inline-start: 1.6rem;
   }
   .times th {
     width: 8rem;
@@ -1320,6 +1374,16 @@ mark[data-gist] {
   }
   .tip {
     max-width: calc(100vw - 2 * var(--gutter));
+  }
+}
+
+/* On a phone the video stays in sight while its summary and transcript are read. */
+@media (max-width: 640px) and (min-height: 640px) {
+  .player[data-phase="open"] {
+    position: sticky;
+    top: var(--band);
+    z-index: 4;
+    max-width: none;
   }
 }
 

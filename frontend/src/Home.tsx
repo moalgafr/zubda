@@ -64,7 +64,7 @@ export function LinkForm({
         }}
         onFocus={(e) => e.target.select()}
       />
-      <Choice name={small ? "lang-small" : "lang"} label={w.writeIn} value={lang} options={LANGS} onChange={onLang} />
+      <Choice name={small ? "lang-small" : "lang"} label={w.summaryIn} value={lang} options={LANGS} onChange={onLang} />
       <button type="submit" className="go">
         <span>{w.go}</span>
       </button>

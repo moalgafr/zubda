@@ -1,6 +1,6 @@
 /** Draws the dotted word on a canvas and eases it from one shape to the next. */
 
-import { BASE, heightOf, LEFT, type Layout, NUQTA, RIGHT, SHORTEST } from "./shape";
+import { BASE, heightOf, LEFT, type Layout, LETTERS, NUQTA, RIGHT, SHORTEST } from "./shape";
 
 export interface Scene {
   layout: Layout;
@@ -162,7 +162,9 @@ export class Painter {
   }
 
   private draw(t: number) {
-    const { pitch: p, offset, letters, columns } = this.now!;
+    const { pitch, offset, letters, columns } = this.now!;
+    // On its way from one shape to the next the word would outgrow the page and lose its end.
+    const p = Math.min(pitch, (this.width - offset) / (LETTERS * letters + columns));
     const { lit, quiet } = this.scene!;
     const colours = this.colours!;
     const g = this.g;

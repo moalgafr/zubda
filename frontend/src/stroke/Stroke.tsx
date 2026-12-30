@@ -188,7 +188,7 @@ export function Stroke(props: StrokeProps) {
               />
             ))}
             {hover !== null && (
-              <Tip x={xOf(hover)} width={width} time={clock(near?.start ?? hover)} text={said} gist={!!near} />
+              <Tip x={xOf(hover)} width={width} time={clock(near?.start ?? hover)} text={said} point={!!near} />
             )}
           </>
         )}
@@ -208,11 +208,11 @@ export function Stroke(props: StrokeProps) {
   );
 }
 
-function Tip({ x, width, time, text, gist }: { x: number; width: number; time: string; text: string; gist: boolean }) {
+function Tip({ x, width, time, text, point }: { x: number; width: number; time: string; text: string; point: boolean }) {
   const half = 160;
   const centre = Math.min(Math.max(x, half + 4), width - half - 4);
   return (
-    <div className="tip" data-gist={gist || undefined} style={{ left: centre, width: half * 2 }}>
+    <div className="tip" data-point={point || undefined} style={{ left: centre, width: half * 2 }}>
       <time>{time}</time>
       {text && <span dir="auto">{text}</span>}
     </div>

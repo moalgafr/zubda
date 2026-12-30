@@ -16,7 +16,7 @@ from zubda.sources import Context
 from zubda.sources.captions import choose, human_target, parse_json3
 from zubda.sources.gemini_url import GeminiUrl, read_interaction, seconds
 from zubda.sources.hosted_asr import CohereASR, GroqASR
-from zubda.sources.local_asr import LocalASR
+from zubda.sources.local_asr import Countdown, LocalASR
 from zubda.sources.supadata import URL as SUPADATA
 from zubda.sources.supadata import Supadata
 
@@ -170,6 +170,16 @@ def test_encoded_audio_is_small_and_valid():
     data = encode_ogg(tone(30))
     assert data[:4] == b"OggS"
     assert len(data) < 200_000
+
+
+def test_the_time_left_does_not_jump_about():
+    wait = Countdown(total=1000)
+    assert wait.left(done=20, spent=2) is None  # too early to tell
+    assert wait.left(done=100, spent=20) == 180
+    assert wait.left(done=110, spent=24) == 180  # a little slower is not worth a word
+    assert wait.left(done=200, spent=40) == 160
+    assert wait.left(done=210, spent=84) == 316  # much slower is
+    assert wait.left(done=1000, spent=200) == 0
 
 
 # --- Hosted speech ------------------------------------------------------------------------

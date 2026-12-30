@@ -38,6 +38,11 @@ class Job:
     def done(self) -> bool:
         return self.finished_at is not None
 
+    @property
+    def working(self) -> bool:
+        """Not over, nor told to stop: a model that is loading takes a while to obey."""
+        return not self.done and not (self.task and self.task.cancelling())
+
     def emit(self, name: str, data: dict) -> None:
         """Safe from any thread: speech recognition reports from a worker."""
         self._loop.call_soon_threadsafe(self._append, name, data)
@@ -82,7 +87,7 @@ class Jobs:
         self._forget_old()
         key = (parse_video_id(req.url), req.lang, req.disabled, req.from_audio, req.fresh)
         for job in self._jobs.values():
-            if job.key == key and not job.done:
+            if job.key == key and job.working:
                 return job
         job = Job(req, key)
         self._jobs[job.id] = job
@@ -91,6 +96,13 @@ class Jobs:
 
     def get(self, job_id: str) -> Job | None:
         return self._jobs.get(job_id)
+
+    def working_on(self, video_id: str, lang: str) -> Job | None:
+        """The newest run still busy with this video, for a page that was reloaded."""
+        for job in reversed(self._jobs.values()):
+            if job.key[:2] == (video_id, lang) and job.working:
+                return job
+        return None
 
     def cancel(self, job_id: str) -> bool:
         job = self._jobs.get(job_id)

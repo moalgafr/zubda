@@ -1,4 +1,4 @@
-/** The server's data, and the four calls the page makes. */
+/** The server's data, and the calls the page makes. */
 
 export type Lang = "en" | "ar";
 export type Both = Record<Lang, string>;
@@ -152,6 +152,8 @@ export interface Ask {
 }
 
 export type Started = { status: "done"; result: Result } | { status: "running"; id: string };
+/** The run that is busy with a video, and what it was asked to do. */
+export type Busy = { id: string; ask: Ask } | { id: null };
 
 /** Something went wrong before a run began. Carries the server's explanation if it gave one. */
 export class Refused extends Error {
@@ -189,6 +191,7 @@ export const start = (ask: Ask) =>
     body: JSON.stringify(ask),
   });
 
+export const busy = (id: string, lang: Lang) => call<Busy>(`/api/jobs?video=${id}&lang=${lang}`);
 export const cancel = (job: string) => call(`/api/jobs/${job}`, { method: "DELETE" });
 export const system = () => call<System>("/api/system");
 export const result = (id: string, lang: Lang) => call<Result>(`/api/results/${id}?lang=${lang}`);

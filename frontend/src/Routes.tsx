@@ -31,29 +31,47 @@ export function Routes({
   onSwitch?: (id: string) => void;
   onResume?: (id: string) => void;
 }) {
-  const { w } = useWords();
+  const { w, ui } = useWords();
+  // The start page shows every route there is. For one video, those that lack a key only get
+  // in the way of what happened.
+  const shown = onSwitch ? stops : stops.filter((s) => s.doing !== "nokey");
+  const locked = stops.filter((s) => !shown.includes(s));
   // Routes that read captions always come first, whatever the order after them.
-  const reading = routes.filter((r) => r.reads_captions).length;
+  const reading = shown.filter((s) => routes.find((r) => r.id === s.id)?.reads_captions).length;
   return (
-    <div className="routes" style={{ "--n": routes.length } as React.CSSProperties}>
-      <div className="route-groups" aria-hidden>
-        <span style={{ gridColumn: `span ${reading}` }}>{w.readGroup}</span>
-        <span style={{ gridColumn: `span ${routes.length - reading}` }}>{w.listenGroup}</span>
+    <div>
+      {/* The string is as tall as this box, so nothing else may stand in it. */}
+      <div className="routes" style={{ "--n": shown.length } as React.CSSProperties}>
+        <div className="route-groups" aria-hidden>
+          <span style={{ gridColumn: `span ${reading}` }}>{w.readGroup}</span>
+          <span style={{ gridColumn: `span ${shown.length - reading}` }}>{w.listenGroup}</span>
+        </div>
+        <Thread stops={shown} />
+        <ol className="route-list">
+          {shown.map((s) => (
+            <li key={s.id} data-doing={s.doing} data-on={onPath(s.doing) || undefined}>
+              <Bead stop={s} onSwitch={onSwitch} />
+              <Status stop={s} />
+              {s.doing === "resting" && onResume && (
+                <button type="button" className="quiet" onClick={() => onResume(s.id)}>
+                  {w.tryNow}
+                </button>
+              )}
+            </li>
+          ))}
+        </ol>
       </div>
-      <Thread stops={stops} />
-      <ol className="route-list">
-        {stops.map((s) => (
-          <li key={s.id} data-doing={s.doing} data-on={onPath(s.doing) || undefined}>
-            <Bead stop={s} onSwitch={onSwitch} />
-            <Status stop={s} />
-            {s.doing === "resting" && onResume && (
-              <button type="button" className="quiet" onClick={() => onResume(s.id)}>
-                {w.tryNow}
-              </button>
-            )}
-          </li>
-        ))}
-      </ol>
+      {locked.length > 0 && (
+        <p className="route-locked">
+          {w.needKey}{" "}
+          {locked.map((s, i) => (
+            <span key={s.id}>
+              {i > 0 && (ui === "ar" ? "، " : ", ")}
+              <bdi>{w.routes[s.id] ?? s.id}</bdi>
+            </span>
+          ))}
+        </p>
+      )}
     </div>
   );
 }

@@ -36,6 +36,9 @@ declare global {
 
 const PLAYING = 1;
 
+/** YouTube plays only inside pages that have a web address, so one opened as a file links out. */
+const EMBEDS = window.location.protocol !== "file:";
+
 let loading: Promise<YTApi> | null = null;
 
 /** Loaded on the first click, so opening a result contacts YouTube only for the thumbnail. */
@@ -98,6 +101,7 @@ export function Player({
   const open = useCallback(
     async (at: number) => {
       wanted.current = at;
+      if (!EMBEDS) return;
       if (player.current) {
         if (ready.current) {
           player.current.seekTo(at, true);
@@ -140,6 +144,7 @@ export function Player({
   useImperativeHandle(controls, () => ({ seek: open }), [open]);
 
   const link = `https://www.youtube.com/watch?v=${video.id}&t=${Math.floor(time ?? 0)}s`;
+  const onYouTube = w.onYouTube(time ? clock(time) : null);
   return (
     <div className="player" data-phase={phase}>
       {/* React never touches what is inside: YouTube's script replaces it with its own frame. */}
@@ -154,16 +159,22 @@ export function Player({
           }}
         />
       )}
-      {phase === "poster" && (
+      {!EMBEDS && (
+        <a className="player-play" href={link} target="_blank" rel="noreferrer">
+          <Icon name="play" />
+          <span className="player-note">{onYouTube}</span>
+        </a>
+      )}
+      {EMBEDS && phase === "poster" && (
         <button type="button" className="player-play" aria-label={w.play} onClick={() => open(time ?? 0)}>
           <Icon name="play" />
         </button>
       )}
       {phase === "refused" && (
-        <p className="player-refused">
+        <p className="player-note">
           {w.cannotEmbed}{" "}
           <a href={link} target="_blank" rel="noreferrer">
-            {w.onYouTube(clock(time ?? 0))}
+            {onYouTube}
           </a>
         </p>
       )}

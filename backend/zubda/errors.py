@@ -83,12 +83,13 @@ VIDEO_ERRORS: dict[str, Message] = {
         cache_s=60,
     ),
     "NO_SPEECH": Message(
-        "Nobody speaks in this video",
-        "We found no speech to transcribe, so we did not write a summary. "
-        "Guessing one from the title would be inventing it.",
-        "لا يوجد كلام في هذا الفيديو",
-        "لم نجد كلامًا لتفريغه، لذلك لم نكتب ملخصًا. تخمينه من العنوان اختلاق.",
-        cache_s=86400,
+        "We found no speech in this video",
+        "Nobody seems to be talking, so we did not write a summary. Guessing one from the "
+        "title would be inventing it. If this is a song, its words can be read only from captions.",
+        "لم نجد كلامًا في هذا الفيديو",
+        "يبدو أن لا أحد يتكلم فيه، لذلك لم نكتب ملخصًا، فتخمينه من العنوان اختلاق. "
+        "وإن كان أغنية، فلا نقرأ كلماتها إلا من النص المرفق بالفيديو.",
+        cache_s=3600,  # a song's captions may be refused now and readable later
     ),
     "TOO_LONG": Message(
         "This video is too long for the routes available",

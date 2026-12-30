@@ -10,7 +10,7 @@ Paste a YouTube link and choose Arabic or English. Zubda returns the transcript 
 
 ## See it without installing anything
 
-Double-click [`demo.html`](demo.html). It opens in your browser and holds Zubda's own page with two finished videos, one Arabic and one English, each summarised in both languages. You can read, search and download everything in them.
+Double-click [`demo.html`](demo.html). It opens in your browser and holds Zubda's own page with two finished videos, one Arabic and one English, each summarised in both languages. You can read, search and download everything in them. Playing a video there opens YouTube at the right second, because YouTube does not play inside a page that is opened as a file. In the app it plays beside the summary.
 
 To process other videos, start the app.
 
@@ -97,7 +97,7 @@ Videos you processed without a key don't have to be transcribed again: ask for o
 
 ## Use it
 
-In the browser, try the examples under the link field. The map of routes below them has a switch for each one: turn a route off, run the same video again, and watch the next one take over.
+In the browser, try the examples under the link field. The map of routes below them has a switch for each one: turn a route off, run the same video again, and watch the next one take over. A run goes on when the page is reloaded or closed: open the same address again and it is there.
 
 In a terminal, for example with two routes switched off:
 
@@ -139,7 +139,7 @@ A service that refuses us is left alone for 15 minutes, then for twice as long e
 | The source of the text | Done | Every result names it, and lists every route that was tried |
 | Transcript with timestamps, and its translation | Done | Every result, also as SRT, VTT, text, Markdown and JSON |
 | A short paragraph and 4–8 key points with timestamps | Done | Written by an AI model once there is a key. Without one, they are the speaker's own sentences, as in [the samples](docs/samples) |
-| Processing time and estimated cost of each run | Done | Below every result |
+| Processing time and estimated cost of each run | Done | Next to every summary, and in detail under *How this ran* |
 | At least two fallbacks that switch by themselves | Done, six | [Fallbacks](docs/TEST_RESULTS.md#fallbacks) |
 | Videos longer than 60 minutes | Done | Two of 75 minutes in the [test results](docs/TEST_RESULTS.md) |
 | Private, removed, inaccessible or speechless videos: a clear error and no invented summary | Done | [Five such videos](docs/TEST_RESULTS.md#videos-that-cant-be-summarised) |

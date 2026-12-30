@@ -72,9 +72,10 @@ export interface Layout {
 }
 
 export function heroLayout(width: number, stretch: number, rtl: boolean): Layout {
-  const pitch = Math.min(18, width / (LETTERS + SHORTEST));
-  const longest = width / pitch - LETTERS;
-  const columns = Math.round(SHORTEST + (longest - SHORTEST) * stretch);
+  // A whole number of dots across, so that the stretched word ends exactly at the edge.
+  const across = Math.max(LETTERS + SHORTEST, Math.ceil(width / 18));
+  const pitch = width / across;
+  const columns = Math.round(SHORTEST + (across - LETTERS - SHORTEST) * stretch);
   return { pitch, letters: 1, columns, offset: rtl ? width - (LETTERS + columns) * pitch : 0 };
 }
 

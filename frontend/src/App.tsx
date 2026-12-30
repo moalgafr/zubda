@@ -2,15 +2,15 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import * as api from "./api";
 import type { Ask, Cue, KeyPoint, Lang, Past, RouteInfo, System } from "./api";
 import { progress } from "./forecast";
-import { Gist } from "./Gist";
 import { Home, LinkForm } from "./Home";
 import { Icon } from "./icons";
 import { Player, type PlayerControls } from "./Player";
-import { Receipt } from "./Receipt";
+import { Facts, Workings } from "./Receipt";
 import { Routes } from "./Routes";
 import { type RunState, useRun } from "./run";
 import { Stroke } from "./stroke/Stroke";
-import { passageAt, Transcript } from "./Transcript";
+import { SummaryPanel } from "./Summary";
+import { passageAt, Transcript, type TranscriptControls } from "./Transcript";
 import { clock, Ui, useWords } from "./words";
 import { Working } from "./Working";
 
@@ -47,7 +47,7 @@ function useServer(phase: RunState["phase"]) {
   return { system, past, now, reload: load };
 }
 
-/** /?v=VIDEO&lang=ar opens a finished video, so a result can be bookmarked and shared. */
+/** /?v=VIDEO&lang=ar opens a video that was processed before, so it can be bookmarked and shared. */
 function fromAddress(): { id: string; lang: Lang | null } | null {
   const q = new URLSearchParams(window.location.search);
   const id = videoIdOf(q.get("v") ?? "");
@@ -84,6 +84,7 @@ function Page({ theme, onTheme, onUi }: { theme: string; onTheme: () => void; on
   const [query, setQuery] = useState("");
   const [hits, setHits] = useState<number[]>([]);
   const player = useRef<PlayerControls>(null);
+  const transcript = useRef<TranscriptControls>(null);
 
   const fresh = useCallback(() => {
     setTime(null);
@@ -117,8 +118,8 @@ function Page({ theme, onTheme, onUi }: { theme: string; onTheme: () => void; on
     if (window.location.search) window.history.pushState(null, "", window.location.pathname);
   }, [fresh, stop]);
 
-  // A link to a finished video opens it. For any other video it only fills in the form, so
-  // that following a link never starts work nobody asked for.
+  // A link to a video that is finished, or still being worked on, opens it. For any other
+  // video it only fills in the form, so that following a link never starts work by itself.
   useEffect(() => {
     const open = () => {
       const wanted = fromAddress();
@@ -197,8 +198,9 @@ function Page({ theme, onTheme, onUi }: { theme: string; onTheme: () => void; on
           <LinkForm small value={link} lang={lang} onValue={setLink} onLang={changeLang} onSubmit={(u) => submit(u)} />
         )}
         <div className="top-end">
-          <button type="button" className="quiet" onClick={onUi} lang={ui === "ar" ? "en" : "ar"}>
-            {w.otherUi}
+          <button type="button" className="quiet" onClick={onUi} title={w.pageLanguage}>
+            <Icon name="globe" />
+            <span lang={ui === "ar" ? "en" : "ar"}>{w.otherUi}</span>
           </button>
           <button type="button" className="quiet" onClick={onTheme} aria-label={theme === "night" ? w.toDay : w.toNight}>
             <Icon name={theme === "night" ? "sun" : "moon"} />
@@ -262,24 +264,24 @@ function Page({ theme, onTheme, onUi }: { theme: string; onTheme: () => void; on
             ) : (
               <div className="player" data-phase="blank" />
             )}
-            {run.summary ? (
-              <Gist
+            {run.result && <Facts result={run.result} />}
+          </div>
+          <div className="body">
+            {run.summary && (
+              <SummaryPanel
                 summary={run.summary}
                 title={run.video?.title ?? ""}
                 lang={run.ask?.lang ?? lang}
                 spoken={run.transcript?.lang ?? "en"}
                 chosen={chosen}
                 onChoose={choose}
+                onRead={(p) => transcript.current?.show(p.passage)}
                 canWrite={hasModel && !!run.result && !run.result.simulated}
                 onWrite={() => run.ask && start({ url: run.ask.url, lang: run.ask.lang, rewrite: true })}
               />
-            ) : (
-              <p className="later">{run.transcript ? w.gistNow : w.gistLater}</p>
             )}
-          </div>
-          <div className="body">
             {run.result ? (
-              <Receipt result={run.result} routes={stops} />
+              <Workings result={run.result} routes={stops} />
             ) : (
               <Working run={run} routes={stops} onStop={home} />
             )}
@@ -297,6 +299,7 @@ function Page({ theme, onTheme, onUi }: { theme: string; onTheme: () => void; on
                 onHits={setHits}
                 onSeek={seek}
                 onListen={() => run.ask && start({ ...run.ask, from_audio: true })}
+                controls={transcript}
               />
             )}
           </div>

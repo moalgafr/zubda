@@ -8,13 +8,14 @@ function asText(s: Summary, title: string): string {
   return [title, s.paragraph, ...points].join("\n\n");
 }
 
-export function Gist({
+export function SummaryPanel({
   summary,
   title,
   lang,
   spoken,
   chosen,
   onChoose,
+  onRead,
   canWrite,
   onWrite,
 }: {
@@ -24,6 +25,8 @@ export function Gist({
   spoken: string;
   chosen: KeyPoint | null;
   onChoose: (p: KeyPoint) => void;
+  /** Goes to where a point was said, in the transcript. */
+  onRead: (p: KeyPoint) => void;
   /** Whether a language model could replace a summary made without one. */
   canWrite: boolean;
   onWrite: () => void;
@@ -38,16 +41,16 @@ export function Gist({
     window.setTimeout(() => setCopied(false), 1600);
   };
   return (
-    <section className="gist" aria-labelledby="gist">
+    <section className="summary" aria-labelledby="summary">
       <header>
-        <h2 id="gist">{w.gist}</h2>
+        <h2 id="summary">{w.summary}</h2>
         <button type="button" className="quiet" onClick={copy}>
           <Icon name={copied ? "check" : "copy"} />
           {copied ? w.copied : w.copy}
         </button>
       </header>
       <div dir={direction(lang)} lang={lang}>
-        <p className="gist-text">{summary.paragraph}</p>
+        <p className="summary-text">{summary.paragraph}</p>
         <ol className="points">
           {summary.points.map((p) => (
             <li key={`${p.start}-${p.title}`}>
@@ -61,6 +64,14 @@ export function Gist({
                   </q>
                 )}
               </button>
+              {p === chosen && (
+                <div className="point-more">
+                  <button type="button" className="quiet" dir={direction(ui)} lang={ui} onClick={() => onRead(p)}>
+                    {w.inTranscript}
+                    <Icon name="down" />
+                  </button>
+                </div>
+              )}
             </li>
           ))}
         </ol>

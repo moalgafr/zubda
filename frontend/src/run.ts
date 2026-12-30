@@ -137,6 +137,33 @@ export function useRun() {
   }, []);
   useEffect(() => close, [close]);
 
+  /** Shows a run as it happens. One that began before we came is first told from its start. */
+  const watch = useCallback(
+    (job: string) => {
+      const es = new EventSource(`/api/jobs/${job}/events`);
+      stream.current = es;
+      for (const name of SERVER_EVENTS) {
+        es.addEventListener(name, (m) => {
+          dispatch({ event: name, data: JSON.parse((m as MessageEvent).data) } as Event);
+          if (name !== "result" && name !== "failed") return;
+          going.current.delete(job);
+          close();
+        });
+      }
+      // The browser reconnects by itself and the server replays what was missed. If the
+      // job is gone (the server restarted), say so instead of retrying forever.
+      es.onerror = () => {
+        if (es.readyState !== EventSource.CLOSED) return;
+        close();
+        api.system().then(
+          () => dispatch({ event: "failed", data: LOST }),
+          (e) => dispatch({ event: "failed", data: (e as api.Refused).failure }),
+        );
+      };
+    },
+    [close],
+  );
+
   const begin = useCallback(
     async (ask: Ask) => {
       close();
@@ -148,47 +175,38 @@ export function useRun() {
         const started = await api.start(ask);
         if (started.status !== "done") going.current.set(started.id, id);
         if (mine !== turn.current) return;
-        if (started.status === "done") {
-          dispatch({ event: "result", data: started.result });
-          return;
-        }
-        const es = new EventSource(`/api/jobs/${started.id}/events`);
-        stream.current = es;
-        for (const name of SERVER_EVENTS) {
-          es.addEventListener(name, (m) => {
-            dispatch({ event: name, data: JSON.parse((m as MessageEvent).data) } as Event);
-            if (name !== "result" && name !== "failed") return;
-            going.current.delete(started.id);
-            close();
-          });
-        }
-        // The browser reconnects by itself and the server replays what was missed. If the
-        // job is gone (the server restarted), say so instead of retrying forever.
-        es.onerror = () => {
-          if (es.readyState !== EventSource.CLOSED) return;
-          close();
-          api.system().then(
-            () => dispatch({ event: "failed", data: LOST }),
-            (e) => dispatch({ event: "failed", data: (e as api.Refused).failure }),
-          );
-        };
+        if (started.status === "done") dispatch({ event: "result", data: started.result });
+        else watch(started.id);
       } catch (e) {
         if (mine === turn.current) {
           dispatch({ event: "failed", data: e instanceof api.Refused ? e.failure : LOST });
         }
       }
     },
-    [close],
+    [close, watch],
   );
 
-  /** Opens a finished result. Does nothing if this video hasn't been processed. */
-  const show = useCallback(async (id: string, lang: Lang) => {
-    const mine = ++turn.current;
-    const found = await api.result(id, lang).catch(() => null);
-    if (!found || mine !== turn.current) return;
-    dispatch({ event: "begin", data: { url: id, lang } });
-    dispatch({ event: "result", data: found });
-  }, []);
+  /** Opens a video that was asked for before: a run still going is joined, a finished one is
+   * shown. For any other video it does nothing. */
+  const show = useCallback(
+    async (id: string, lang: Lang) => {
+      const mine = ++turn.current;
+      const now = await api.busy(id, lang).catch(() => null);
+      if (mine !== turn.current) return;
+      if (now?.id) {
+        video.current = id;
+        going.current.set(now.id, id);
+        dispatch({ event: "begin", data: now.ask });
+        watch(now.id);
+        return;
+      }
+      const found = await api.result(id, lang).catch(() => null);
+      if (!found || mine !== turn.current) return;
+      dispatch({ event: "begin", data: { url: id, lang } });
+      dispatch({ event: "result", data: found });
+    },
+    [watch],
+  );
 
   /** Back to the start page. The run goes on without us, and can be joined again. */
   const leave = useCallback(() => {

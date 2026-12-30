@@ -1,54 +1,62 @@
-import { useId, useState } from "react";
+import { useState } from "react";
 import type { Result, RouteInfo } from "./api";
 import { progress } from "./forecast";
 import { Icon } from "./icons";
 import { Routes } from "./Routes";
 import { modelName, useWords } from "./words";
 
-/** Where the text came from, how long it took and what it cost, with the workings below. */
-export function Receipt({ result, routes }: { result: Result; routes: RouteInfo[] }) {
+/** Where the text came from, how long it took and what it cost. */
+export function Facts({ result }: { result: Result }) {
   const { w, f } = useWords();
   const { transcript: t, run } = result;
-  const [open, setOpen] = useState(false);
-  const id = useId();
-  const how = t.origin !== "captions" ? (w.routes[t.route] ?? t.route) : t.auto ? w.byMachine : w.byPeople;
+  const by = t.route === "local" ? w.here : w.by(w.routes[t.route] ?? t.route);
+  const how = t.origin !== "captions" ? by : t.auto ? w.byMachine : w.byPeople;
   return (
-    <section className="receipt">
-      <dl className="facts">
-        <div>
-          <dt>{w.textFrom}</dt>
-          <dd title={t.detail}>
-            {w.origin[t.origin]}
-            <small>{how}</small>
-          </dd>
-        </div>
-        <Translator engine={result.translation.engine} />
-        <div>
-          <dt>{w.took}</dt>
-          <dd>
-            {f.span(result.cached ? result.served_ms : run.timings.total_ms)}
-            {result.cached ? (
-              <small>{w.cached(f.span(run.timings.total_ms))}</small>
-            ) : (
-              run.transcript_cached && <small>{w.reusedText}</small>
-            )}
-          </dd>
-        </div>
-        <div>
-          <dt>{w.cost}</dt>
-          <dd>{f.usd(result.cached ? 0 : run.cost_usd)}</dd>
-        </div>
-        <button type="button" className="quiet" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
-          {w.howItRan}
-          <Icon name="down" />
-        </button>
-      </dl>
-      {result.simulated && <p className="notice">{w.simulated}</p>}
-      <div id={id} hidden={!open} className="workings">
-        <Routes routes={routes} stops={progress(routes, run.attempts, false)} />
-        <Times result={result} />
-        <Costs result={result} />
+    <dl className="facts">
+      <div>
+        <dt>{w.textFrom}</dt>
+        <dd title={t.detail}>
+          {w.origin[t.origin]} <small>{how}</small>
+        </dd>
       </div>
+      <Translator engine={result.translation.engine} />
+      <div>
+        <dt>{w.took}</dt>
+        <dd>
+          {f.span(result.cached ? result.served_ms : run.timings.total_ms)}{" "}
+          {result.cached ? (
+            <small>{w.cached(f.span(run.timings.total_ms))}</small>
+          ) : (
+            run.transcript_cached && <small>{w.reusedText}</small>
+          )}
+        </dd>
+      </div>
+      <div>
+        <dt>{w.cost}</dt>
+        <dd>{f.usd(result.cached ? 0 : run.cost_usd)}</dd>
+      </div>
+    </dl>
+  );
+}
+
+/** The same in full: every route that was tried, the time of each step, the price of each call. */
+export function Workings({ result, routes }: { result: Result; routes: RouteInfo[] }) {
+  const { w } = useWords();
+  return (
+    <section className="workings">
+      {result.simulated && <p className="notice">{w.simulated}</p>}
+      <details>
+        <summary>
+          <h2>{w.howItRan}</h2>
+          <small>{w.howHint}</small>
+          <Icon name="down" />
+        </summary>
+        <div>
+          <Routes routes={routes} stops={progress(routes, result.run.attempts, false)} />
+          <Times result={result} />
+          <Costs result={result} />
+        </div>
+      </details>
     </section>
   );
 }
@@ -58,13 +66,12 @@ function Translator({ engine }: { engine: string }) {
   const { w } = useWords();
   if (!engine) return null;
   const names = engine.split(" + ").map((x) => (x === "human captions" ? w.origin.captions : modelName(x.replace(/ \(.*/, ""))));
-  const how = engine === "human captions" ? w.byPeople : /^[^+]*\(on this device\)$/.test(engine) && w.routes.local;
+  const how = engine === "human captions" ? w.byPeople : /^[^+]*\(on this device\)$/.test(engine) && w.here;
   return (
     <div>
       <dt>{w.view.translation}</dt>
       <dd>
-        {names.join(" + ")}
-        {how && <small>{how}</small>}
+        {names.join(" + ")} {how && <small>{how}</small>}
       </dd>
     </div>
   );

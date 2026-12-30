@@ -50,6 +50,13 @@ describe("the path a video has taken", () => {
   it("calls the rest not needed once it is over", () => {
     expect(doing(progress(routes, [attempt("a", "ok")], false))).toEqual(["ok", "unused", "unused"]);
   });
+  it("tells routes that lack a key from those that were skipped", () => {
+    const locked = [route("a"), route("b", { unavailable: "no API key" }), route("c", { unavailable: "no API key" })];
+    const tried = [attempt("a", "skipped", "COOLING"), attempt("b", "skipped", "NO_KEY")];
+    expect(doing(progress(locked, tried, true))).toEqual(["skipped", "nokey", "nokey"]);
+    const silent = [attempt("a", "skipped", "NO_CAPTIONS"), attempt("b", "skipped", "NO_CAPTIONS")];
+    expect(doing(progress(locked, silent, true))).toEqual(["skipped", "nokey", "nokey"]);
+  });
   it("arcs over routes that were skipped", () => {
     expect(onPath("skipped")).toBe(false);
     expect(onPath("failed")).toBe(true);

@@ -31,6 +31,15 @@ describe("layout", () => {
     expect(at(0)).toBeLessThan(at(0.5));
     expect(at(0.5)).toBeLessThan(at(1));
   });
+  it("ends exactly at the edge of the page when stretched all the way", () => {
+    for (const width of [320, 390, 768, 1257, 1288]) {
+      for (const rtl of [false, true]) {
+        const { pitch, columns, offset } = heroLayout(width, 1, rtl);
+        expect(offset).toBeCloseTo(0);
+        expect((LETTERS + columns) * pitch).toBeCloseTo(width);
+      }
+    }
+  });
   it("starts from the right in Arabic", () => {
     expect(heroLayout(1200, 0, false).offset).toBe(0);
     expect(heroLayout(1200, 0, true).offset).toBeGreaterThan(0);

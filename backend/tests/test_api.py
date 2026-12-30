@@ -1,6 +1,7 @@
 import asyncio
 import json
 import re
+import threading
 
 import pytest
 from conftest import FakeLLM, FakeSource, make_transcript, make_video
@@ -119,6 +120,42 @@ def test_same_request_joins_the_running_job_and_can_be_cancelled(serve):
     assert c.delete(f"/api/jobs/{first}").json() == {"cancelled": True}
     assert follow(c, first)[-1][2]["code"] == "CANCELLED"
     c.delete(f"/api/jobs/{other}")
+
+
+def test_a_run_that_is_stopping_is_not_joined(serve):
+    began = threading.Event()
+
+    async def stubborn(_):
+        began.set()
+        try:
+            await asyncio.sleep(30)
+        finally:
+            await asyncio.sleep(1)
+
+    c = serve([FakeSource("captions", stubborn, limit=60)])
+    first = c.post("/api/jobs", json={"url": URL}).json()["id"]
+    assert began.wait(5)
+    c.delete(f"/api/jobs/{first}")
+    assert c.get("/api/jobs", params={"video": ID, "lang": "en"}).json() == {"id": None}
+    second = c.post("/api/jobs", json={"url": URL}).json()["id"]
+    assert second != first
+    c.delete(f"/api/jobs/{second}")
+
+
+def test_a_reloaded_page_finds_the_run_it_was_watching(serve):
+    async def slow(_):
+        await asyncio.sleep(30)
+
+    def look(lang):
+        return c.get("/api/jobs", params={"video": ID, "lang": lang}).json()
+
+    c = serve([FakeSource("captions", slow, limit=60)])
+    job = c.post("/api/jobs", json={"url": URL, "lang": "ar"}).json()["id"]
+    assert look("en") == {"id": None}
+    assert (look("ar")["id"], look("ar")["ask"]["url"]) == (job, ID)
+    c.delete(f"/api/jobs/{job}")
+    follow(c, job)
+    assert look("ar") == {"id": None}
 
 
 def test_unknown_job(serve):

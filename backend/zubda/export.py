@@ -49,7 +49,7 @@ def export(r: Result, fmt: str, translated: bool = False) -> str:
 
 
 def _markdown(r: Result) -> str:
-    """Everything a run produced, in one page: gist, evidence, how it was made, transcript."""
+    """Everything a run produced, in one page: summary, evidence, how it was made, transcript."""
 
     def link(t: float) -> str:
         return f"[{clock(t)}]({r.video.url}&t={int(t)}s)"
