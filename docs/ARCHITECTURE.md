@@ -18,7 +18,7 @@ YouSumm is a mobile app without a web version. Its site publishes finished summa
 | Assumed | Speech recognition was tried and dropped: two pages from March 2025 say `deepgram`, none later. | Page data |
 | Assumed | Long videos are split and processed in parallel: a 1–2 hour video has 60% more insights than a 30–60 minute one in the same time. | Timings |
 
-Only finished summaries are public, so how often it fails is unknown. Store reviews mention links that return nothing and trouble with hour-long videos.
+This is a view from outside. We did not run the app, which exists only for phones, and only finished summaries are public, so how often it fails is unknown. Store reviews mention links that return nothing and trouble with hour-long videos.
 
 ## 2. Fallback chain
 
@@ -43,7 +43,7 @@ The proof of concept puts the free routes first, since it runs on one home conne
 
 **Accuracy.** We compared both free Arabic options with captions written by people, on two talks, one Saudi and one Jordanian, 24 minutes in total. YouTube's automatic captions differed in 25.1% of words, and our local model (Cohere Transcribe Nano) in 24.8%. So the usual advice to replace automatic Arabic captions is not worth it with a small model: it took minutes and gained nothing. It should pay off with a stronger one. On the public Arabic leaderboard Cohere's full model gets 20.0% of words wrong, Nano 22.3% and Whisper large-v3 36.9%, which is why Whisper comes last for Arabic. Before launch we need our own test set: two hours of Gulf, Egyptian, Levantine and Maghrebi speech, transcribed by people, scored per dialect. English is easier: on a 75-minute lecture the local model differed in 11.8% of words, not counting "um" and "uh", and 95% of its lines began within two seconds of the human captions.
 
-**Silence.** Speech models invent text over music and noise. A voice detector runs first, so a video of rain ends in "no speech" after 13 seconds without reaching the model.
+**Silence.** Speech models invent text over music and noise. A voice detector runs first, so a video of rain ends in "no speech" after ten seconds without reaching the model.
 
 **Getting the audio.** YouTube's [terms](https://www.youtube.com/t/terms) forbid downloading without permission. The proof of concept does it with `yt-dlp`, for demonstration only. In production we would, in this order: let creators connect their channel, where the official API allows reading captions; accept uploads of a file the user has the rights to; sign licences with publishers; and pass public links to Gemini, which reads the video inside Google. That last one still leaves the rights question with us.
 
@@ -54,7 +54,7 @@ The proof of concept puts the free routes first, since it runs on one home conne
 | Job | First choice | Second | Free or self-hosted option |
 |---|---|---|---|
 | Captions | Supadata, $47 for 30,000 a month | ScrapeCreators, $47 for 25,000, no expiry | `youtube-transcript-api`, `yt-dlp`: free, blocked in data centres |
-| Speech | Cohere Transcribe 2.0, $0.09 an hour | ElevenLabs Scribe v2, $0.20, for hard dialect | Cohere's open model on our own GPU, about $540 a month, which pays off above 6,000 hours of audio |
+| Speech | Cohere Transcribe 2.0 through OpenRouter, $0.09 an hour | ElevenLabs Scribe v2, $0.20, for hard dialect | Cohere's open model on our own GPU, about $540 a month, which pays off above 6,000 hours of audio |
 | Language | Claude Opus 5.6 | Any OpenAI-compatible model | OPUS-MT with extracted sentences: free, and much weaker on dialect |
 
 None of the caption services publishes an Arabic error rate or, except SearchAPI, an uptime promise. That is the reason for two of them and for our own monitoring.
@@ -98,7 +98,7 @@ We recommend the third row, if Arabic readers can't tell the translations apart 
 
 | Weeks | Work | Done when |
 |---|---|---|
-| 1 | Legal view on sources. Accounts with Supadata, Cohere and Claude. Arabic test set ordered. | The allowed sources are written down |
+| 1 | Legal view on sources. Accounts with Supadata, OpenRouter (for Cohere) and Claude. Arabic test set ordered. | The allowed sources are written down |
 | 2–3 | Postgres, queue, worker, sign-in, second caption service, uploads. | 500 mixed videos in a day, 95% with text or a correct reason |
 | 4 | Arabic comparison of speech and translation models. | A model chosen per dialect, from our own numbers |
 | 5 | Monitoring, cost limits, load and failure tests. | Each provider switched off in turn without an outage |

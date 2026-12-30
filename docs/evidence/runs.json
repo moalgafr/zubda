@@ -395,12 +395,12 @@
   "asked": "en",
   "what": "Rain, no speech",
   "without": "",
-  "when": "2026-12-30 01:10",
+  "when": "2026-12-30 12:25",
   "title": "5 Minutes of Rain and Thunderstorm Sounds For Focus, Relaxing and Sleep ⛈️ Epidemic ASMR",
   "minutes": 5.0,
   "outcome": "NO_SPEECH",
   "seconds": {
-   "total": 13.3
+   "total": 10.4
   },
   "attempts": [
    {
@@ -437,7 +437,7 @@
     "route": "local",
     "status": "failed",
     "code": "NO_SPEECH",
-    "ms": 12386
+    "ms": 9599
    }
   ]
  },
@@ -446,10 +446,10 @@
   "asked": "en",
   "what": "Private",
   "without": "",
-  "when": "2026-12-30 01:10",
+  "when": "2026-12-30 12:26",
   "outcome": "VIDEO_PRIVATE",
   "seconds": {
-   "total": 0.5
+   "total": 0.7
   },
   "attempts": []
  },
@@ -458,10 +458,10 @@
   "asked": "en",
   "what": "Removed",
   "without": "",
-  "when": "2026-12-30 01:10",
+  "when": "2026-12-30 12:26",
   "outcome": "VIDEO_REMOVED",
   "seconds": {
-   "total": 0.4
+   "total": 0.5
   },
   "attempts": []
  },
@@ -470,10 +470,10 @@
   "asked": "en",
   "what": "Age-restricted",
   "without": "",
-  "when": "2026-12-30 01:10",
+  "when": "2026-12-30 12:26",
   "outcome": "AGE_RESTRICTED",
   "seconds": {
-   "total": 0.6
+   "total": 0.7
   },
   "attempts": []
  },
@@ -482,10 +482,10 @@
   "asked": "en",
   "what": "Does not exist",
   "without": "",
-  "when": "2026-12-30 01:10",
+  "when": "2026-12-30 12:26",
   "outcome": "VIDEO_NOT_FOUND",
   "seconds": {
-   "total": 0.3
+   "total": 0.4
   },
   "attempts": []
  },
@@ -796,5 +796,155 @@
   },
   "cost_usd": 0,
   "hosted_estimate_usd": 0.232
+ },
+ "HLDiiaXmg5o:en:refused": {
+  "id": "HLDiiaXmg5o",
+  "asked": "en",
+  "what": "Arabic lecture in demo.html, automatic captions only",
+  "without": "",
+  "when": "2026-12-30 12:20",
+  "title": "الميتوكوندريا",
+  "minutes": 3.4,
+  "outcome": "ok",
+  "spoken": "ar",
+  "source": "speech_recognition",
+  "route": "local",
+  "detail": "cohere-transcribe-2.0-nano (int8)",
+  "flags": [],
+  "attempts": [
+   {
+    "route": "captions",
+    "status": "failed",
+    "code": "BLOCKED",
+    "ms": 2107
+   },
+   {
+    "route": "ytdlp",
+    "status": "skipped",
+    "code": "SAME_UPSTREAM"
+   },
+   {
+    "route": "supadata",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "cohere",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "gemini",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "local",
+    "status": "ok",
+    "ms": 69719
+   }
+  ],
+  "words": 296,
+  "passages": 11,
+  "translation": {
+   "status": "done",
+   "engine": "OPUS-MT (on this device)"
+  },
+  "summary": {
+   "mode": "extractive",
+   "engine": "LexRank (on this device)",
+   "points": 4,
+   "evidence": {
+    "extract": 4
+   },
+   "dropped": 0
+  },
+  "seconds": {
+   "look_up": 1.2,
+   "transcript": 71.8,
+   "translation": 6.5,
+   "summary": 6.5,
+   "total": 86.1
+  },
+  "cost_usd": 0,
+  "hosted_estimate_usd": 0.0661,
+  "cached_ms": 1
+ },
+ "6W0MHZ4jb4A:ar:refused": {
+  "id": "6W0MHZ4jb4A",
+  "asked": "ar",
+  "what": "English lecture in demo.html, captions by people",
+  "without": "",
+  "when": "2026-12-30 12:21",
+  "title": "Lecture One: The Chemical History of a Candle - The Sources of its Flame (2/6)",
+  "minutes": 11.8,
+  "outcome": "ok",
+  "spoken": "en",
+  "source": "speech_recognition",
+  "route": "local",
+  "detail": "cohere-transcribe-2.0-nano (int8)",
+  "flags": [],
+  "attempts": [
+   {
+    "route": "captions",
+    "status": "skipped",
+    "code": "COOLING"
+   },
+   {
+    "route": "ytdlp",
+    "status": "skipped",
+    "code": "COOLING"
+   },
+   {
+    "route": "supadata",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "cohere",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "groq",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "gemini",
+    "status": "skipped",
+    "code": "NO_KEY"
+   },
+   {
+    "route": "local",
+    "status": "ok",
+    "ms": 226195
+   }
+  ],
+  "words": 2270,
+  "passages": 37,
+  "translation": {
+   "status": "done",
+   "engine": "OPUS-MT (on this device)"
+  },
+  "summary": {
+   "mode": "extractive",
+   "engine": "LexRank (on this device)",
+   "points": 5,
+   "evidence": {
+    "extract": 5
+   },
+   "dropped": 0
+  },
+  "seconds": {
+   "look_up": 0.9,
+   "transcript": 226.2,
+   "translation": 27.9,
+   "summary": 7.6,
+   "total": 262.6
+  },
+  "cost_usd": 0,
+  "hosted_estimate_usd": 0.1976,
+  "cached_ms": 2
  }
 }

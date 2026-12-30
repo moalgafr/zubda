@@ -1,6 +1,6 @@
 # Test results
 
-**In short.** We ran 14 videos: nine with speech, five that can't be summarised. All nine came back with a transcript, a translation and a summary, whether they had captions or not, including two of 75 minutes. The other five ended with the right reason and no summary. With captions, an 18-minute talk takes about half a minute. Without them, listening takes between a quarter and half of the video's length on an old laptop. Asking again takes a few milliseconds. Everything here ran without an API key and cost nothing. The weakest part is the offline translation of Arabic dialect.
+**In short.** We ran 16 videos: eleven with speech, five that can't be summarised. All eleven came back with a transcript, a translation and a summary, whether they had captions or not, including two of 75 minutes. The other five ended with the right reason and no summary. With captions, an 18-minute talk takes about half a minute. Without them, listening takes between a quarter and half of the video's length on an old laptop. Asking again takes a few milliseconds. Everything here ran without an API key and cost nothing. The weakest part is the offline translation of Arabic dialect.
 
 ## How we tested
 
@@ -18,25 +18,27 @@ On a 2017 laptop (Intel Core i5-7300U with two cores, 8 GB of memory, no graphic
 | [Arabic talk in Egyptian dialect, no captions](https://www.youtube.com/watch?v=Dgj9fQYbCZY) | 12.6 min | English | speech recognition | 5 min 6 s | 42.9 s | 9.2 s | 5 min 58 s | 3 ms | $0.18 |
 | [Arabic talk, no captions, answered in Arabic](https://www.youtube.com/watch?v=now2Yu5WduU) | 7.5 min | Arabic | speech recognition | 2 min 55 s | not needed | under 0.1 s | 2 min 56 s | 1 ms | $0.06 |
 | [English talk, no captions](https://www.youtube.com/watch?v=dh0pJdgY6Lc) | 3.3 min | Arabic | speech recognition | 95.4 s | 9.6 s | 6.4 s | 1 min 52 s | 1 ms | $0.08 |
+| [Arabic lecture in demo.html, automatic captions only](https://www.youtube.com/watch?v=HLDiiaXmg5o); YouTube refused us | 3.4 min | English | speech recognition | 71.8 s | 6.5 s | 6.5 s | 86.1 s | 1 ms | $0.07 |
+| [English lecture in demo.html, captions by people](https://www.youtube.com/watch?v=6W0MHZ4jb4A); YouTube refused us | 11.8 min | Arabic | speech recognition | 3 min 46 s | 27.9 s | 7.6 s | 4 min 23 s | 2 ms | $0.20 |
 | [English lecture over an hour, captions by people](https://www.youtube.com/watch?v=jGwO_UgTS7I) | 75.3 min | Arabic | human captions | 2.0 s | 3 min 29 s | 6.7 s | 3 min 39 s | 15 ms | $0.89 |
 | [Arabic podcast over an hour, captions by people](https://www.youtube.com/watch?v=6GI89f8TuCc) | 74.9 min | Arabic | human captions | 1.9 s | not needed | 0.1 s | 3.1 s | 5 ms | $0.13 |
 | [The same lecture, caption routes switched off](https://www.youtube.com/watch?v=jGwO_UgTS7I) | 75.3 min | English | speech recognition | 19 min 55 s | not needed | 0.5 s | 19 min 57 s | not measured | $0.23 |
 
 *Again* is the time to get the same result a second time. *Hosted price* is what the run would cost at list prices with Cohere for speech and Claude Opus 5.6 for language. We spent $0.
 
-The English talk appears twice because YouTube refused our caption requests the second time. Zubda then listened to the audio without being told to. The last row is the slowest run: speech recognition on a lecture of 75 minutes, while other programs were busy on the same laptop.
+The English talk appears twice because YouTube refused our caption requests the second time. Zubda then listened to the audio without being told to. The two demo lectures have captions as well, but YouTube was refusing us again when we measured them. The last row is the slowest run: speech recognition on a lecture of 75 minutes, while other programs were busy on the same laptop.
 
-After these runs we improved how key points are chosen without a key. That step takes less than a second and returns as many points as before, so the times still hold. The judgement of the summaries further down is about the final version.
+After the first runs we improved how key points are chosen without a key. That step takes less than a second and returns as many points as before, so the times still hold. The judgement of the summaries further down is about the final version.
 
 ## Videos that can't be summarised
 
 | Video | Ends with | After |
 | --- | --- | --- |
-| [Rain, no speech](https://www.youtube.com/watch?v=vw8WxcIoixY) | `NO_SPEECH` | 13.3 s |
-| [Private](https://www.youtube.com/watch?v=yZIXLfi8CZQ) | `VIDEO_PRIVATE` | 0.5 s |
-| [Removed](https://www.youtube.com/watch?v=6SJNVb0GnPI) | `VIDEO_REMOVED` | 0.4 s |
-| [Age-restricted](https://www.youtube.com/watch?v=HtVdAasjOgU) | `AGE_RESTRICTED` | 0.6 s |
-| [Does not exist](https://www.youtube.com/watch?v=Q39EVAstoRM) | `VIDEO_NOT_FOUND` | 0.3 s |
+| [Rain, no speech](https://www.youtube.com/watch?v=vw8WxcIoixY) | `NO_SPEECH` | 10.4 s |
+| [Private](https://www.youtube.com/watch?v=yZIXLfi8CZQ) | `VIDEO_PRIVATE` | 0.7 s |
+| [Removed](https://www.youtube.com/watch?v=6SJNVb0GnPI) | `VIDEO_REMOVED` | 0.5 s |
+| [Age-restricted](https://www.youtube.com/watch?v=HtVdAasjOgU) | `AGE_RESTRICTED` | 0.7 s |
+| [Does not exist](https://www.youtube.com/watch?v=Q39EVAstoRM) | `VIDEO_NOT_FOUND` | 0.4 s |
 
 Each of them shows the reader what happened and what to try instead. None of them produced a summary.
 
@@ -54,7 +56,18 @@ The brief asks for at least two. There are seven routes to the text, so six fall
 | The language model fails, breaks its format or answers in the wrong language | It is asked again, then the next model, then the offline method | In tests, and live with a small local model |
 | Every route fails | The run ends with the reason for each route, and no summary | Live, with routes switched off |
 
-To see it yourself, switch routes off in the browser, or run `./run.sh run <link> --without captions,ytdlp`.
+To see it yourself, switch routes off in the browser, or use `--without captions,ytdlp` in a terminal. The [README](../README.md#use-it) has the full command.
+
+## Starting it on a computer with nothing installed
+
+| Computer | What we did | Result |
+|---|---|---|
+| Windows 10, with Python hidden from it | Double-clicked `start.bat`, in a folder with a space and Arabic letters in its name | It fetched Python and everything else, and the browser opened after 4 min 29 s. We then processed both demo lectures in both languages |
+| Ubuntu 24.04 without Python | `bash run.sh` | Ready after 3 min 5 s, and in 2 s the next time |
+| Docker | `docker compose up --build` | An image of 743 MB, built in under a minute and a half. YouTube refused the captions of the first video, so it took 5 min 17 s, download of the speech model included |
+| macOS | Not tested, we had no Mac | |
+
+The app used up to 1.9 GB of memory while it was recognising speech.
 
 ## Accuracy of the transcripts
 
@@ -88,22 +101,21 @@ Dialect fails in telling ways: Saudi *abi* ("I want") was read as "my father". A
 
 ## Quality of the summaries
 
-**Without a key** the key points are the speaker's own sentences, picked by an algorithm. They can't be invented, but they can be dull: of 58 points in 11 videos, 41 made sense alone and said something the video is about (same judge as above). The Stanford lecture did worst, with 4 of 8, because much of it is about course rules.
+**Without a key** the key points are the speaker's own sentences, picked by an algorithm (examples [in English](samples/arabic-lecture-to-english.md) and [in Arabic](samples/english-lecture-to-arabic.md)). They can't be invented, but they can be dull: of 58 points in 11 videos, 41 made sense alone and said something the video is about (same judge as above). The Stanford lecture did worst, with 4 of 8, because much of it is about course rules.
 
-**With a model** each key point must quote the transcript, and code looks the quote up before showing the point. We had no key for a large model, so we tried a small open one (Qwen3.5 with 2 billion parameters) on the same laptop. It is too small for this job, which made it a good test of the checks:
+**With a model** each key point must quote the transcript, and code looks the quote up before showing the point. We tried this with Qwen3.5, an open model of 2 billion parameters, on the same laptop. It is too small for the job, which made it a good test of the checks:
 
 - **It translated its quotes.** Summarising an Arabic video in English, it quoted the speaker in English, so none of the quotes were in the transcript and the points were dropped. The request now ends by naming the language to quote in. In the last run all four quotes were real.
 - **It changed word endings while copying.** Zubda now shows the words that were said, not the model's copy of them.
 - **Asked for Arabic, it wrote English.** Zubda now refuses that, asks once more, and then moves on to the next model.
 - **It invented a detail.** It had the speaker mention kangaroos, which never came up. That was in the opening paragraph, which is checked only for numbers and language.
-
-Writing the summary and translation of a 3-minute video took it almost 7 minutes. [The result](samples/arabic-lecture-to-english.md) is in the samples, next to [one made without any language model](samples/english-lecture-to-arabic.md). How good the summaries by Claude, Gemini or Groq are remains to be judged with a key.
+- **It was slow.** The summary and translation of a 3-minute video took almost 7 minutes.
 
 ## Limits
 
-- **Claude, Gemini, Groq, Cohere and Supadata were not run,** because no keys were available. Their adapters follow the vendors' documentation, and their tests replay the formats described there. Docker was not run either.
+- **The hosted services have not given a real answer yet.** Claude, Gemini, Groq, Cohere and Supadata need keys, and we had none. Their adapters follow the vendors' documentation, and their tests replay the formats described there. We also sent each service one request with a made-up key. All of them answered, and that showed one mistake, now fixed: Google reports a wrong key with code 400, not 401.
 - **YouTube can refuse a home connection too.** It did so several times during the day, once for more than an hour. Results then take minutes instead of seconds.
 - **Only the key points of a written summary are tied to a quote.** The opening paragraph is not checked sentence by sentence.
 - **Offline translation of dialect is poor,** and nobody fluent in Arabic has reviewed any of the output.
 - **Two Arabic talks are a small sample.** The accuracy figures show the order of magnitude, not a ranking.
-- **One laptop, one video at a time.** Other programs were running during some tests, so a quiet machine should be faster. We did not test many users at once.
+- **One busy laptop, one video at a time.** We did not test many users at once.

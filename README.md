@@ -6,44 +6,86 @@ Paste a YouTube link and choose Arabic or English. Zubda returns the transcript 
 
 ![A result: the word زبدة drawn from the video's speech, with key points marked on it](docs/images/result.png)
 
-*In the picture: [The Chemical History of a Candle, lecture one](https://www.youtube.com/watch?v=6W0MHZ4jb4A) by engineerguy, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), transcribed and translated on a laptop without any key.*
+*In the picture: [The Chemical History of a Candle, lecture one](https://www.youtube.com/watch?v=6W0MHZ4jb4A) by engineerguy, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), transcribed and translated by Zubda.*
+
+## See it without installing anything
+
+Double-click [`demo.html`](demo.html). It opens in your browser and holds Zubda's own page with two finished videos, one Arabic and one English, each summarised in both languages. You can read, search and download everything in them.
+
+To process other videos, start the app.
 
 ## Start it
 
-You need Python 3.11 or newer. You don't need an API key, Node or ffmpeg.
+Nothing has to be installed first. The start script fetches what is missing, Python included, and keeps it in this folder.
 
-**Windows**
+| What you need | |
+|---|---|
+| Computer | Windows 10 or 11 (64-bit, Intel or AMD), a Mac with an Apple chip and macOS 14 or newer, or 64-bit Linux |
+| Memory | 8 GB, with 2 GB free |
+| Disk | 3 GB: up to 0.8 GB for the app and 2.1 GB for the models |
+| Internet | Yes, for YouTube and for the first start |
+| Not needed | API key, payment, graphics card, Python, Node, ffmpeg |
 
-```powershell
-powershell -ExecutionPolicy Bypass -File run.ps1
-```
+**Windows.** Right-click the zip and choose *Extract All*. In the new folder, double-click `start.bat`, which Windows may show as just *start*. If Windows shows a blue warning, choose *More info*, then *Run anyway*. The first start took four and a half minutes on our old laptop. Then the browser opens by itself.
 
-**macOS or Linux**
+**macOS or Linux.** In a terminal, in this folder:
 
 ```bash
-./run.sh
+bash run.sh
 ```
 
-**Docker** (written but not built yet, because no Docker engine was available)
+**Docker**
 
 ```bash
 docker compose up --build
 ```
 
-Then open http://localhost:8000. The first start installs about 550 MB of packages. The models that run on your computer are downloaded when they are first needed: 955 MB for speech, 485 MB for each direction of translation. To fetch everything in advance, add `setup` to the start command, for example `./run.sh setup`.
+On macOS, Linux and Docker, open http://localhost:8000 yourself.
+
+The models that run on your computer are downloaded when they are first needed: 955 MB for speech and 485 MB for each direction of translation, so the first video takes longer. To fetch them beforehand, run `powershell -ExecutionPolicy Bypass -File run.ps1 setup` on Windows, or `bash run.sh setup`.
+
+| If this happens | Do this |
+|---|---|
+| "Port 8000 is taken" | Zubda may already be running: open http://localhost:8000. Otherwise copy `.env.example` to `.env`, add the line `ZUBDA_PORT=8080`, and start again |
+| The installation stops | Start it again. It needs pypi.org, and nuget.org (Windows) or github.com if Python is missing. Some company networks block them |
+| A video with captions takes minutes | YouTube is refusing your address for the moment, so Zubda listens to the audio instead. The result page says so |
+| You want to remove it | Delete this folder. The models are in `.cache/huggingface` in your user folder, which other programs may share |
+
+We [tested this](docs/TEST_RESULTS.md#starting-it-on-a-computer-with-nothing-installed) on Windows 10 and Ubuntu 24.04, both without Python, and with Docker. We had no Mac to test on.
+
+## Videos to try
+
+Paste a link, or pick an example on the start page. [Test results](docs/TEST_RESULTS.md) has the times for all of them.
+
+| Link | What it shows |
+|---|---|
+| https://www.youtube.com/watch?v=arj7oStGLkU | English talk with captions by people, 14 minutes |
+| https://www.youtube.com/watch?v=lgyPlO5ydSU | Arabic talk with captions by people, 9 minutes |
+| https://www.youtube.com/watch?v=foBHMKhSHu4 | Arabic talk with automatic captions only, 18 minutes |
+| https://www.youtube.com/watch?v=dh0pJdgY6Lc | English talk without captions, 3 minutes |
+| https://www.youtube.com/watch?v=r_Yrf3KmgdU | Arabic news report without captions, 3 minutes |
+| https://www.youtube.com/watch?v=jGwO_UgTS7I | English lecture of 75 minutes |
+| https://www.youtube.com/watch?v=6GI89f8TuCc | Arabic podcast of 75 minutes |
+| https://www.youtube.com/watch?v=HLDiiaXmg5o | Arabic lecture, 3 minutes, also in `demo.html` |
+| https://www.youtube.com/watch?v=6W0MHZ4jb4A | English lecture, 12 minutes, also in `demo.html` |
+| https://www.youtube.com/watch?v=vw8WxcIoixY | Rain: nobody speaks, so there is no summary |
+| https://www.youtube.com/watch?v=yZIXLfi8CZQ | A private video |
+| https://www.youtube.com/watch?v=6SJNVb0GnPI | A removed video |
+
+Only the two lectures in `demo.html` are in this repository as finished results, because their licence (CC BY) allows it. The words of the other videos belong to other people.
 
 ## Add a key for better summaries
 
 Without a key, the summary is made of the speaker's own sentences, so it can't claim anything that wasn't said, but it reads like excerpts. The translation comes from a small offline model that copes with standard Arabic and often misreads dialect. One key replaces both.
 
-Copy `.env.example` to `.env` and fill in what you have:
+Copy `.env.example` to `.env`, fill in what you have, and start Zubda again:
 
 | Key | What it adds | Price |
 |---|---|---|
 | `ANTHROPIC_API_KEY` | AI-written summaries, and translation | Paid. About $0.06 to $0.90 per test video |
 | `GEMINI_API_KEY` | Summaries, translation, and speech from the link alone | Free tier |
-| `GROQ_API_KEY` | Summaries, translation, and fast speech recognition | Free tier of 8,000 tokens a minute, so long videos wait in between |
-| `COHERE_API_KEY` | The most accurate affordable Arabic speech recognition | Free trial key |
+| `GROQ_API_KEY` | Summaries, translation, and fast speech recognition | Free tier of 8,000 tokens a minute and 30 minutes of speech an hour, so best for short videos |
+| `COHERE_API_KEY` | The most accurate affordable Arabic speech recognition | Free key for tests, 1,000 requests a month |
 | `SUPADATA_API_KEY` | Captions when YouTube refuses your machine | 100 videos a month free |
 | `ZUBDA_OPENAI_BASE_URL` and `ZUBDA_OPENAI_MODEL` | Summaries and translation by a model you run yourself, for example with Ollama | Free, and slow without a graphics card |
 
@@ -51,17 +93,20 @@ In place of `ANTHROPIC_API_KEY` you can also sign in with [`ant auth login`](htt
 
 Videos you processed without a key don't have to be transcribed again: ask for one a second time, and the model works from the saved transcript.
 
-`.env` is ignored by Git, and there are no keys in this repository. `./run.sh doctor` shows what is configured and which route comes next.
+`.env` is ignored by Git, and there are no keys in this repository. The `doctor` command shows what is configured and which routes are ready.
 
 ## Use it
 
 In the browser, try the examples under the link field. The map of routes below them has a switch for each one: turn a route off, run the same video again, and watch the next one take over.
 
-In a terminal:
+In a terminal, for example with two routes switched off:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File run.ps1 run "https://www.youtube.com/watch?v=arj7oStGLkU" --lang ar --without captions,ytdlp
+```
 
 ```bash
-./run.sh run "https://www.youtube.com/watch?v=dh0pJdgY6Lc" --lang ar
-./run.sh run "https://www.youtube.com/watch?v=arj7oStGLkU" --lang ar --without captions,ytdlp
+bash run.sh run "https://www.youtube.com/watch?v=arj7oStGLkU" --lang ar --without captions,ytdlp
 ```
 
 As a service: `POST /api/jobs` with `{"url": "...", "lang": "ar"}`, then follow `GET /api/jobs/{id}/events`. Interactive documentation is at http://localhost:8000/docs.
@@ -88,20 +133,30 @@ A service that refuses us is left alone for 15 minutes, then for twice as long e
 
 ## What was asked for, and where it is
 
-| Asked for | Where |
-|---|---|
-| Source code and setup | This page, [`backend/`](backend), [`frontend/`](frontend) |
-| Architecture document | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), also as [PDF](docs/ARCHITECTURE.pdf) |
-| Test results with time, cost and limitations | [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md) |
-| Complete sample outputs, unedited | [docs/samples/](docs/samples) |
-| Paid providers with pricing and reasons | [docs/PROVIDERS.md](docs/PROVIDERS.md) |
-| Actual time spent | [Below](#time-spent) |
+| The brief asks for | State | Where |
+|---|---|---|
+| A YouTube link and an output language, English or Arabic | Done | Start page, `run` command, API |
+| The source of the text | Done | Every result names it, and lists every route that was tried |
+| Transcript with timestamps, and its translation | Done | Every result, also as SRT, VTT, text, Markdown and JSON |
+| A short paragraph and 4–8 key points with timestamps | Done | Written by an AI model once there is a key. Without one, they are the speaker's own sentences, as in [the samples](docs/samples) |
+| Processing time and estimated cost of each run | Done | Below every result |
+| At least two fallbacks that switch by themselves | Done, six | [Fallbacks](docs/TEST_RESULTS.md#fallbacks) |
+| Videos longer than 60 minutes | Done | Two of 75 minutes in the [test results](docs/TEST_RESULTS.md) |
+| Private, removed, inaccessible or speechless videos: a clear error and no invented summary | Done | [Five such videos](docs/TEST_RESULTS.md#videos-that-cant-be-summarised) |
+| Videos processed before come back at once | Done | 1 to 15 milliseconds |
+| Test on six videos: Arabic, English, with and without captions, over 60 minutes | Done | [16 videos](docs/TEST_RESULTS.md) |
+| Paid providers with price, limits and benefit | Done | [PROVIDERS.md](docs/PROVIDERS.md), also as [PDF](docs/PROVIDERS.pdf) |
+| No keys in the repository | Done | Keys go into `.env`, which Git ignores |
+| How YouSumm works, evidence apart from assumptions | Partly | [Section 1](docs/ARCHITECTURE.md#1-how-yousumm-works), from 478 of its public pages and the store listings. We did not run the phone app |
+| Architecture document with the other seven topics, 2–4 pages | Done | [ARCHITECTURE.md](docs/ARCHITECTURE.md), 3 pages as [PDF](docs/ARCHITECTURE.pdf) |
+| Test results with time, cost and limitations | Done | [TEST_RESULTS.md](docs/TEST_RESULTS.md), also as [PDF](docs/TEST_RESULTS.pdf) |
+| Actual time spent | Open | [Below](#time-spent) |
 
 ## Limits and assumptions
 
 - **Downloading audio from YouTube is for demonstration only.** YouTube's terms forbid it without permission. The architecture document describes the routes we would use in production.
-- **Not tested against live services:** Supadata, Cohere, Groq, Gemini and Claude. No keys were available, so their adapters were written from the vendors' documentation, and their tests replay the response formats described there. Try them with your keys before relying on them.
-- **Written summaries** were tried on real videos only with a small open model, which was good enough to test the checks but not to judge quality. The summaries in the test results come from the offline method.
+- **No real answer yet from the hosted services:** Supadata, Cohere, Groq, Gemini and Claude. No key was available. Their adapters follow the vendors' documentation, and a request with a made-up key reached every service and was refused as expected. Try them with your keys before relying on them.
+- **AI-written summaries** need a key or a model of your own. Without one, summaries are made of the speaker's own sentences, as in the demo and the samples.
 - **Dialect.** Offline translation is usable for standard Arabic and poor for dialect, Egyptian above all.
 - **Speed.** Speech recognition on an old two-core laptop takes between a quarter and half of the video's length, and one video is recognised at a time.
 - **YouTube may refuse you.** During testing it refused a home connection several times, once for more than an hour. Zubda then listens to the audio instead, which takes longer.
@@ -118,16 +173,17 @@ A service that refuses us is left alone for 15 minutes, then for twice as long e
 backend/zubda/     the pipeline: youtube, router, sources/, quality, translate, summarize, verify, api
 backend/tests/     tests, with no network access
 frontend/src/      the interface (React, TypeScript). stroke/ draws the word as a timeline
-tools/             the measurements behind the documents: matrix, word_errors, monthly_cost
-docs/              architecture, results, providers, and the raw numbers in evidence/
+tools/             the measurements behind the documents (matrix, word_errors, monthly_cost), and make_demo
+docs/              architecture, results and providers, each also as PDF, and the raw numbers in evidence/
 ```
 
 ```bash
 pip install -r requirements.txt pytest pytest-asyncio respx ruff
-cd backend && python -m pytest          # about a minute
-cd frontend && npm ci && npm test       # needs Node 22 or newer
+cd backend && python -m pytest          # needs no key and no network
+cd ../frontend && npm ci && npm test    # needs Node 22 or newer
 npm run dev                             # interface on port 5173, talking to the server on 8000
 npm run build                           # writes backend/zubda/static, which is committed
+python ../tools/make_demo.py            # writes demo.html from the built interface and docs/samples
 ```
 
 Built with [yt-dlp](https://github.com/yt-dlp/yt-dlp), [youtube-transcript-api](https://github.com/jdepoix/youtube-transcript-api), [Cohere Transcribe](https://cohere.com/blog/transcribe-2) (Apache-2.0), [OPUS-MT](https://github.com/Helsinki-NLP/OPUS-MT-train) (CC-BY-4.0), [faster-whisper](https://github.com/SYSTRAN/faster-whisper) and the [Readex Pro](https://github.com/ThomasJockin/readexpro) typeface (OFL).

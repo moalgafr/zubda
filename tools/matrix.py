@@ -32,6 +32,8 @@ from zubda.pipeline import Pipeline, Request  # noqa: E402
 OUT = ROOT / "docs" / "evidence" / "runs.json"
 CAPTION_ROUTES = "captions,ytdlp,supadata"
 REFUSED = ":refused"
+#: YouTube turned us away in this run, or so recently that we did not ask again.
+REFUSALS = {"BLOCKED", "COOLING"}
 
 
 @dataclass(frozen=True)
@@ -54,6 +56,8 @@ CASES = [
     Case("Dgj9fQYbCZY", "en", "Arabic talk in Egyptian dialect, no captions"),
     Case("now2Yu5WduU", "ar", "Arabic talk, no captions, answered in Arabic"),
     Case("dh0pJdgY6Lc", "ar", "English talk, no captions"),
+    Case("HLDiiaXmg5o", "en", "Arabic lecture in demo.html, automatic captions only"),
+    Case("6W0MHZ4jb4A", "ar", "English lecture in demo.html, captions by people"),
     Case("jGwO_UgTS7I", "ar", "English lecture over an hour, captions by people"),
     Case("6GI89f8TuCc", "ar", "Arabic podcast over an hour, captions by people"),
     Case("jGwO_UgTS7I", "en", "The same lecture, caption routes switched off", CAPTION_ROUTES),
@@ -142,7 +146,7 @@ async def run(cases: list[Case]) -> None:
         for case in cases:
             print(f"{case.id} -> {case.lang}  {case.what}", flush=True)
             record = await measure(pipe, case)
-            refused = any(a.get("code") == "BLOCKED" for a in record["attempts"])
+            refused = any(a.get("code") in REFUSALS for a in record["attempts"])
             runs = load() | {case.key + REFUSED * refused: record}
             OUT.parent.mkdir(parents=True, exist_ok=True)
             text = json.dumps(runs, ensure_ascii=False, indent=1)
