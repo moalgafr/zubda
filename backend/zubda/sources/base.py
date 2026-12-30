@@ -62,7 +62,8 @@ class Source(ABC):
         return None
 
     @abstractmethod
-    def timeout(self, video: Video) -> float: ...
+    def timeout(self, video: Video) -> float | None:
+        """Seconds the router gives this route. ``None``: the route keeps its own time."""
 
     @abstractmethod
     async def fetch(self, ctx: Context) -> Transcript: ...

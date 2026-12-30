@@ -36,18 +36,23 @@ class LocalASR(Source):
             return f"longer than {limit} min"
         return None
 
-    def timeout(self, video: Video) -> float:
+    def timeout(self, video: Video) -> None:
+        return None  # waiting for another video must not count: see fetch
+
+    def limit(self, video: Video) -> float:
         return 900 + video.duration * 2  # includes a possible first-time model download
 
     async def fetch(self, ctx: Context) -> Transcript:
-        segments = group(await ctx.audio.speech(ctx.note))
-        if not segments:
-            raise VideoError("NO_SPEECH", "no voice detected in the audio")
-        samples = await ctx.audio.samples(ctx.note)
+        limit = self.limit(ctx.video)
+        async with asyncio.timeout(limit):
+            segments = group(await ctx.audio.speech(ctx.note))
+            if not segments:
+                raise VideoError("NO_SPEECH", "no voice detected in the audio")
+            samples = await ctx.audio.samples(ctx.note)
         stop = threading.Event()
         if local.turn.locked():
             ctx.note(None, "Waiting for another video to finish")
-        async with local.turn:
+        async with local.turn, asyncio.timeout(limit):
             work = asyncio.create_task(asyncio.to_thread(self._run, ctx, samples, segments, stop))
             try:
                 return await asyncio.shield(work)
@@ -69,7 +74,7 @@ class LocalASR(Source):
         done, began, cues = 0, time.perf_counter(), []
         for a, b in segments:
             if stop.is_set():
-                raise SourceError("TIMEOUT", "stopped")
+                break  # nobody is waiting for the result any more
             text = clean(speak(as_float(samples[a:b])))
             if text:
                 found = spread(text, a / SR, b / SR)

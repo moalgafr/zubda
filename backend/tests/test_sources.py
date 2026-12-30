@@ -1,11 +1,14 @@
+import asyncio
 import itertools
 import json
+import time
 
 import httpx
 import numpy as np
 import pytest
 import respx
-from conftest import make_video
+from conftest import make_transcript, make_video
+from zubda import local
 from zubda.audio import SR, AudioFile, chunks, encode_ogg, group, quiet_cut
 from zubda.errors import SourceError, VideoError
 from zubda.models import CaptionTrack
@@ -13,6 +16,7 @@ from zubda.sources import Context
 from zubda.sources.captions import choose, human_target, parse_json3
 from zubda.sources.gemini_url import GeminiUrl, read_interaction, seconds
 from zubda.sources.hosted_asr import CohereASR, GroqASR
+from zubda.sources.local_asr import LocalASR
 from zubda.sources.supadata import URL as SUPADATA
 from zubda.sources.supadata import Supadata
 
@@ -225,6 +229,58 @@ async def test_one_failed_part_fails_the_route_with_its_reason(ctx):
     with pytest.raises(SourceError) as e:
         await GroqASR().fetch(with_audio(ctx, seconds=1500))
     assert (e.value.code, e.value.retry_after) == ("QUOTA", 7)
+
+
+# --- On this computer -----------------------------------------------------------------------
+
+
+async def test_waiting_in_line_does_not_use_up_the_time_limit(ctx, monkeypatch):
+    """One video is recognised at a time, and the one before may take half an hour."""
+    monkeypatch.setattr(local, "turn", asyncio.Semaphore(1))
+    monkeypatch.setattr(LocalASR, "limit", lambda *_: 0.1)
+    monkeypatch.setattr(LocalASR, "_run", lambda *_: make_transcript(origin="speech_recognition"))
+    source, notes = LocalASR(), []
+    ctx.note = lambda _, text: notes.append(text)
+    async with local.turn:
+        next_in_line = asyncio.create_task(source.fetch(with_audio(ctx)))
+        await asyncio.sleep(0.3)
+    assert (await next_in_line).cues
+    assert notes == ["Waiting for another video to finish"]
+    assert source.timeout(ctx.video) is None, "the router would count the wait"
+
+
+@pytest.mark.parametrize("ended_by", ["the user", "the time limit"])
+async def test_ending_recognition_early_is_quick_and_quiet(ctx, monkeypatch, ended_by):
+    heard, errors = [], []
+
+    def speak(_):
+        time.sleep(0.02)
+        heard.append("words")
+        return "words"
+
+    def watched(*args, work=LocalASR._run):
+        try:
+            return work(*args)
+        except Exception as e:
+            errors.append(e)  # nobody is left to handle it: asyncio would print it
+            raise
+
+    monkeypatch.setattr(local, "turn", asyncio.Semaphore(1))
+    monkeypatch.setattr(LocalASR, "_engine", lambda *_: (speak, "fake"))
+    monkeypatch.setattr(LocalASR, "_run", watched)
+    if ended_by == "the time limit":
+        monkeypatch.setattr(LocalASR, "limit", lambda *_: 0.1)
+    with_audio(ctx, seconds=600)
+    ctx.audio._speech = [(i * 6 * SR, (i * 6 + 4) * SR) for i in range(100)]
+    run = asyncio.create_task(LocalASR().fetch(ctx))
+    if ended_by == "the user":
+        await asyncio.sleep(0.1)
+        run.cancel()
+    with pytest.raises(asyncio.CancelledError if ended_by == "the user" else TimeoutError):
+        await run
+    assert len(heard) < 50
+    assert errors == []
+    assert not local.turn.locked()
 
 
 # --- Gemini ---------------------------------------------------------------------------------
