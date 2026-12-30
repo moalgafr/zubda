@@ -1,6 +1,7 @@
 .git
 .env
 .venv
+.zubda-python*
 data
 docs
 frontend

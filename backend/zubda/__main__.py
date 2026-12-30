@@ -11,7 +11,10 @@ from __future__ import annotations
 import argparse
 import asyncio
 import logging
+import socket
 import sys
+import webbrowser
+from contextlib import suppress
 
 from .config import get_settings
 from .errors import VideoError
@@ -30,6 +33,7 @@ def main(argv: list[str] | None = None) -> int:
     serve = commands.add_parser("serve", help="start the web app")
     serve.add_argument("--host")
     serve.add_argument("--port", type=int)
+    serve.add_argument("--open", action="store_true", help="open the browser once it is ready")
 
     run = commands.add_parser("run", help="process one video")
     run.add_argument("url")
@@ -50,17 +54,45 @@ def main(argv: list[str] | None = None) -> int:
         return asyncio.run(_doctor())
     if args.command == "setup":
         return _setup()
-    return _serve(getattr(args, "host", None), getattr(args, "port", None))
+    if args.command is None:
+        args = parser.parse_args(["serve"])
+    return _serve(args.host, args.port, args.open)
 
 
-def _serve(host: str | None, port: int | None) -> int:
+def _serve(host: str | None, port: int | None, browser: bool) -> int:
     import uvicorn
 
     s = get_settings()
     host, port = host or s.host, port or s.port
-    print(f"Zubda is running at http://{'localhost' if host == '127.0.0.1' else host}:{port}")
-    uvicorn.run("zubda.api:create_app", factory=True, host=host, port=port, log_level="warning")
-    return 0
+    v6 = ":" in host
+    here = host in ("127.0.0.1", "0.0.0.0", "::1", "::")
+    url = f"http://{'localhost' if here else f'[{host}]' if v6 else host}:{port}"
+    try:
+        socket.create_server((host, port), family=socket.AF_INET6 if v6 else socket.AF_INET).close()
+    except OSError:
+        print(
+            f"Port {port} is taken. If Zubda is already running, open {url}\n"
+            "Otherwise choose another port with the setting ZUBDA_PORT, for example 8080.",
+            file=sys.stderr,
+        )
+        return 1
+
+    class Server(uvicorn.Server):
+        async def startup(self, sockets=None) -> None:
+            await super().startup(sockets)
+            if self.started:
+                print(
+                    f"Zubda is running at {url}\nTo stop it, close this window or press Ctrl+C.",
+                    flush=True,
+                )
+                if browser:
+                    webbrowser.open(url)
+
+    app = "zubda.api:create_app"
+    server = Server(uvicorn.Config(app, factory=True, host=host, port=port, log_level="warning"))
+    with suppress(KeyboardInterrupt):  # Ctrl+C is how people stop it, not a crash
+        server.run()
+    return 0 if server.started else 1
 
 
 async def _run(args) -> int:

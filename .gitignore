@@ -1,5 +1,6 @@
 .env
 .venv/
+.zubda-python*/
 data/
 node_modules/
 __pycache__/
