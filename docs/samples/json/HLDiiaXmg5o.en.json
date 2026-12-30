@@ -1,0 +1,325 @@
+{
+ "video": {
+  "id": "HLDiiaXmg5o",
+  "title": "الميتوكوندريا",
+  "channel": "المقررات المفتوحة - Open Courses",
+  "duration": 201.0,
+  "spoken": "ar",
+  "tracks": [
+   {
+    "lang": "ar",
+    "name": "Arabic (auto-generated)",
+    "auto": true
+   }
+  ]
+ },
+ "lang": "en",
+ "transcript": {
+  "lang": "ar",
+  "origin": "speech_recognition",
+  "route": "local",
+  "detail": "cohere-transcribe-2.0-nano (int8)",
+  "auto": false,
+  "cues": [
+   {
+    "start": 1.64,
+    "end": 2.88,
+    "text": "الميتوكوندريا."
+   },
+   {
+    "start": 2.88,
+    "end": 19.51,
+    "text": "الميتوكوندريا هي أحد الأجزاء الهامة في تركيب الخلايا الحيوانية والنباتية، والتي تقع في السيتوبلازم ويطلق عليها مصنع الطاقة، فهي المسؤولة عن إنتاج الطاقة التي يمكن استخدامها في باقي الخلية."
+   },
+   {
+    "start": 19.75,
+    "end": 26.0,
+    "text": "فهل تعلم ما هو تركيبها وكيف تتم عملية إنتاج الطاقة داخلها؟"
+   },
+   {
+    "start": 26.0,
+    "end": 34.52,
+    "text": "شكل وتركيب الميتوكوندريا تختلف الميتوكوندريا في أعدادها داخل الخلية من نوع لآخر"
+   },
+   {
+    "start": 34.86,
+    "end": 50.27,
+    "text": "فهناك نوع من الخلايا البسيطة التي قد تحتوي على واحدة أو اثنين فقط من الميتوكوندريا، كما تختلف أشكالها، فقد تكون على شكل فقاعة مستديرة أو قضيب طويل."
+   },
+   {
+    "start": 50.27,
+    "end": 54.04,
+    "text": "أما عن تركيبها، فتتميز بوجود غشائين."
+   },
+   {
+    "start": 54.25,
+    "end": 65.44,
+    "text": "أحدهما خارجي، وهو عبارة عن غشاء رقيق يضم العديد من بروتينات النقل التي تجعله يتميز بنفاذية المواد خلاله."
+   },
+   {
+    "start": 65.44,
+    "end": 70.39,
+    "text": "أما الثاني فهو الغشاء الداخلي ذو الشكل المجعد."
+   },
+   {
+    "start": 70.54,
+    "end": 85.98,
+    "text": "كثير الثنيات أو الطيات فيما يطلق عليها الأعراف، والتي تساعد على زيادة مساحة سطح الغشاء الداخلي، مما يزيد من فاعلية الميتوكوندريا للقيام بعملياتها الحيوية."
+   },
+   {
+    "start": 86.6,
+    "end": 106.2,
+    "text": "وذلك لأن الأعراف هي التي يتم عليها نقل الإلكترونات بخطوتين، وهما الأولى سلسلة نقل الإلكترونات، والتي تنتهي بتكوين جزيئات الماء، وهو ماء الأيض، والثانية الأكسدة الفوسفاتية."
+   },
+   {
+    "start": 106.86,
+    "end": 111.19,
+    "text": "والتي تنتهي بتكوين الطاقة على هيئة ATP."
+   },
+   {
+    "start": 112.49,
+    "end": 128.5,
+    "text": "كما تحاط هذه الثنيات من داخل الغشاء بمجموعة من البروتينات والريبوسومات والحمض النووي، وبداخل الميتوكوندريا يوجد السائل الحشوي، والذي يتم فيه أغلب التفاعلات الكيميائية."
+   },
+   {
+    "start": 129.96,
+    "end": 133.0,
+    "text": "إنتاج الطاقة في الميتوكوندريا."
+   },
+   {
+    "start": 133.0,
+    "end": 148.73,
+    "text": "تقوم الميتوكوندريا بواسطة الإنزيمات الموجودة فيها باستخلاص الطاقة من المركبات المتواجدة في الخلية في شكل كربوهيدرات، بروتينات أو دهون، وتخلطهم مع الأكسجين."
+   },
+   {
+    "start": 148.97,
+    "end": 161.18,
+    "text": "وذلك لإنتاج جزيء الطاقة أو ما يطلق عليه adenosine ثلاثي الفوسفات ATP، وهو المركب الرئيسي لتخزين الطاقة في الخلايا."
+   },
+   {
+    "start": 161.18,
+    "end": 167.29,
+    "text": "وليست هذه هي الوظيفة الوحيدة التي تقوم بها الميتوكوندريا."
+   },
+   {
+    "start": 167.66,
+    "end": 171.98,
+    "text": "بل إن لها وظائف أخرى عديدة تتمثل فيما يلي."
+   },
+   {
+    "start": 171.98,
+    "end": 182.36,
+    "text": "تعتبر الميتوكوندريا هي المركز التنفسي في الخلية، كونها غنية بالإنزيمات الضرورية لعملية التنفس الخلوي."
+   },
+   {
+    "start": 182.36,
+    "end": 187.1,
+    "text": "هذا بالإضافة إلى دورها في انقسام ونمو الخلايا."
+   },
+   {
+    "start": 187.53,
+    "end": 200.18,
+    "text": "وذلك لاحتوائها على DNA والريبوسومات الخاصة بها، والتي تساعدها على الانقسام داخل السيتوبلازم بصورة مستقلة عن انقسام الخلية."
+   }
+  ],
+  "timing": "segment",
+  "flags": [],
+  "human_translations": {}
+ },
+ "passages": [
+  {
+   "i": 0,
+   "start": 1.64,
+   "end": 19.51,
+   "text": "الميتوكوندريا. الميتوكوندريا هي أحد الأجزاء الهامة في تركيب الخلايا الحيوانية والنباتية، والتي تقع في السيتوبلازم ويطلق عليها مصنع الطاقة، فهي المسؤولة عن إنتاج الطاقة التي يمكن استخدامها في باقي الخلية.",
+   "translation": "Mitochondria. The mitochondria is one of the important parts in the synthesis of animal and plant cells, which are located in the cytoplasm and are called the power plant, which is a plant that is used to create cells. They are responsible for producing energy that can be used in the rest of the cell."
+  },
+  {
+   "i": 1,
+   "start": 19.75,
+   "end": 34.52,
+   "text": "فهل تعلم ما هو تركيبها وكيف تتم عملية إنتاج الطاقة داخلها؟ شكل وتركيب الميتوكوندريا تختلف الميتوكوندريا في أعدادها داخل الخلية من نوع لآخر",
+   "translation": "Do you know how it is produced and how the energy is produced? The shape and structure of mitochondria vary in their numbers within the cell from one type to another."
+  },
+  {
+   "i": 2,
+   "start": 34.86,
+   "end": 50.27,
+   "text": "فهناك نوع من الخلايا البسيطة التي قد تحتوي على واحدة أو اثنين فقط من الميتوكوندريا، كما تختلف أشكالها، فقد تكون على شكل فقاعة مستديرة أو قضيب طويل.",
+   "translation": "There are some simple cells that may contain only one or two mitochondria. As their shapes vary, they may be in the form of a round bubble or long rod."
+  },
+  {
+   "i": 3,
+   "start": 50.27,
+   "end": 65.44,
+   "text": "أما عن تركيبها، فتتميز بوجود غشائين. أحدهما خارجي، وهو عبارة عن غشاء رقيق يضم العديد من بروتينات النقل التي تجعله يتميز بنفاذية المواد خلاله.",
+   "translation": "As for its composition, it is characterized by the presence of membranes. One of them is external, a thin membrane with many transport proteins that makes it porous."
+  },
+  {
+   "i": 4,
+   "start": 65.44,
+   "end": 85.98,
+   "text": "أما الثاني فهو الغشاء الداخلي ذو الشكل المجعد. كثير الثنيات أو الطيات فيما يطلق عليها الأعراف، والتي تساعد على زيادة مساحة سطح الغشاء الداخلي، مما يزيد من فاعلية الميتوكوندريا للقيام بعملياتها الحيوية.",
+   "translation": "The second is the inner membrane with a curly shape. Many folds or folds in the so-called conventions, which help to increase the surface area of the inner membrane, increasing the effectiveness of the mitochondria to carry out its vital operations."
+  },
+  {
+   "i": 5,
+   "start": 86.6,
+   "end": 106.2,
+   "text": "وذلك لأن الأعراف هي التي يتم عليها نقل الإلكترونات بخطوتين، وهما الأولى سلسلة نقل الإلكترونات، والتي تنتهي بتكوين جزيئات الماء، وهو ماء الأيض، والثانية الأكسدة الفوسفاتية.",
+   "translation": "This is because it is the conventions that are on which electrons are transferred in two steps, the first being the chain of electron transfer, Which ends with the formation of water molecules, which is metabolic water, and the second phosphate oxidation."
+  },
+  {
+   "i": 6,
+   "start": 106.86,
+   "end": 128.5,
+   "text": "والتي تنتهي بتكوين الطاقة على هيئة ATP. كما تحاط هذه الثنيات من داخل الغشاء بمجموعة من البروتينات والريبوسومات والحمض النووي، وبداخل الميتوكوندريا يوجد السائل الحشوي، والذي يتم فيه أغلب التفاعلات الكيميائية.",
+   "translation": "It ends with the formation of energy in the form of ATP. These folds are also surrounded by proteins, ribosomes and DNA from within the membrane, and inside the mitochondria is the visceral fluid, in which most chemical reactions take place."
+  },
+  {
+   "i": 7,
+   "start": 129.96,
+   "end": 148.73,
+   "text": "إنتاج الطاقة في الميتوكوندريا. تقوم الميتوكوندريا بواسطة الإنزيمات الموجودة فيها باستخلاص الطاقة من المركبات المتواجدة في الخلية في شكل كربوهيدرات، بروتينات أو دهون، وتخلطهم مع الأكسجين.",
+   "translation": "Energy production in mitochondria. Mitochondrial enzymes extract energy from compounds in the cell in the form of carbohydrates, proteins or fats, and mix them with oxygen."
+  },
+  {
+   "i": 8,
+   "start": 148.97,
+   "end": 167.29,
+   "text": "وذلك لإنتاج جزيء الطاقة أو ما يطلق عليه adenosine ثلاثي الفوسفات ATP، وهو المركب الرئيسي لتخزين الطاقة في الخلايا. وليست هذه هي الوظيفة الوحيدة التي تقوم بها الميتوكوندريا.",
+   "translation": "This is to produce an energy molecule or adenosine triphosphate ATP, which is the main compound for storing energy in cells. This is not the only function of mitochondria."
+  },
+  {
+   "i": 9,
+   "start": 167.66,
+   "end": 182.36,
+   "text": "بل إن لها وظائف أخرى عديدة تتمثل فيما يلي. تعتبر الميتوكوندريا هي المركز التنفسي في الخلية، كونها غنية بالإنزيمات الضرورية لعملية التنفس الخلوي.",
+   "translation": "Rather, it has many other functions as follows. Mitochondria are the respiratory center of the cell, being rich in enzymes necessary for cellular respiration."
+  },
+  {
+   "i": 10,
+   "start": 182.36,
+   "end": 200.18,
+   "text": "هذا بالإضافة إلى دورها في انقسام ونمو الخلايا. وذلك لاحتوائها على DNA والريبوسومات الخاصة بها، والتي تساعدها على الانقسام داخل السيتوبلازم بصورة مستقلة عن انقسام الخلية.",
+   "translation": "This is in addition to its role in cell division and growth. This is because they contain their own DNA and ribosomes, which help them divide within the cytoplasm independently of cell division."
+  }
+ ],
+ "translation": {
+  "status": "done",
+  "engine": "OPUS-MT (on this device)",
+  "detail": ""
+ },
+ "summary": {
+  "paragraph": "The shape and structure of mitochondria vary in their numbers within the cell from one type to another. Mitochondrial enzymes extract energy from compounds in the cell in the form of carbohydrates, proteins or fats, and mix them with oxygen. This is not the only function of mitochondria.",
+  "points": [
+   {
+    "start": 2.88,
+    "passage": 0,
+    "title": "The mitochondria is one of the important parts in the synthesis of animal and plant cells, which are located in the cytoplasm and are called the power plant, which is a plant that is used to create cells. They are responsible for producing energy that can be used in the rest of the cell.",
+    "detail": "",
+    "quote": "الميتوكوندريا هي أحد الأجزاء الهامة في تركيب الخلايا الحيوانية والنباتية، والتي تقع في السيتوبلازم ويطلق عليها مصنع الطاقة، فهي المسؤولة عن إنتاج الطاقة التي يمكن استخدامها في باقي الخلية.",
+    "evidence": "extract"
+   },
+   {
+    "start": 70.54,
+    "passage": 4,
+    "title": "Many folds or folds in the so-called conventions, which help to increase the surface area of the inner membrane, increasing the effectiveness of the mitochondria to carry out its vital operations.",
+    "detail": "",
+    "quote": "كثير الثنيات أو الطيات فيما يطلق عليها الأعراف، والتي تساعد على زيادة مساحة سطح الغشاء الداخلي، مما يزيد من فاعلية الميتوكوندريا للقيام بعملياتها الحيوية.",
+    "evidence": "extract"
+   },
+   {
+    "start": 112.49,
+    "passage": 6,
+    "title": "These folds are also surrounded by proteins, ribosomes and DNA from within the membrane, and inside the mitochondria is the visceral fluid, in which most chemical reactions take place.",
+    "detail": "",
+    "quote": "كما تحاط هذه الثنيات من داخل الغشاء بمجموعة من البروتينات والريبوسومات والحمض النووي، وبداخل الميتوكوندريا يوجد السائل الحشوي، والذي يتم فيه أغلب التفاعلات الكيميائية.",
+    "evidence": "extract"
+   },
+   {
+    "start": 171.98,
+    "passage": 9,
+    "title": "Mitochondria are the respiratory center of the cell, being rich in enzymes necessary for cellular respiration.",
+    "detail": "",
+    "quote": "تعتبر الميتوكوندريا هي المركز التنفسي في الخلية، كونها غنية بالإنزيمات الضرورية لعملية التنفس الخلوي.",
+    "evidence": "extract"
+   }
+  ],
+  "mode": "extractive",
+  "engine": "LexRank (on this device)",
+  "dropped": 0,
+  "unverified_numbers": [],
+  "failed": []
+ },
+ "run": {
+  "attempts": [
+   {
+    "route": "captions",
+    "label": "YouTube captions",
+    "status": "failed",
+    "code": "BLOCKED",
+    "detail": "YouTube refused this server (HTTP 429)",
+    "ms": 1544
+   },
+   {
+    "route": "ytdlp",
+    "label": "yt-dlp captions",
+    "status": "skipped",
+    "code": "SAME_UPSTREAM",
+    "detail": "YouTube captions was just refused by the same service",
+    "ms": 0
+   },
+   {
+    "route": "supadata",
+    "label": "Supadata API",
+    "status": "skipped",
+    "code": "NO_KEY",
+    "detail": "no API key",
+    "ms": 0
+   },
+   {
+    "route": "cohere",
+    "label": "Cohere Transcribe",
+    "status": "skipped",
+    "code": "NO_KEY",
+    "detail": "no API key",
+    "ms": 0
+   },
+   {
+    "route": "gemini",
+    "label": "Gemini (by link)",
+    "status": "skipped",
+    "code": "NO_KEY",
+    "detail": "no API key",
+    "ms": 0
+   },
+   {
+    "route": "local",
+    "label": "On-device speech recognition",
+    "status": "ok",
+    "code": "",
+    "detail": "cohere-transcribe-2.0-nano (int8)",
+    "ms": 72972
+   }
+  ],
+  "timings": {
+   "probe_ms": 848,
+   "transcript_ms": 74521,
+   "translation_ms": 6722,
+   "summary_ms": 7205,
+   "total_ms": 89300,
+   "translation_from_ms": 82577,
+   "summary_from_ms": 75371
+  },
+  "costs": [],
+  "estimate_usd": 0.0661,
+  "transcript_cached": false,
+  "cost_usd": 0.0
+ },
+ "created_at": 1798617605.6489134,
+ "version": 1,
+ "simulated": false,
+ "cached": false,
+ "served_ms": 0
+}

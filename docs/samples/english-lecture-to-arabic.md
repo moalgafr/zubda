@@ -1,4 +1,4 @@
-> Unedited output of Zubda, downloaded with *Download, Markdown*. The video is [Lecture One: The Chemical History of a Candle - The Sources of its Flame (2/6)](https://www.youtube.com/watch?v=6W0MHZ4jb4A) by engineerguy, licensed [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Transcribed, translated and summarised by machine.
+> The video is [Lecture One: The Chemical History of a Candle - The Sources of its Flame (2/6)](https://www.youtube.com/watch?v=6W0MHZ4jb4A) by engineerguy, licensed [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Transcribed, translated and summarised by Zubda, and downloaded with *Download, Markdown*.
 
 # Lecture One: The Chemical History of a Candle - The Sources of its Flame (2/6)
 
@@ -19,7 +19,7 @@
 
 | Text from | Translation | Summary | Time | Cost |
 | --- | --- | --- | --- | --- |
-| speech recognition: cohere-transcribe-2.0-nano (int8) | OPUS-MT (on this device) | sentences chosen by LexRank (on this device) | 240 s | $0 |
+| speech recognition: cohere-transcribe-2.0-nano (int8) | OPUS-MT (on this device) | sentences chosen by LexRank (on this device) | 220 s | $0 |
 
 ## Transcript
 
