@@ -36,6 +36,16 @@ AUDIO = "youtube-audio"
 FORMATS = ("ba[abr<=72]/ba/worst[acodec!=none]",) * 2 + ("ba/worst[acodec!=none]",)
 
 
+class _Quiet:
+    """Takes the messages yt-dlp would print. It prints every failed try as an error, even one
+    we are about to repeat, and then raises the same message for us to handle."""
+
+    def debug(self, message: str) -> None:
+        log.debug("yt-dlp: %s", message)
+
+    warning = error = debug
+
+
 def ytdlp_options(settings: Settings) -> dict:
     """Options shared by both yt-dlp routes.
 
@@ -50,7 +60,8 @@ def ytdlp_options(settings: Settings) -> dict:
     options = {
         "quiet": True,
         "noprogress": True,
-        "no_warnings": True,
+        "logger": _Quiet(),
+        "color": "never",  # colour codes would end up in the reason shown for a failed route
         "noplaylist": True,
         "socket_timeout": 20,
         "retries": 2,

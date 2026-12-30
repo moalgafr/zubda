@@ -1,11 +1,12 @@
 """Fetching audio: which refusals are worth a second try."""
 
+import sys
 from typing import ClassVar
 
 import pytest
 import yt_dlp
 from zubda import audio
-from zubda.audio import AUDIO, AudioFile
+from zubda.audio import AUDIO, AudioFile, ytdlp_options
 from zubda.config import Settings
 from zubda.errors import SourceError
 from zubda.models import Video
@@ -83,3 +84,17 @@ def test_other_refusals_are_not_repeated(youtube, file, message, code):
         file._download()
     assert e.value.code == code
     assert len(youtube.formats) == 1
+
+
+def test_a_failed_try_prints_nothing_and_its_reason_is_plain_text(monkeypatch, capsys):
+    """In a terminal, yt-dlp prints every failure and colours the message it raises."""
+    monkeypatch.setattr(
+        sys.modules["yt_dlp.YoutubeDL"], "supports_terminal_sequences", lambda _: True
+    )
+    with (
+        yt_dlp.YoutubeDL(ytdlp_options(Settings(_env_file=None))) as ydl,
+        pytest.raises(yt_dlp.utils.DownloadError) as e,
+    ):
+        ydl.report_error("HTTP Error 403: Forbidden")
+    assert str(e.value) == "ERROR: HTTP Error 403: Forbidden"
+    assert capsys.readouterr() == ("", "")
