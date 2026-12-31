@@ -174,7 +174,7 @@ A service that refuses us is left alone for 15 minutes, then for twice as long e
 | How YouSumm works, evidence apart from assumptions | Partly | [Section 1](docs/ARCHITECTURE.md#1-how-yousumm-works), from 478 of its public pages and the store listings. We did not run the phone app |
 | Architecture document with the other seven topics, 2–4 pages | Done | [ARCHITECTURE.md](docs/ARCHITECTURE.md), 3 pages as [PDF](docs/ARCHITECTURE.pdf) |
 | Test results with time, cost and limitations | Done | [TEST_RESULTS.md](docs/TEST_RESULTS.md), also as [PDF](docs/TEST_RESULTS.pdf) |
-| Actual time spent | Open | [Below](#time-spent) |
+| Actual time spent | Done | [3 working days](#time-spent) |
 
 ## Limits and assumptions
 
@@ -189,7 +189,7 @@ A service that refuses us is left alone for 15 minutes, then for twice as long e
 
 ## Time spent
 
-> **To be filled in by the candidate:** ___ hours.
+3 working days.
 
 ## Working on the code
 
