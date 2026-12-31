@@ -32,7 +32,7 @@ class Settings(BaseSettings):
 
     # --- Transcript routes, tried left to right. ---
     routes: str = "captions,ytdlp,supadata,cohere,groq,gemini,local"
-    #: Speech routes are re-ordered for Arabic, where Whisper is much weaker (docs/PROVIDERS.md).
+    #: Speech routes are re-ordered for Arabic, where Whisper is much weaker (docs/ARCHITECTURE.md).
     routes_ar: str = "captions,ytdlp,supadata,cohere,gemini,local,groq"
     #: Optional HTTP proxy for YouTube requests only, e.g. a rotating residential proxy.
     youtube_proxy: str | None = None

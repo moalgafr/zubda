@@ -43,7 +43,7 @@ CARD_TOKENS_PER_SECOND = 300
 CARD_SPEECH_SPEED = 86
 #: Assumption: a new server with a 24 GB card. The card alone was $2,770 to $3,400 on 2026-12-30.
 SERVER_PRICE = 6_000
-#: Measured with Qwen3 4B (docs/TEST_RESULTS.md): 16:47 and 17:22 for a lecture of 11:47.
+#: Measured with Qwen3 4B (tools/demo/results): 16:47 and 17:22 for a lecture of 11:47.
 LAPTOP_MINUTES = (16 + 47 / 60 + 17 + 22 / 60) / 2 / (11 + 47 / 60)
 
 # Gemini listening to a link: 32 tokens for each second of sound (Google's figure).

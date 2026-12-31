@@ -1,7 +1,7 @@
 """List prices, and the arithmetic that turns usage into dollars.
 
-Checked on 2026-12-29 and 30. Every figure's source and plan are in docs/PROVIDERS.md. Costs are
-*list* prices for the usage a run really had: on a free tier the bill is lower, never higher.
+Checked on 2026-12-29 and 30. docs/ARCHITECTURE.md compares the providers. Costs are *list*
+prices for the usage a run really had: on a free tier the bill is lower, never higher.
 """
 
 from __future__ import annotations

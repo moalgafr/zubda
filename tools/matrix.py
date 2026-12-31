@@ -58,8 +58,8 @@ CASES = [
     Case("dh0pJdgY6Lc", "ar", "English talk, no captions"),
     Case("HLDiiaXmg5o", "en", "Arabic lecture in demo.html, automatic captions only"),
     Case("6W0MHZ4jb4A", "ar", "English lecture in demo.html, captions by people"),
-    Case("jGwO_UgTS7I", "ar", "English lecture over an hour, captions by people"),
     Case("6GI89f8TuCc", "ar", "Arabic podcast over an hour, captions by people"),
+    Case("jGwO_UgTS7I", "ar", "English lecture over an hour, captions by people"),
     Case("jGwO_UgTS7I", "en", "The same lecture, caption routes switched off", CAPTION_ROUTES),
     Case("vw8WxcIoixY", "en", "Rain, no speech"),
     Case("yZIXLfi8CZQ", "en", "Private"),
@@ -172,16 +172,17 @@ def table() -> str:
         r = runs.get(case.key + note)
         if r is None:
             continue
-        name = f"[{case.what}](https://www.youtube.com/watch?v={case.id})"
+        name = f"[{case.what.split(',')[0]}](https://www.youtube.com/watch?v={case.id})"
         s = r["seconds"]
         if r["outcome"] != "ok":
             ended.append(f"{name}|`{r['outcome']}`|{took(s['total'])}")
             continue
+        why = "YouTube refused" if note else "captions off" if case.without else "no captions"
         cells = [
-            name + "; YouTube refused the captions" * bool(note),
-            f"{r['minutes']} min",
+            name,
+            f"{r['minutes']:.0f} min",
             {"ar": "Arabic", "en": "English"}[case.lang],
-            r["detail"] if r["source"] == "captions" else "speech model",
+            r["detail"] if r["source"] == "captions" else f"speech model ({why})",
             took(s["total"]),
             f"${r['hosted_estimate_usd']:.2f}",
         ]

@@ -10,11 +10,11 @@ Zubda turns a YouTube video into a transcript with timestamps, a translation and
 
 ## Demo
 
-Download [`demo.html`](demo.html) and open it in a browser. It contains an Arabic and an English video, each summarised in both languages.
+Download [`demo.html`](demo.html) and open it in a browser. Nothing has to be installed.
 
 ## Setup
 
-Clone the repository, or download the ZIP and unpack it. No API key is needed, and the scripts install what is missing.
+Clone or download the repository. No API key is needed, and the scripts install what is missing.
 
 | System | Start |
 |---|---|
@@ -26,55 +26,37 @@ Zubda needs 8 GB of memory and 3 GB of disk space. The first start takes about f
 
 ## Usage
 
-Paste a link, choose a language and press *Summarise*. Some videos to try:
-
-| Video | Case |
-|---|---|
-| https://www.youtube.com/watch?v=arj7oStGLkU | English with captions, 14 minutes |
-| https://www.youtube.com/watch?v=lgyPlO5ydSU | Arabic with captions, 9 minutes |
-| https://www.youtube.com/watch?v=dh0pJdgY6Lc | English without captions, 3 minutes |
-| https://www.youtube.com/watch?v=r_Yrf3KmgdU | Arabic without captions, 3 minutes |
-| https://www.youtube.com/watch?v=jGwO_UgTS7I | English lecture, 75 minutes |
-| https://www.youtube.com/watch?v=yZIXLfi8CZQ | Private video, ends with an error message |
-
-To see a fallback, switch off a route on the start page, or in a terminal (on Windows, `powershell -ExecutionPolicy Bypass -File run.ps1` replaces `bash run.sh`):
-
-```bash
-bash run.sh run "https://www.youtube.com/watch?v=arj7oStGLkU" --lang ar --without captions,ytdlp
-```
+Paste a link, choose a language and press *Summarise*. The start page offers example videos, and a switch for every route to see a fallback at work.
 
 ## How it works
 
-1. **Look up the video.** Private, removed and age-restricted videos end here with the reason.
-2. **Get the transcript.** Three routes are free: YouTube's captions, yt-dlp and a local speech model. Four need a key: Supadata, Cohere, Groq and Gemini. When one fails, the next takes over automatically.
+1. **Look up the video.** Private and removed videos stop here, with the reason.
+2. **Get the transcript** from YouTube's captions, yt-dlp, Supadata, Cohere, Groq, Gemini or a local speech model. When one route fails, the next takes over.
 3. **Translate** passage by passage, so every line keeps its timestamp.
 4. **Summarise** in a paragraph and 4 to 8 key points. A point that doesn't quote the transcript is dropped.
-5. **Save.** A repeated request is answered in milliseconds.
+5. **Save** the result with its source, processing time and cost. The same request again takes milliseconds.
 
-Each result shows the source of the text, the processing time and the cost.
-
-The default models are free and run locally: Cohere Transcribe Nano for speech and OPUS-MT for translation. The key points are then the speaker's own sentences. An AI model can write them instead, as in the demo. [`.env.example`](.env.example) explains how to connect one.
+By default everything is free, the models run locally, and the key points are the speaker's own sentences. [`.env.example`](.env.example) adds the hosted services, or an AI model that writes the key points, as in the demo.
 
 ## Documentation
 
-- [Architecture](docs/ARCHITECTURE.md): the design for 500 videos a day, YouSumm's workflow, cost, risks and timeline
-- [Test results](docs/TEST_RESULTS.md): 16 videos with processing time, cost and accuracy
-- [Paid services](docs/PROVIDERS.md): prices, limits and recommendations
+- [Architecture](docs/ARCHITECTURE.md): 500 videos a day, YouSumm's workflow, cost, risks and timeline
+- [Paid services](docs/ARCHITECTURE.md#5-paid-services): none is required, four are recommended for production
+- [Test results](docs/TEST_RESULTS.md): 16 videos with time, cost, accuracy and limitations
 
 Time spent on the assignment: 3 working days.
 
 ## Limitations
 
-- YouTube's terms forbid downloading audio. Zubda does it for demonstration only. [Production works differently](docs/ARCHITECTURE.md#4-videos-without-captions).
-- The hosted services are connected, but not tested with real keys.
-- The free models translate Arabic dialect poorly, and some [mistakes](docs/TEST_RESULTS.md#summary-quality) pass the checks.
-- Without captions, or when YouTube refuses them, Zubda transcribes the audio. On a laptop from 2017 this takes a quarter to half of the video's length.
-- macOS is not tested.
+- YouTube's terms forbid downloading audio. Zubda does it for demonstration only, and [production works differently](docs/ARCHITECTURE.md#4-videos-without-captions).
+- Without captions, a run takes a quarter to half of the video's length on a laptop from 2017.
+- The free models translate Arabic dialect poorly.
+- Not tested: the hosted services with real keys, and macOS.
 - Assumptions: one user at a time, and results may be kept for 30 days.
 
 ## Development
 
-The pipeline is in `backend/zubda` (Python), the interface in `frontend/src` (React) and the measuring tools in `tools`.
+The pipeline is in `backend/zubda` (Python), the interface in `frontend/src` (React).
 
 ```bash
 pip install -r requirements.txt pytest pytest-asyncio respx
