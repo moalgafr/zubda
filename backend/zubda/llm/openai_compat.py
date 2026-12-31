@@ -1,8 +1,8 @@
 """AI models behind the common ``/chat/completions`` interface.
 
-Our own server comes first: llama.cpp or Ollama on a laptop, vLLM on a graphics card. Gemini and
-Groq, which both have free tiers, take over when it fails or isn't there. Plain HTTP on purpose:
-one small request does not need an SDK.
+A self-hosted server comes first: llama.cpp or Ollama on a laptop, vLLM on a graphics card.
+Gemini and Groq, which both have free tiers, take over when it fails or isn't there. Plain HTTP
+on purpose: one small request does not need an SDK.
 """
 
 from __future__ import annotations
@@ -65,7 +65,7 @@ def own(s: Settings) -> Server:
     and loses track of a long text: given 12 minutes at once, it took every point from the
     first two."""
     return Server(
-        "Own model",
+        "Self-hosted model",
         (s.openai_base_url or "").rstrip("/"),
         s.openai_model or "",
         context=4_500 if s.openai_small else 14_000,

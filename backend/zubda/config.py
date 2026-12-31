@@ -41,14 +41,14 @@ class Settings(BaseSettings):
     arabic_auto_captions: str = Field("accept", pattern="^(accept|escalate)$")
 
     # --- Models. One setting per job so cost and quality can be tuned separately. ---
-    #: Who writes and translates, tried left to right: our own AI model, two hosted ones, and
-    #: the offline method, which always works.
+    #: Who writes and translates, tried left to right: a self-hosted AI model, two hosted
+    #: services, and the offline method, which always works.
     llm_order: str = "own,gemini,groq,offline"
     cohere_asr_model: str = "cohere-transcribe-2.0"
     groq_asr_model: str = "whisper-large-v3-turbo"
     gemini_model: str = "gemini-3.5-flash-lite"
     whisper_model: str = "base"
-    #: Our own AI model, behind any server that speaks the OpenAI chat format: llama.cpp or
+    #: The self-hosted AI model, behind any server that speaks the OpenAI chat format: llama.cpp or
     #: Ollama on a laptop, vLLM on a graphics card.
     openai_base_url: str | None = None
     openai_api_key: SecretStr | None = None

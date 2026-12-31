@@ -1,4 +1,4 @@
-"""How accurate are YouTube's automatic captions, and our own speech recognition?
+"""How accurate are YouTube's automatic captions, and Zubda's speech recognition?
 
     python tools/word_errors.py lgyPlO5ydSU pQSzrbIet8Q           compare the captions only
     python tools/word_errors.py lgyPlO5ydSU --listen              also transcribe the audio

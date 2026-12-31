@@ -6,8 +6,8 @@
 
 Each case runs without the cache, then is asked for once more to time the cache. Results are
 merged into docs/evidence/runs.json, so cases can be run in batches. A run in which YouTube
-refused us is filed next to the normal one, not over it. Only measurements are stored, never
-the videos' text.
+refused the captions is filed next to the normal one, not over it. Only measurements are
+stored, never the videos' text.
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ from zubda.pipeline import Pipeline, Request  # noqa: E402
 OUT = ROOT / "docs" / "evidence" / "runs.json"
 CAPTION_ROUTES = "captions,ytdlp,supadata"
 REFUSED = ":refused"
-#: YouTube turned us away in this run, or so recently that we did not ask again.
+#: YouTube refused in this run, or so recently that it was not asked again.
 REFUSALS = {"BLOCKED", "COOLING"}
 
 
@@ -178,7 +178,7 @@ def table() -> str:
             ended.append(f"{name}|`{r['outcome']}`|{took(s['total'])}")
             continue
         cells = [
-            name + "; YouTube refused us" * bool(note),
+            name + "; YouTube refused the captions" * bool(note),
             f"{r['minutes']} min",
             {"ar": "Arabic", "en": "English"}[case.lang],
             r["detail"] if r["source"] == "captions" else "speech model",

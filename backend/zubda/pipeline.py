@@ -112,9 +112,6 @@ class Pipeline:
         await self.youtube.close()
         self.store.close()
 
-    def has_llm(self) -> bool:
-        return any(e.ready() is None for e in self.engines)
-
     def _takes_several(self) -> bool:
         """Whether the model whose turn it is answers more than one request at a time."""
         return next((e.parallel > 1 for e in self.engines if e.ready() is None), False)

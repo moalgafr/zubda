@@ -13,7 +13,7 @@
    }
   ]
  },
- "lang": "en",
+ "lang": "ar",
  "transcript": {
   "lang": "ar",
   "origin": "speech_recognition",
@@ -132,118 +132,118 @@
    "start": 1.64,
    "end": 19.51,
    "text": "الميتوكوندريا. الميتوكوندريا هي أحد الأجزاء الهامة في تركيب الخلايا الحيوانية والنباتية، والتي تقع في السيتوبلازم ويطلق عليها مصنع الطاقة، فهي المسؤولة عن إنتاج الطاقة التي يمكن استخدامها في باقي الخلية.",
-   "translation": "Mitochondria. Mitochondria are one of the important parts of animal and plant cell structure, located in the cytoplasm and referred to as the energy factory. They are responsible for producing energy that can be used by the rest of the cell."
+   "translation": null
   },
   {
    "i": 1,
    "start": 19.75,
    "end": 26.0,
    "text": "فهل تعلم ما هو تركيبها وكيف تتم عملية إنتاج الطاقة داخلها؟",
-   "translation": "Do you know what its structure is and how the energy production process takes place inside it?"
+   "translation": null
   },
   {
    "i": 2,
    "start": 26.0,
    "end": 50.27,
    "text": "شكل وتركيب الميتوكوندريا تختلف الميتوكوندريا في أعدادها داخل الخلية من نوع لآخر فهناك نوع من الخلايا البسيطة التي قد تحتوي على واحدة أو اثنين فقط من الميتوكوندريا، كما تختلف أشكالها، فقد تكون على شكل فقاعة مستديرة أو قضيب طويل.",
-   "translation": "The shape and structure of mitochondria differ in number within a cell from one type to another. Some simple cells may contain only one or two mitochondria, and their shapes also vary, possibly being round bubbles or long rods."
+   "translation": null
   },
   {
    "i": 3,
    "start": 50.27,
    "end": 65.44,
    "text": "أما عن تركيبها، فتتميز بوجود غشائين. أحدهما خارجي، وهو عبارة عن غشاء رقيق يضم العديد من بروتينات النقل التي تجعله يتميز بنفاذية المواد خلاله.",
-   "translation": "As for its structure, it is characterized by two membranes. One is an outer membrane, a thin membrane containing many transport proteins that make it permeable to substances passing through it."
+   "translation": null
   },
   {
    "i": 4,
    "start": 65.44,
    "end": 85.98,
    "text": "أما الثاني فهو الغشاء الداخلي ذو الشكل المجعد. كثير الثنيات أو الطيات فيما يطلق عليها الأعراف، والتي تساعد على زيادة مساحة سطح الغشاء الداخلي، مما يزيد من فاعلية الميتوكوندريا للقيام بعملياتها الحيوية.",
-   "translation": "The second is the inner membrane, which has a folded structure. These folds, known as cristae, increase the surface area of the inner membrane, thereby enhancing the efficiency of mitochondria in carrying out their biological functions."
+   "translation": null
   },
   {
    "i": 5,
    "start": 86.6,
    "end": 106.2,
    "text": "وذلك لأن الأعراف هي التي يتم عليها نقل الإلكترونات بخطوتين، وهما الأولى سلسلة نقل الإلكترونات، والتي تنتهي بتكوين جزيئات الماء، وهو ماء الأيض، والثانية الأكسدة الفوسفاتية.",
-   "translation": "This is because the cristae are where electrons are transferred in two steps: the first is the electron transport chain, which ends with the formation of water, known as metabolic water, and the second is oxidative phosphorylation."
+   "translation": null
   },
   {
    "i": 6,
    "start": 106.86,
    "end": 128.5,
    "text": "والتي تنتهي بتكوين الطاقة على هيئة ATP. كما تحاط هذه الثنيات من داخل الغشاء بمجموعة من البروتينات والريبوسومات والحمض النووي، وبداخل الميتوكوندريا يوجد السائل الحشوي، والذي يتم فيه أغلب التفاعلات الكيميائية.",
-   "translation": "This results in the formation of energy in the form of ATP. These cristae are also surrounded by a group of proteins, ribosomes, and DNA, and inside the mitochondria there is a matrix fluid where most of the chemical reactions take place."
+   "translation": null
   },
   {
    "i": 7,
    "start": 129.96,
    "end": 148.73,
    "text": "إنتاج الطاقة في الميتوكوندريا. تقوم الميتوكوندريا بواسطة الإنزيمات الموجودة فيها باستخلاص الطاقة من المركبات المتواجدة في الخلية في شكل كربوهيدرات، بروتينات أو دهون، وتخلطهم مع الأكسجين.",
-   "translation": "Energy production in mitochondria. Mitochondria extract energy from cell molecules in the form of carbohydrates, proteins, or fats, mixing them with oxygen, using enzymes present within them."
+   "translation": null
   },
   {
    "i": 8,
    "start": 148.97,
    "end": 167.29,
    "text": "وذلك لإنتاج جزيء الطاقة أو ما يطلق عليه adenosine ثلاثي الفوسفات ATP، وهو المركب الرئيسي لتخزين الطاقة في الخلايا. وليست هذه هي الوظيفة الوحيدة التي تقوم بها الميتوكوندريا.",
-   "translation": "This results in the formation of an energy molecule known as adenosine triphosphate (ATP), which is the primary energy storage molecule in cells. However, this is not the only function of mitochondria."
+   "translation": null
   },
   {
    "i": 9,
    "start": 167.66,
    "end": 182.36,
    "text": "بل إن لها وظائف أخرى عديدة تتمثل فيما يلي. تعتبر الميتوكوندريا هي المركز التنفسي في الخلية، كونها غنية بالإنزيمات الضرورية لعملية التنفس الخلوي.",
-   "translation": "In fact, it has numerous other functions, primarily serving as the cell's respiratory center due to its abundance of enzymes essential for cellular respiration."
+   "translation": null
   },
   {
    "i": 10,
    "start": 182.36,
    "end": 200.18,
    "text": "هذا بالإضافة إلى دورها في انقسام ونمو الخلايا. وذلك لاحتوائها على DNA والريبوسومات الخاصة بها، والتي تساعدها على الانقسام داخل السيتوبلازم بصورة مستقلة عن انقسام الخلية.",
-   "translation": "In addition, it plays a role in cell division and growth, as it contains its own DNA and ribosomes, enabling it to divide independently within the cytoplasm during cell division."
+   "translation": null
   }
  ],
  "translation": {
-  "status": "done",
-  "engine": "Qwen3-4B-Instruct-2507",
+  "status": "not_needed",
+  "engine": "",
   "detail": ""
  },
  "summary": {
-  "paragraph": "The mitochondria are a vital part of animal and plant cells, located in the cytoplasm and known as the energy factory due to their role in producing usable energy. The structure and number of mitochondria vary across cell types, with simple cells containing one or two, and shapes ranging from circular bubbles to long rods. Mitochondria have two membranes: an outer one with transport proteins and an inner membrane folded into cristae, which increases surface area and enhances efficiency. These folds are where electron transport and oxidative phosphorylation occur, leading to ATP production. The inner membrane is lined with proteins, ribosomes, and DNA, and most biochemical reactions take place in the mitochondrial matrix. Mitochondria are central to cellular respiration due to their abundance of necessary enzymes, and they also play a role in cell division and growth through their own DNA and ribosomes, allowing independent replication within the cytoplasm.",
+  "paragraph": "تُعتبر الميتوكوندريا جزءًا مهمًا في تركيب الخلايا الحيوانية والنباتية، وتُعرف بعملها كمصنع للطاقة. تختلف أعدادها وشكلها بين أنواع الخلايا، حيث قد تكون في خلايا بسيطة واحدة أو اثنين، أو على شكل فقاعة مستديرة أو قضيب طويل. تتميز بوجود غشائين، خارجي وداخلي مُجعد يحتوي على أعراف تزيد من مساحة السطح، وتُستخدم فيها الأعراف لنقل الإلكترونات عبر سلسلة نقل الإلكترونات والأكسدة الفوسفاتية، مما يؤدي إلى تكوين الطاقة على هيئة ATP. تُنتج الميتوكوندريا الطاقة من كربوهيدرات أو بروتينات أو دهون، وتُستخدم هذه الطاقة في العمليات الخلوية. كما تُعتبر الميتوكوندريا مركزًا تنفسيًا في الخلية، وتحتوي على إنزيمات ضرورية للتنفس الخلوي، وتساعد في انقسام ونمو الخلايا من خلال احتوائها على DNA والريبوسومات الخاصة بها، مما يسمح لها بالانقسام بشكل مستقل عن انقسام الخلية.",
   "points": [
    {
     "start": 2.88,
     "passage": 0,
-    "title": "Mitochondria are known as the energy factory of cells",
-    "detail": "Mitochondria are vital components in animal and plant cells located in the cytoplasm and are called the energy factory due to their role in producing usable energy for the cell.",
+    "title": "الميتوكوندريا مصنع الطاقة في الخلية",
+    "detail": "تُعتبر الميتوكوندريا جزءًا مهمًا في الخلايا الحيوانية والنباتية، وتُعرف بعملها كمصنع للطاقة المُستخدمة في العمليات الخلوية.",
     "quote": "الميتوكوندريا هي أحد الأجزاء الهامة في تركيب الخلايا الحيوانية والنباتية، والتي تقع في السيتوبلازم ويطلق عليها مصنع الطاقة، فهي المسؤولة عن إنتاج الطاقة التي يمكن استخدامها في باقي الخلية.",
     "evidence": "exact"
    },
    {
     "start": 26.0,
     "passage": 2,
-    "title": "Mitochondria vary in number and shape across cell types",
-    "detail": "Some simple cells contain only one or two mitochondria, and their shapes vary, being either circular bubbles or long rods.",
+    "title": "تختلف أشكال وعدد الميتوكوندريا بين أنواع الخلايا",
+    "detail": "تختلف أعداد الميتوكوندريا في الخلايا من نوع لآخر، ويمكن أن تكون على شكل فقاعة مستديرة أو قضيب طويل حسب نوع الخلية.",
     "quote": "شكل وتركيب الميتوكوندريا تختلف الميتوكوندريا في أعدادها داخل الخلية من نوع لآخر فهناك نوع من الخلايا البسيطة التي قد تحتوي على واحدة أو اثنين فقط من الميتوكوندريا، كما تختلف أشكالها، فقد تكون على شكل فقاعة مستديرة أو قضيب طويل.",
     "evidence": "exact"
    },
    {
-    "start": 65.44,
-    "passage": 4,
-    "title": "Folded inner membrane increases mitochondrial efficiency",
-    "detail": "The folded inner membrane, known as cristae, increases the surface area of the inner membrane, enhancing the mitochondria's efficiency in carrying out biological functions.",
-    "quote": "أما الثاني فهو الغشاء الداخلي ذو الشكل المجعد. كثير الثنيات أو الطيات فيما يطلق عليها الأعراف، والتي تساعد على زيادة مساحة سطح الغشاء الداخلي، مما يزيد من فاعلية الميتوكوندريا للقيام بعملياتها الحيوية.",
+    "start": 86.6,
+    "passage": 5,
+    "title": "يتم نقل الإلكترونات عبر الأعراف في الميتوكوندريا",
+    "detail": "يتم نقل الإلكترونات عبر خطوتين في الأعراف: سلسلة نقل الإلكترونات تنتهي بتكوين ماء الأيض، ثم الأكسدة الفوسفاتية.",
+    "quote": "الأعراف هي التي يتم عليها نقل الإلكترونات بخطوتين، وهما الأولى سلسلة نقل الإلكترونات، والتي تنتهي بتكوين جزيئات الماء، وهو ماء الأيض، والثانية الأكسدة الفوسفاتية.",
     "evidence": "exact"
    },
    {
     "start": 182.36,
     "passage": 10,
-    "title": "Mitochondria play a role in cell division and growth",
-    "detail": "Mitochondria contribute to cell division and growth by containing their own DNA and ribosomes, enabling independent division within the cytoplasm separate from cell division.",
+    "title": "تُسهم الميتوكوندريا في انقسام ونمو الخلايا",
+    "detail": "تحتوي الميتوكوندريا على DNA والريبوسومات التي تسمح لها بالانقسام داخل السيتوبلازم بشكل مستقل عن انقسام الخلية.",
     "quote": "هذا بالإضافة إلى دورها في انقسام ونمو الخلايا. وذلك لاحتوائها على DNA والريبوسومات الخاصة بها، والتي تساعدها على الانقسام داخل السيتوبلازم بصورة مستقلة عن انقسام الخلية.",
-    "evidence": "close"
+    "evidence": "exact"
    }
   ],
   "mode": "written",
@@ -260,7 +260,7 @@
     "status": "held",
     "code": "",
     "detail": "automatic Arabic captions: checking the audio",
-    "ms": 2041
+    "ms": 1632
    },
    {
     "route": "ytdlp",
@@ -268,7 +268,7 @@
     "status": "held",
     "code": "",
     "detail": "automatic Arabic captions: checking the audio",
-    "ms": 15086
+    "ms": 12018
    },
    {
     "route": "supadata",
@@ -300,37 +300,31 @@
     "status": "ok",
     "code": "",
     "detail": "cohere-transcribe-2.0-nano (int8)",
-    "ms": 70759
+    "ms": 81066
    }
   ],
   "timings": {
-   "probe_ms": 1044,
-   "transcript_ms": 87906,
-   "translation_ms": 255703,
-   "summary_ms": 382731,
-   "total_ms": 727404,
-   "translation_from_ms": 471701,
-   "summary_from_ms": 88966
+   "probe_ms": 1275,
+   "transcript_ms": 94734,
+   "translation_ms": 3,
+   "summary_ms": 473418,
+   "total_ms": 569455,
+   "translation_from_ms": 569452,
+   "summary_from_ms": 96028
   },
   "costs": [
    {
     "step": "summary",
-    "provider": "Own model Qwen3-4B-Instruct-2507",
-    "usage": "1,261 in / 738 out tokens (price not listed)",
-    "usd": 0.0
-   },
-   {
-    "step": "translation",
-    "provider": "Own model Qwen3-4B-Instruct-2507",
-    "usage": "984 in / 560 out tokens (price not listed)",
+    "provider": "Self-hosted model Qwen3-4B-Instruct-2507",
+    "usage": "1,283 in / 921 out tokens (price not listed)",
     "usd": 0.0
    }
   ],
-  "estimate_usd": 0.0122,
+  "estimate_usd": 0.0098,
   "transcript_cached": false,
   "cost_usd": 0.0
  },
- "created_at": 1798675432.3629053,
+ "created_at": 1798674704.9099085,
  "version": 1,
  "simulated": false,
  "cached": false,

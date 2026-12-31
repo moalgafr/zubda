@@ -1,9 +1,9 @@
-"""What 500 videos a day cost each month, and what the money is for.
+"""Estimate the monthly cost of 500 videos a day.
 
     python tools/monthly_cost.py
 
-Every assumption is a named value below, so it can be argued with and changed. Usage figures
-come from docs/evidence/yousumm_pages.json where YouSumm's public pages show them.
+Every price and assumption is a named value below. Usage figures come from
+docs/evidence/yousumm_pages.json where YouSumm's public pages show them.
 """
 
 from __future__ import annotations
@@ -41,8 +41,8 @@ CARD_FOR_A_YEAR = 0.524 * HOURS
 CARD_TOKENS_PER_SECOND = 300
 #: Assumption: a fiftieth of the 4,310 times real time that Cohere measured on an H100 card.
 CARD_SPEECH_SPEED = 86
-#: Assumption: a new computer with a 24 GB card. The card alone was $2,770 to $3,400 on 2026-12-30.
-COMPUTER = 6_000
+#: Assumption: a new server with a 24 GB card. The card alone was $2,770 to $3,400 on 2026-12-30.
+SERVER_PRICE = 6_000
 #: Measured with Qwen3 4B (docs/TEST_RESULTS.md): 16:47 and 17:22 for a lecture of 11:47.
 LAPTOP_MINUTES = (16 + 47 / 60 + 17 + 22 / 60) / 2 / (11 + 47 / 60)
 
@@ -50,9 +50,9 @@ LAPTOP_MINUTES = (16 + 47 / 60 + 17 + 22 / 60) / 2 / (11 + 47 / 60)
 SOUND_TOKENS = 32
 WRAPPING = 1.3  # assumption: the times and the JSON around every line it writes
 
-PAID = {
-    "Paid: Gemini 3.5 Flash-Lite": "gemini-3.5-flash-lite",
-    "Paid: gpt-oss-120b on Groq": "openai/gpt-oss-120b",
+HOSTED = {
+    "Hosted: Gemini 3.5 Flash-Lite": "gemini-3.5-flash-lite",
+    "Hosted: gpt-oss-120b on Groq": "openai/gpt-oss-120b",
 }
 
 
@@ -84,37 +84,37 @@ def main() -> None:
     servers = sum(SERVERS.values())
     bill = {
         "Graphics card": CARD_BY_THE_HOUR,
-        "App, queue and database": servers,
+        "App, queue, database, alerts": servers,
         "Captions": captions(new),
         "Videos without captions": silent,
     }
     month = sum(bill.values())
     print(f"{VIDEOS:,} requests a month, {new:,.0f} of them new videos\n")
-    print("| We pay for | A month |\n|---|---|")
+    print("| Item | A month |\n|---|---|")
     for name, dollars in bill.items():
         print(f"| {name} | ${dollars:,.0f} |")
-    print(f"| Together, ${month / VIDEOS:.3f} a video | ${month:,.0f} |")
+    print(f"| Total, ${month / VIDEOS:.3f} a video | ${month:,.0f} |")
 
     models = {
         "Rented card, by the hour": CARD_BY_THE_HOUR,
         "Rented card, one-year contract": CARD_FOR_A_YEAR,
-        "Our own computer, without its electricity": 0,
-    } | {name: new * TOKENS[model].of(usage) for name, model in PAID.items()}
-    print("\n| AI model | A month, everything included |\n|---|---|")
+        "Own server, without its electricity": 0,
+    } | {name: new * TOKENS[model].of(usage) for name, model in HOSTED.items()}
+    print("\n| AI model | Total a month |\n|---|---|")
     for name, dollars in models.items():
         print(f"| {name} | ${month - CARD_BY_THE_HOUR + dollars:,.0f} |")
     print(
-        f"\nA computer for ${COMPUTER:,} beats the hourly card after "
-        f"{COMPUTER / CARD_BY_THE_HOUR:.0f} months, the contract after "
-        f"{COMPUTER / CARD_FOR_A_YEAR:.0f}"
+        f"\nA server for ${SERVER_PRICE:,} beats the hourly card after "
+        f"{SERVER_PRICE / CARD_BY_THE_HOUR:.0f} months, the contract after "
+        f"{SERVER_PRICE / CARD_FOR_A_YEAR:.0f}"
     )
 
     more = captions(2 * new) - captions(new) + silent
-    print(f"\nTwice the videos: ${more:,.0f} more with our own card")
-    for name in PAID:
+    print(f"\nTwice the videos: ${more:,.0f} more with a card")
+    for name in HOSTED:
         even = CARD_FOR_A_YEAR / models[name] * VIDEOS / 30
         print(
-            f"  {name}: ${more + models[name]:,.0f} more; dearer than our card with "
+            f"  {name}: ${more + models[name]:,.0f} more; dearer than a card with "
             f"a one-year contract from {even:,.0f} videos a day"
         )
 
@@ -125,9 +125,7 @@ def main() -> None:
         f"{writing:.1f} hours, and {hearing:.1f} hours of listening"
     )
     laptop = new / 30 * MINUTES * LAPTOP_MINUTES / 60
-    print(
-        f"The laptop of our tests: {laptop:.0f} hours of work a day, or {laptop / 24:.0f} laptops"
-    )
+    print(f"The test laptop: {laptop:.0f} hours of work a day, or {laptop / 24:.0f} laptops")
     print(f"One video without captions costs ${listening:.3f} with Gemini by link")
 
 

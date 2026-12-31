@@ -1,8 +1,8 @@
 """Supadata: a paid service that reads YouTube captions from its own network.
 
-It exists for one reason: YouTube blocks data-centre addresses, and here the blocking is
-somebody else's problem. ``mode=native`` returns existing captions only (1 credit), which
-keeps the cost predictable; speech recognition is done by our own routes instead.
+It exists for one reason: YouTube blocks data-centre addresses, and Supadata deals with that.
+``mode=native`` returns existing captions only (1 credit), which keeps the cost predictable;
+speech recognition is left to the other routes.
 Docs: https://docs.supadata.ai/get-transcript
 """
 

@@ -1,10 +1,10 @@
-"""Make demo.html: Zubda's own page with a few finished videos inside, for a computer that
-has nothing installed. Run it again whenever the interface or the samples change.
+"""Build demo.html, a page with finished results that needs only a browser.
 
-    python tools/make_demo.py
+    python tools/demo/make_demo.py
 
-The page is the built interface plus the real server's answers for the results saved in
-docs/samples/json. tools/demo.js replays them. Only videos whose licence allows it are included.
+The page is the built interface plus the server's answers for the results in tools/demo/results.
+demo.js replays them. Only videos whose licence allows it are included. Run it again whenever
+the interface or the results change.
 """
 
 from __future__ import annotations
@@ -17,7 +17,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 
 from fastapi.testclient import TestClient  # noqa: E402
@@ -28,7 +29,7 @@ from zubda.models import Result  # noqa: E402
 from zubda.pipeline import Pipeline  # noqa: E402
 from zubda.store import Store  # noqa: E402
 
-SAMPLES = ROOT / "docs" / "samples" / "json"
+RESULTS = HERE / "results"
 STATIC = ROOT / "backend" / "zubda" / "static"
 #: Two of the start page's examples end without a result, so they can be shown as well.
 FAILURES = {"vw8WxcIoixY": "NO_SPEECH", "yZIXLfi8CZQ": "VIDEO_PRIVATE"}
@@ -113,7 +114,7 @@ def build(saved: dict[str, Any]) -> str:
     )
     # "<" never appears in the data as such, so no text in it can end the script early.
     data = json.dumps(saved, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    replay = (ROOT / "tools" / "demo.js").read_text(encoding="utf-8")
+    replay = (HERE / "demo.js").read_text(encoding="utf-8")
     for old, new in (
         ('"/icon.svg"', f'"{data_uri(STATIC / "icon.svg", "image/svg+xml")}"'),
         ('<script src="/boot.js"></script>', f"<script>{read('boot.js')}</script>"),
@@ -128,7 +129,7 @@ def build(saved: dict[str, Any]) -> str:
 
 
 def main() -> None:
-    files = sorted(SAMPLES.glob("*.json"))
+    files = sorted(RESULTS.glob("*.json"))
     results = [Result.model_validate_json(f.read_text(encoding="utf-8")) for f in files]
     failures = {id: VideoError(code).to_dict() for id, code in FAILURES.items()}
     page = build({"answers": record(results), "failures": failures})
