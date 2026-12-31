@@ -1,7 +1,7 @@
 """Fetch a video's audio, find where people speak, and cut it into usable pieces.
 
 The file lives only for the duration of a run: it is never cached, exported or served.
-Read docs/ARCHITECTURE.md ("Compliant audio") before using this path in production.
+Read "Getting the audio" in docs/ARCHITECTURE.md before using this path in production.
 """
 
 from __future__ import annotations

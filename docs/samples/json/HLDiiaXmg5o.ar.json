@@ -315,12 +315,12 @@
   "costs": [
    {
     "step": "summary",
-    "provider": "Custom model Qwen3-4B-Instruct-2507",
+    "provider": "Own model Qwen3-4B-Instruct-2507",
     "usage": "1,283 in / 921 out tokens (price not listed)",
     "usd": 0.0
    }
   ],
-  "estimate_usd": 0.0453,
+  "estimate_usd": 0.0098,
   "transcript_cached": false,
   "cost_usd": 0.0
  },

@@ -43,7 +43,7 @@
    "total": 8.9
   },
   "cost_usd": 0,
-  "hosted_estimate_usd": 0.0574,
+  "hosted_estimate_usd": 0.0113,
   "cached_ms": 5
  },
  "lgyPlO5ydSU:en": {
@@ -90,7 +90,7 @@
    "total": 27.9
   },
   "cost_usd": 0,
-  "hosted_estimate_usd": 0.1172,
+  "hosted_estimate_usd": 0.0183,
   "cached_ms": 2
  },
  "foBHMKhSHu4:en": {
@@ -139,7 +139,7 @@
    "total": 34.6
   },
   "cost_usd": 0,
-  "hosted_estimate_usd": 0.1698,
+  "hosted_estimate_usd": 0.0239,
   "cached_ms": 3
  },
  "jGwO_UgTS7I:ar": {
@@ -186,7 +186,7 @@
    "total": 218.9
   },
   "cost_usd": 0,
-  "hosted_estimate_usd": 0.8874,
+  "hosted_estimate_usd": 0.1068,
   "cached_ms": 15
  },
  "6GI89f8TuCc:ar": {
@@ -233,7 +233,7 @@
    "total": 3.1
   },
   "cost_usd": 0,
-  "hosted_estimate_usd": 0.129,
+  "hosted_estimate_usd": 0.0167,
   "cached_ms": 5
  },
  "Dgj9fQYbCZY:en": {
@@ -310,7 +310,7 @@
    "total": 358.5
   },
   "cost_usd": 0,
-  "hosted_estimate_usd": 0.1792,
+  "hosted_estimate_usd": 0.0367,
   "cached_ms": 3
  },
  "now2Yu5WduU:ar": {
@@ -387,7 +387,7 @@
    "total": 176.2
   },
   "cost_usd": 0,
-  "hosted_estimate_usd": 0.0587,
+  "hosted_estimate_usd": 0.0166,
   "cached_ms": 1
  },
  "vw8WxcIoixY:en": {
@@ -564,7 +564,7 @@
    "total": 274.0
   },
   "cost_usd": 0,
-  "hosted_estimate_usd": 0.207,
+  "hosted_estimate_usd": 0.0427,
   "cached_ms": 3
  },
  "r_Yrf3KmgdU:en": {
@@ -641,7 +641,7 @@
    "total": 102.9
   },
   "cost_usd": 0,
-  "hosted_estimate_usd": 0.0613,
+  "hosted_estimate_usd": 0.0116,
   "cached_ms": 1
  },
  "dh0pJdgY6Lc:ar": {
@@ -718,7 +718,7 @@
    "total": 112.4
   },
   "cost_usd": 0,
-  "hosted_estimate_usd": 0.0824,
+  "hosted_estimate_usd": 0.0142,
   "cached_ms": 1
  },
  "jGwO_UgTS7I:en:captions,ytdlp,supadata": {
@@ -795,7 +795,7 @@
    "total": 1196.8
   },
   "cost_usd": 0,
-  "hosted_estimate_usd": 0.232
+  "hosted_estimate_usd": 0.1237
  },
  "HLDiiaXmg5o:en:refused": {
   "id": "HLDiiaXmg5o",
@@ -867,7 +867,7 @@
    "total": 86.1
   },
   "cost_usd": 0,
-  "hosted_estimate_usd": 0.0661,
+  "hosted_estimate_usd": 0.0122,
   "cached_ms": 1
  },
  "6W0MHZ4jb4A:ar:refused": {
@@ -944,7 +944,7 @@
    "total": 262.6
   },
   "cost_usd": 0,
-  "hosted_estimate_usd": 0.1976,
+  "hosted_estimate_usd": 0.0386,
   "cached_ms": 2
  }
 }

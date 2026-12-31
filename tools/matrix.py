@@ -160,12 +160,12 @@ def took(seconds: float) -> str:
     whole = round(seconds)
     if whole >= 100:
         return f"{whole // 60} min {whole % 60} s"
-    return f"{seconds:.1f} s" if seconds >= 0.1 else "under 0.1 s"
+    return f"{seconds:.1f} s"
 
 
 def table() -> str:
     """Two Markdown tables: videos with speech, and videos that must end with a reason."""
-    done = ["Video,Length,Output,Text from,Transcript,Translation,Summary,Total,Again,Hosted price"]
+    done = ["Video,Length,Output,Text from,Time,With paid services"]
     ended = ["Video,Ends with,After"]
     runs = load()
     for case, note in itertools.product(CASES, ("", REFUSED)):
@@ -181,12 +181,8 @@ def table() -> str:
             name + "; YouTube refused us" * bool(note),
             f"{r['minutes']} min",
             {"ar": "Arabic", "en": "English"}[case.lang],
-            r["detail"] if r["source"] == "captions" else "speech recognition",
-            took(s["transcript"]),
-            "not needed" if r["translation"]["status"] == "not_needed" else took(s["translation"]),
-            took(s["summary"]),
+            r["detail"] if r["source"] == "captions" else "speech model",
             took(s["total"]),
-            f"{r['cached_ms']} ms" if "cached_ms" in r else "not measured",
             f"${r['hosted_estimate_usd']:.2f}",
         ]
         done.append("|".join(cells))

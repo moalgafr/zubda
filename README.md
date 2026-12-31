@@ -10,23 +10,23 @@ Paste a YouTube link and choose Arabic or English. You get the transcript with t
 
 ## See it without installing anything
 
-Double-click [`demo.html`](demo.html). It shows two finished videos, one Arabic and one English, each in both languages. Qwen3 4B, a free AI model, wrote the summaries.
+Double-click [`demo.html`](demo.html). It shows two finished videos, one Arabic and one English, each in both languages.
 
 ## Start it
 
-You need no API key, and nothing has to be installed first. The start script fetches what is missing.
+You need no API key, and nothing has to be installed first.
 
 | Computer | What to do |
 |---|---|
-| Windows 10 or 11 (Intel or AMD) | Right-click the zip and choose *Extract All*. In the new folder, double-click `start.bat`. If Windows shows a blue warning, choose *More info*, then *Run anyway*. The browser opens by itself |
-| Mac with an Apple chip (macOS 14 or newer), or 64-bit Linux | In this folder, run `bash run.sh`, then open http://localhost:8000 |
-| Docker | In this folder, run `docker compose up --build`, then open http://localhost:8000 |
+| Windows 10 or 11 (Intel or AMD) | Right-click the zip and choose *Extract All*. In the new folder, double-click `start.bat`. If a blue warning appears, choose *More info*, then *Run anyway* |
+| Mac with an Apple chip (macOS 14 or newer), or 64-bit Linux | Run `bash run.sh` in this folder, then open http://localhost:8000 |
+| Docker | Run `docker compose up --build` in this folder, then open http://localhost:8000 |
 
-It needs 8 GB of memory, 3 GB of disk space and the internet. The first start takes about five minutes. The first video takes longer too, because the speech and translation models (up to 2.1 GB) are downloaded once, to `.cache/huggingface` in your user folder.
+It needs 8 GB of memory, 3 GB of disk space and the internet. The first start takes about five minutes. The first video takes longer too, because the speech and translation models (up to 2.1 GB) are downloaded once.
 
 ## Use it
 
-Choose an example on the start page, or paste one of these links. The [test results](docs/TEST_RESULTS.md) have all 16 videos.
+Choose an example on the start page, or paste one of these links:
 
 | Link | What it shows |
 |---|---|
@@ -37,39 +37,39 @@ Choose an example on the start page, or paste one of these links. The [test resu
 | https://www.youtube.com/watch?v=jGwO_UgTS7I | English, 75 minutes |
 | https://www.youtube.com/watch?v=yZIXLfi8CZQ | A private video: a clear message and no summary |
 
-To watch a fallback take over, switch a route off on the start page and run the video again. In a terminal, `--without` does the same:
+To watch a fallback, switch a route off on the start page and run the video again. Or use a terminal (on Windows, `powershell -ExecutionPolicy Bypass -File run.ps1` in place of `bash run.sh`):
 
 ```bash
 bash run.sh run "https://www.youtube.com/watch?v=arj7oStGLkU" --lang ar --without captions,ytdlp
 ```
 
-On Windows, write `powershell -ExecutionPolicy Bypass -File run.ps1` in place of `bash run.sh`. The API is described at http://localhost:8000/docs.
-
 ## How it works
 
 1. **Look up the video.** Private, removed and age-restricted videos stop here, with the reason.
-2. **Get the words.** Seven routes are tried in order until one returns text that passes a quality check: YouTube captions, yt-dlp captions, Supadata, Cohere, Groq, Gemini, and speech recognition on your computer. The four services in the middle need a key. For Arabic, Groq comes last.
+2. **Get the words.** First YouTube's captions. If there are none, or YouTube refuses, our speech model listens to the video.
 3. **Translate** part by part, so every line keeps its time.
-4. **Summarise and check.** The AI model must quote the transcript for every key point. Code looks for the quote, takes the time from it, and drops the point if the quote isn't there. Without an AI model, the key points are the speaker's own sentences.
+4. **Summarise and check.** Every key point must quote the transcript. Code looks for the quote and drops the point if nobody said it.
 5. **Save.** The same video opens in milliseconds next time.
 
-## Better texts with an AI model
+It all runs on your computer with free models: Cohere Transcribe Nano listens, OPUS-MT translates, and the key points are the speaker's own sentences.
 
-Without a key, the summary reads like excerpts and the translation is simple. To improve both, copy `.env.example` to `.env`, fill in a key, and start Zubda again. That file says where to get each key and what is free.
+## Better summaries
 
-- **Claude, Gemini or Groq** write the summary and translate.
-- **Cohere** is better at Arabic speech.
-- **Supadata** reads captions when YouTube refuses your computer.
+Two ways, both optional. Copy `.env.example` to `.env` first, and start Zubda again when you are done.
 
 ### A free AI model on your own computer
 
-This is how we ran Qwen3 4B for the demo. Put [llama.cpp](https://github.com/ggml-org/llama.cpp/releases) (on Windows, the file ending in `win-vulkan-x64.zip`, unpacked) and [the model file](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/blob/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf) (2.5 GB) into one folder. Open a terminal there, start the model, and leave the window open:
+This is how we made the summaries in the demo. Put [llama.cpp](https://github.com/ggml-org/llama.cpp/releases) (on Windows, the file ending in `win-vulkan-x64.zip`, unpacked) and [the model Qwen3 4B](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/blob/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf) (2.5 GB) into one folder. Open a terminal there, start the model, and leave the window open:
 
 ```bash
 ./llama-server -m Qwen3-4B-Instruct-2507-Q4_K_M.gguf -c 8192 -np 1 --cache-ram 0 --temp 0 --port 8090
 ```
 
-In `.env`, your copy of `.env.example`, remove the `# ` from the last three lines. Then start Zubda again. Without a graphics card, add `-dev none -t 4` to the command. It is slow then: a 3-minute lecture took 9 to 12 minutes.
+In `.env`, remove the `# ` from the last three lines. Without a graphics card, add `-dev none -t 4` to the command. A 3-minute lecture then takes 9 to 12 minutes.
+
+### Keys for paid services
+
+Fill in what you have: Gemini or Groq (write, translate and listen), Cohere (better at Arabic speech), Supadata (captions when YouTube refuses). The file says where to get each key.
 
 ## What was asked for, and where it is
 
@@ -81,29 +81,29 @@ In `.env`, your copy of `.env.example`, remove the `# ` from the last three line
 | Private, removed or silent videos | A clear message, and no invented summary |
 | Videos processed before | Back in 1 to 15 milliseconds |
 | Tests on at least six videos | [16 videos](docs/TEST_RESULTS.md), with time, cost and limits |
-| Architecture document | [3 pages](docs/ARCHITECTURE.md), with the plan, costs and risks |
-| How YouSumm works | [Section 1](docs/ARCHITECTURE.md#1-how-yousumm-works), from its public pages. We did not run its phone app |
-| Paid providers | [Prices, limits and benefits](docs/PROVIDERS.md) |
+| Architecture document | [3 pages](docs/ARCHITECTURE.md): the plan for 500 videos a day |
+| How YouSumm works | [Section 3](docs/ARCHITECTURE.md#3-how-yousumm-works) of that document |
+| Paid providers | [Prices, limits and reasons](docs/PROVIDERS.md) |
 | Actual time spent | 3 working days |
 
-## Limits and assumptions
+## Limits
 
-- **Downloading audio from YouTube is for this demo only.** YouTube's terms forbid it. The architecture document has the routes for production.
-- **No real key was available,** so Claude, Gemini, Groq, Cohere and Supadata have not given a real answer yet.
-- **The free models are small.** Offline translation is poor for Arabic dialect, and some of the AI model's [mistakes](docs/TEST_RESULTS.md#quality-of-the-summaries) get past our checks.
-- **YouTube sometimes refuses a computer for a while.** Zubda then listens to the audio, which takes a quarter to half of the video's length on an old laptop.
+- **Downloading audio from YouTube is for this demo only.** YouTube's terms forbid it. The architecture document has the way for production.
+- **We had no keys,** so the paid services have not given a real result yet.
+- **The free models are small.** Arabic dialect is translated poorly, and some [mistakes](docs/TEST_RESULTS.md#quality-of-the-summaries) pass our checks.
+- **YouTube sometimes refuses a computer for a while.** Zubda then listens, which takes a quarter to half of the video's length on an old laptop.
 - **Not tested on a Mac.** We had none.
 - **Assumed:** one user at a time, and results may be kept for 30 days.
 
 ## The code
 
-The pipeline is in `backend/zubda` (Python), the interface in `frontend/src` (React), and the measurements are in `tools`.
+The pipeline is in `backend/zubda` (Python), the page in `frontend/src` (React), and the measurements are in `tools`.
 
 ```bash
 pip install -r requirements.txt pytest pytest-asyncio respx
 cd backend && python -m pytest          # needs no key and no network
 cd ../frontend && npm ci && npm test    # needs Node 22 or newer
-npm run build                           # puts the interface into backend/zubda/static
+npm run build                           # puts the page into backend/zubda/static
 ```
 
 Built with [yt-dlp](https://github.com/yt-dlp/yt-dlp), [youtube-transcript-api](https://github.com/jdepoix/youtube-transcript-api), [Cohere Transcribe](https://cohere.com/blog/transcribe-2) (Apache-2.0), [OPUS-MT](https://github.com/Helsinki-NLP/OPUS-MT-train) (CC-BY-4.0), [faster-whisper](https://github.com/SYSTRAN/faster-whisper) and the [Readex Pro](https://github.com/ThomasJockin/readexpro) typeface (OFL).

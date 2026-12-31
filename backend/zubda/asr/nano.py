@@ -2,7 +2,7 @@
 
 A 450M-parameter open model (Apache 2.0) with an encoder and a decoder exported to ONNX.
 Why it is here: on Arabic it makes far fewer mistakes than Whisper large-v3 while being
-small enough for a laptop (figures and our own listening test are in docs/PROVIDERS.md).
+small enough for a laptop (our own test is in docs/TEST_RESULTS.md).
 
 The released sherpa-onnx runtime cannot decode this export yet, so this module does the
 three missing steps itself: log-mel features, the six-token prompt and a greedy loop.
