@@ -1,4 +1,4 @@
-"""What 500 videos a day cost each month, and how busy one graphics card is.
+"""What 500 videos a day cost each month, and what the money is for.
 
     python tools/monthly_cost.py
 
@@ -41,6 +41,10 @@ CARD_FOR_A_YEAR = 0.524 * HOURS
 CARD_TOKENS_PER_SECOND = 300
 #: Assumption: a fiftieth of the 4,310 times real time that Cohere measured on an H100 card.
 CARD_SPEECH_SPEED = 86
+#: Assumption: a new computer with a 24 GB card. The card alone was $2,770 to $3,400 on 2026-12-30.
+COMPUTER = 6_000
+#: Measured with Qwen3 4B (docs/TEST_RESULTS.md): 16:47 and 17:22 for a lecture of 11:47.
+LAPTOP_MINUTES = (16 + 47 / 60 + 17 + 22 / 60) / 2 / (11 + 47 / 60)
 
 # Gemini listening to a link: 32 tokens for each second of sound (Google's figure).
 SOUND_TOKENS = 32
@@ -78,19 +82,32 @@ def main() -> None:
         return math.ceil(videos / CAPTIONS_FOR) * CAPTIONS
 
     servers = sum(SERVERS.values())
-    models = {
-        "Our own card, rented by the hour": CARD_BY_THE_HOUR,
-        "Our own card, one-year contract": CARD_FOR_A_YEAR,
-    } | {name: new * TOKENS[model].of(usage) for name, model in PAID.items()}
-
+    bill = {
+        "Graphics card": CARD_BY_THE_HOUR,
+        "App, queue and database": servers,
+        "Captions": captions(new),
+        "Videos without captions": silent,
+    }
+    month = sum(bill.values())
     print(f"{VIDEOS:,} requests a month, {new:,.0f} of them new videos\n")
-    print("| AI model | Captions | No captions | AI model | Servers | Month | Per video |")
-    print("|---|---|---|---|---|---|---|")
-    for name, model in models.items():
-        cells = [captions(new), silent, model, servers]
-        month = sum(cells)
-        row = " | ".join(f"${c:,.0f}" for c in cells)
-        print(f"| {name} | {row} | ${month:,.0f} | ${month / VIDEOS:.3f} |")
+    print("| We pay for | A month |\n|---|---|")
+    for name, dollars in bill.items():
+        print(f"| {name} | ${dollars:,.0f} |")
+    print(f"| Together, ${month / VIDEOS:.3f} a video | ${month:,.0f} |")
+
+    models = {
+        "Rented card, by the hour": CARD_BY_THE_HOUR,
+        "Rented card, one-year contract": CARD_FOR_A_YEAR,
+        "Our own computer, without its electricity": 0,
+    } | {name: new * TOKENS[model].of(usage) for name, model in PAID.items()}
+    print("\n| AI model | A month, everything included |\n|---|---|")
+    for name, dollars in models.items():
+        print(f"| {name} | ${month - CARD_BY_THE_HOUR + dollars:,.0f} |")
+    print(
+        f"\nA computer for ${COMPUTER:,} beats the hourly card after "
+        f"{COMPUTER / CARD_BY_THE_HOUR:.0f} months, the contract after "
+        f"{COMPUTER / CARD_FOR_A_YEAR:.0f}"
+    )
 
     more = captions(2 * new) - captions(new) + silent
     print(f"\nTwice the videos: ${more:,.0f} more with our own card")
@@ -106,6 +123,10 @@ def main() -> None:
     print(
         f"\nThe card in a day: {new / 30 * usage.output / 1e6:.1f} million tokens written in "
         f"{writing:.1f} hours, and {hearing:.1f} hours of listening"
+    )
+    laptop = new / 30 * MINUTES * LAPTOP_MINUTES / 60
+    print(
+        f"The laptop of our tests: {laptop:.0f} hours of work a day, or {laptop / 24:.0f} laptops"
     )
     print(f"One video without captions costs ${listening:.3f} with Gemini by link")
 

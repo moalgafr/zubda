@@ -54,7 +54,7 @@ Zubda uses its own model. Paid ones are only the backup.
 
 | Model | Price | An average video |
 |---|---|---|
-| **[Qwen3 14B](https://huggingface.co/Qwen/Qwen3-14B-AWQ) on our own card** | $588 a month, or $383 with a one-year contract | The same price for any number of videos |
+| **[Qwen3 14B](https://huggingface.co/Qwen/Qwen3-14B-AWQ) on our own card** | $588 a month, or $383 with a one-year contract | The same price until the card is full |
 | Gemini 3.5 Flash-Lite | $0.30 in, $2.50 out for a million tokens | $0.031 |
 | gpt-oss-120b on Groq | $0.33 in, $0.71 out for a million tokens | $0.014 |
 
