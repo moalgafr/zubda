@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 550" role="img" aria-labelledby="t d" font-family="'Readex Pro','Segoe UI',system-ui,sans-serif">
   <title id="t">Zubda at 500 videos a day</title>
-  <desc id="d">Web and iPhone apps send a link to the API. Postgres holds the queue and the saved results. A worker takes each job through four steps: get the words, check the text, translate and summarise, check the quotes. It gets captions from Supadata or ScrapeCreators. Our own graphics card runs the speech model and the AI model that translates and summarises. Gemini reads public links when there are no captions and no audio we may use. Uploaded audio waits in storage. Everything reports to monitoring.</desc>
+  <desc id="d">Web and iPhone apps send a link to the API. Postgres holds the queue and the saved results. A worker takes each job through four steps: get the transcript, check it, translate and summarise, check the quotes. It gets captions from Supadata or ScrapeCreators. A graphics card runs the speech model and the AI model that translates and summarises. Gemini reads public links when there are no captions and no audio that may be used. Uploaded audio waits in storage. Everything reports to monitoring.</desc>
   <defs>
     <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#54707f"/></marker>
     <style>
@@ -39,7 +39,7 @@
   <rect class="box" x="495" y="50" width="210" height="322"/>
   <text class="h" x="509" y="79">Worker</text>
   <rect class="step" x="509" y="92" width="182" height="60"/>
-  <text class="h" x="521" y="117">1 Get the words</text>
+  <text class="h" x="521" y="117">1 Get the text</text>
   <text class="l" x="521" y="139">First route that works</text>
   <rect class="step" x="509" y="160" width="182" height="60"/>
   <text class="h" x="521" y="185">2 Check the text</text>
@@ -51,8 +51,8 @@
   <text class="h" x="521" y="321">4 Check quotes</text>
   <text class="l" x="521" y="343">No quote, no point</text>
 
-  <!-- bought services -->
-  <text class="l" x="775" y="38">Services we pay</text>
+  <!-- paid services -->
+  <text class="l" x="775" y="38">Paid services</text>
   <rect class="box" x="775" y="50" width="205" height="58"/>
   <text class="h" x="789" y="75">Captions</text>
   <text class="p" x="789" y="96">Supadata, ScrapeCreators</text>
@@ -60,9 +60,9 @@
   <text class="h" x="789" y="143">Public links</text>
   <text class="p" x="789" y="164">Gemini, if no captions</text>
 
-  <!-- our own models -->
+  <!-- self-hosted models -->
   <rect class="own" x="775" y="200" width="205" height="172"/>
-  <text class="h" x="789" y="226">Our graphics card</text>
+  <text class="h" x="789" y="226">Graphics card</text>
   <rect x="785" y="238" width="185" height="58" fill="#fff"/>
   <text class="h" x="797" y="262">Speech model</text>
   <text class="p" x="797" y="283">Cohere Transcribe</text>
@@ -73,7 +73,7 @@
   <!-- storage -->
   <rect class="box" x="235" y="410" width="470" height="58"/>
   <text class="h" x="249" y="435">Storage for uploads</text>
-  <text class="p" x="249" y="456">Audio that creators give us. Deleted after 24 hours.</text>
+  <text class="p" x="249" y="456">Audio from creators. Deleted after 24 hours.</text>
 
   <!-- monitoring -->
   <rect x="20" y="492" width="960" height="42" fill="#062b3b"/>
