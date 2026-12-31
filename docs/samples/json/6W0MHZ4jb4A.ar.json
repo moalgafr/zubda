@@ -21,833 +21,960 @@
  "lang": "ar",
  "transcript": {
   "lang": "en",
-  "origin": "speech_recognition",
-  "route": "local",
-  "detail": "cohere-transcribe-2.0-nano (int8)",
+  "origin": "captions",
+  "route": "captions",
+  "detail": "human captions",
   "auto": false,
   "cues": [
    {
-    "start": 18.09,
-    "end": 21.43,
-    "text": "I will tell you in five lectures the chemical history of a candle."
+    "start": 18.249,
+    "end": 24.538999999999998,
+    "text": "I will tell you in five lectures the Chemical History of a Candle. There is not a law under"
    },
    {
-    "start": 23.5,
-    "end": 30.47,
-    "text": "There is not a law under which any part of the universe is governed which does not come into play and is touched upon in the chemistry of a candle."
+    "start": 24.539,
+    "end": 28.179000000000002,
+    "text": "which any part of the universe is governed which does not come into play, and is touched"
    },
    {
-    "start": 30.47,
-    "end": 37.62,
-    "text": "There is no better, there is no more open door by which you can enter into the study of science than by considering the physical phenomena of a candle."
+    "start": 28.179,
+    "end": 32.94,
+    "text": "upon in the chemistry of a candle. There is no better, there is no more open door by which"
    },
    {
-    "start": 37.93,
-    "end": 45.66,
-    "text": "I trust therefore I shall not disappoint you in choosing this for my subject rather than any newer topic which could not be better were it even so good."
+    "start": 32.94,
+    "end": 37.11,
+    "text": "you can enter into the study of science, than by considering the physical phenomena of a"
    },
    {
-    "start": 45.66,
-    "end": 47.55,
-    "text": "So now as to the light of the candle."
+    "start": 37.11,
+    "end": 41.94,
+    "text": "candle. I trust, therefore, I shall not disappoint you in choosing this for my subject rather"
    },
    {
-    "start": 47.55,
-    "end": 53.66,
-    "text": "Notice that when the flame runs down the wick to the wax it gets extinguished, but it goes on burning in the part above."
+    "start": 41.94,
+    "end": 47.218999999999994,
+    "text": "than any newer topic, which could not be better, were it even so good. So, now, as to the light"
    },
    {
-    "start": 53.8,
-    "end": 60.02,
-    "text": "No, I have no doubt you will ask, how is it that the wax, which will not burn of itself, gets up to the top of the wick where it will burn?"
+    "start": 47.219,
+    "end": 51.359,
+    "text": "of the candle. Notice that when the flame runs down the wick to the wax, it gets extinguished,"
    },
    {
-    "start": 60.36,
-    "end": 66.15,
-    "text": "We shall presently examine that, but there is a much more wonderful thing about the burning of a candle than this."
+    "start": 51.359,
+    "end": 55.829,
+    "text": "but it goes on burning in the part above. Now, I have no doubt you will ask, how is"
    },
    {
-    "start": 66.15,
-    "end": 73.26,
-    "text": "You have here a solid substance, the fuel, with no vessel to contain it, and how is it that this can get up to the place where the flame is?"
+    "start": 55.829,
+    "end": 59.82,
+    "text": "it that the wax, which will not burn of itself, gets up to the top of the wick, where it will"
    },
    {
-    "start": 73.26,
-    "end": 76.26,
-    "text": "How is it that this solid gets there, it not being a fluid?"
+    "start": 59.82,
+    "end": 63.980000000000004,
+    "text": "burn? We shall presently examine that; but there is a much more wonderful thing about"
    },
    {
-    "start": 76.26,
-    "end": 79.61,
-    "text": "Or when it's made of fluid, then how is it that it keeps together?"
+    "start": 63.98,
+    "end": 68.479,
+    "text": "the burning of a candle than this. You have here a solid substance—the fuel—with no"
    },
    {
-    "start": 79.78,
-    "end": 81.99,
-    "text": "This is a wonderful thing about a candle."
+    "start": 68.479,
+    "end": 73.02,
+    "text": "vessel to contain it; and how is it that this can get up to the place where the flame is?"
    },
    {
-    "start": 81.99,
-    "end": 84.09,
-    "text": "You see that a beautiful cup is formed."
+    "start": 73.02,
+    "end": 77.59,
+    "text": "How is it that this solid gets there, it not being a fluid? Or, when it is made a fluid,"
    },
    {
-    "start": 84.09,
-    "end": 95.16,
-    "text": "As the air comes to the candle, it moves upwards by the force of current which the heat of the candle produces, and it so cools all the sides of the wax as to keep the edge much cooler than the part within."
+    "start": 77.59,
+    "end": 82.75,
+    "text": "then how is it that it keeps together? This is a wonderful thing about a candle. You see"
    },
    {
-    "start": 95.16,
-    "end": 103.06,
-    "text": "The part within melts by the flame that runs down the wick as far as it can go before it's extinguished, but the part on the outside does not melt."
+    "start": 82.75,
+    "end": 87.54,
+    "text": "that a beautiful cup is formed. As the air comes to the candle it moves upwards by the"
    },
    {
-    "start": 103.37,
-    "end": 113.02,
-    "text": "The same force of gravity which holds worlds together holds this fluid in a horizontal position, and if the cup be not horizontal, of course the fluid will run away in guttering."
+    "start": 87.54,
+    "end": 92.31,
+    "text": "force of current which the heat of the candle produces, and it so cools all the sides of"
    },
    {
-    "start": 113.38,
-    "end": 122.33,
-    "text": "You see therefore that the cup is formed by this beautifully, regularly ascending current of air playing upon all sides, which keeps the exterior of the candle cool."
+    "start": 92.31,
+    "end": 97.039,
+    "text": "the wax, as to keep the edge much cooler than the part within; the part within melts by"
    },
    {
-    "start": 122.33,
-    "end": 126.62,
-    "text": "No fuel would serve for a candle which has not the property of giving this cup."
+    "start": 97.039,
+    "end": 101.02,
+    "text": "the flame that runs down the wick as far as it can go before it is extinguished, but the"
    },
    {
-    "start": 128.14,
-    "end": 135.86,
-    "text": "These beautiful candles, which are irregular and intermittent in their shape, cannot have that nicely formed edge to the cup, which is the great beauty in a candle."
+    "start": 101.02,
+    "end": 106.56,
+    "text": "part on the outside does not melt. The same force of gravity which holds worlds together"
    },
    {
-    "start": 135.86,
-    "end": 141.47,
-    "text": "I hope you will now see that the perfection of a process, that is, its utility, is the better point of beauty about it."
+    "start": 106.56,
+    "end": 111.31,
+    "text": "holds this fluid in a horizontal position, and if the cup be not horizontal, of course"
    },
    {
-    "start": 141.47,
-    "end": 146.4,
-    "text": "It is not the best looking thing, but the best acting thing which is the most advantageous to us."
+    "start": 111.31,
+    "end": 115.299,
+    "text": "the fluid will run away in guttering. You see, therefore, that the cup is formed by"
    },
    {
-    "start": 146.4,
-    "end": 148.83,
-    "text": "These good looking candles are bad burning ones."
+    "start": 115.299,
+    "end": 120.2,
+    "text": "this beautifully regular ascending current of air playing upon all sides, which keeps"
    },
    {
-    "start": 148.83,
-    "end": 154.87,
-    "text": "There is guttering because of the irregularity of the stream of air and the badness of the cup which is formed thereby."
+    "start": 120.2,
+    "end": 125.60000000000001,
+    "text": "the exterior of the candle cool. No fuel would serve for a candle which has not the property"
    },
    {
-    "start": 154.87,
-    "end": 165.33,
-    "text": "You may see some pretty examples, and I trust you will notice these instances of the action of the ascending current when you have a little gutter running down the side of a candle, making it thicker there."
+    "start": 125.6,
+    "end": 130.959,
+    "text": "of giving this cup. These beautiful candles which are irregular and intermittent in their"
    },
    {
-    "start": 165.33,
-    "end": 166.29,
-    "text": "that it is elsewhere."
+    "start": 130.959,
+    "end": 134.79,
+    "text": "shape cannot have that nicely-formed edge to the cup which is the great beauty in a"
    },
    {
-    "start": 166.29,
-    "end": 181.04,
-    "text": "As the candle goes on burning, that keeps its place and forms a little pillar sticking up by the side because as it rises above the rest of the fuel or wax, the air gets better round it and it is more cooled and better able to resist the action of the heat at a little distance."
+    "start": 134.79,
+    "end": 140.019,
+    "text": "candle. I hope you will now see that the perfection of a process—that is, its utility—is the"
    },
    {
-    "start": 181.04,
-    "end": 190.16,
-    "text": "Now, the great mistakes and faults with regard to candles, as in many other things, often brings with them instruction which we should not receive if they had not occurred."
+    "start": 140.019,
+    "end": 144.769,
+    "text": "better point of beauty about it. It is not the best looking thing, but the best acting"
    },
    {
-    "start": 190.16,
-    "end": 198.52,
-    "text": "We come here to be scientists, and I hope you will always remember that whenever a result happens, especially if it be new, you should say, What is the cause?"
+    "start": 144.769,
+    "end": 148.909,
+    "text": "thing, which is the most advantageous to us. These good-looking candles are bad-burning"
    },
    {
-    "start": 198.52,
-    "end": 199.47,
-    "text": "Why does it occur?"
+    "start": 148.909,
+    "end": 153.35999999999999,
+    "text": "ones. There is guttering because of the irregularity of the stream of air and the badness of the"
    },
    {
-    "start": 199.47,
-    "end": 202.49,
-    "text": "And you will, in the course of time, find out the reason."
+    "start": 153.36,
+    "end": 157.78,
+    "text": "cup which is formed thereby. You may see some pretty examples (and I trust you will notice"
    },
    {
-    "start": 202.49,
-    "end": 209.85,
-    "text": "Then there is another point about these candles which will answer a question that is, as to the way in which the fluid gets out of the cup."
+    "start": 157.78,
+    "end": 162.43,
+    "text": "these instances) of the action of the ascending current when you have a little gutter running"
    },
    {
-    "start": 209.99,
-    "end": 212.44,
-    "text": "Up the wick and into the place of combustion."
+    "start": 162.43,
+    "end": 167.15,
+    "text": "down the side of a candle, making it thicker there than it is elsewhere. As the candle"
    },
    {
-    "start": 213.9,
-    "end": 220.59,
-    "text": "You see that the flames on these burning wicks do not run down to the wax and melt it all away, but keep to their own right place."
+    "start": 167.15,
+    "end": 172.09900000000002,
+    "text": "goes on burning, that keeps its place and forms a little pillar sticking up by the side,"
    },
    {
-    "start": 220.59,
-    "end": 224.97,
-    "text": "They are fenced off from the fluid below and do not encroach on the cup at the sides."
+    "start": 172.099,
+    "end": 177.17999999999998,
+    "text": "because, as it rises above the rest of the fuel or wax, the air gets better round it,"
    },
    {
-    "start": 224.97,
-    "end": 233.37,
-    "text": "I cannot imagine a more beautiful example than the condition of adjustment under which a candle makes one part subserve to the other to the very end of its action."
+    "start": 177.18,
+    "end": 181.34,
+    "text": "and it is more cooled and better able to resist the action of the heat at a little distance."
    },
    {
-    "start": 233.61,
-    "end": 240.22,
-    "text": "A combustible thing like that, burning away gradually, never being intruded upon by the flame, is a very beautiful sight."
+    "start": 181.34,
+    "end": 186.049,
+    "text": "Now, the great mistakes and faults with regard to candles, as in many other things, often"
    },
    {
-    "start": 240.22,
-    "end": 251.05,
-    "text": "Especially when you come to learn what a vigorous thing flame is, what power it has of destroying the wax itself when it gets hold of it, and of disturbing its proper form if it comes only too near."
+    "start": 186.049,
+    "end": 190.4,
+    "text": "brings with them instruction which we should not receive if they had not occurred. We come"
    },
    {
-    "start": 251.05,
-    "end": 253.56,
-    "text": "But how does the flame get a hold of the fuel?"
+    "start": 190.4,
+    "end": 194.98000000000002,
+    "text": "here to be scientists; and I hope you will always remember that whenever a result happens,"
    },
    {
-    "start": 253.9,
-    "end": 265.03,
-    "text": "Capillary action conveys the fuel to the part where combustion goes on, and it is deposited there not in a careless way, but very beautifully in the very midst of the center of action which takes place around it."
+    "start": 194.98,
+    "end": 199.939,
+    "text": "especially if it be new, you should say, “What is the cause? Why does it occur?” and you"
    },
    {
-    "start": 265.03,
-    "end": 268.23,
-    "text": "Now, I'm going to give you two instances of capillary action."
+    "start": 199.939,
+    "end": 205.10999999999999,
+    "text": "will in the course of time find out the reason. Then, there is another point about these candles"
    },
    {
-    "start": 268.23,
-    "end": 274.42,
-    "text": "It is that kind of action or attraction which makes two things that do not dissolve in each other still hold together."
+    "start": 205.11,
+    "end": 209.31900000000002,
+    "text": "which will answer a question; that is, as to the way in which this fluid gets out of"
    },
    {
-    "start": 274.92,
-    "end": 285.19,
-    "text": "When you wash your hands, you take a towel to wipe off the water, and it is by that kind of wetting or that kind of attraction which makes the towel become wet with water that the wick is made wet with the wax."
+    "start": 209.319,
+    "end": 215.28,
+    "text": "the cup, up the wick, and into the place of combustion. You see that the flames on these"
    },
    {
-    "start": 285.19,
-    "end": 287.64,
-    "text": "If you throw the towel over the side of the basin,"
+    "start": 215.28,
+    "end": 220.019,
+    "text": "burning wicks do not run down to the wax and melt it all away, but keep to their own right"
    },
    {
-    "start": 288.62,
-    "end": 293.81,
-    "text": "Before long, it will draw the water out of the basin like the wick draws the wax out of the candle."
+    "start": 220.019,
+    "end": 224.549,
+    "text": "place. They are fenced off from the fluid below, and do not encroach on the cup at the"
    },
    {
-    "start": 293.81,
-    "end": 296.85,
-    "text": "Let me show you another application of the same principle."
+    "start": 224.549,
+    "end": 229.4,
+    "text": "sides. I cannot imagine a more beautiful example than the condition of adjustment under which"
    },
    {
-    "start": 296.85,
-    "end": 299.69,
-    "text": "You see this hollow glass tube filled with table salt."
+    "start": 229.4,
+    "end": 234.31900000000002,
+    "text": "a candle makes one part subserve to the other to the very end of its action. A combustible"
    },
    {
-    "start": 299.69,
-    "end": 303.26,
-    "text": "I'll fill the dish with some alcohol colored with red food coloring."
+    "start": 234.319,
+    "end": 239.51899999999998,
+    "text": "thing like that, burning away gradually, never being intruded upon by the flame, is a very"
    },
    {
-    "start": 311.56,
-    "end": 313.7,
-    "text": "You see the fluid rising through the salt."
+    "start": 239.519,
+    "end": 243.549,
+    "text": "beautiful sight; especially when you come to learn what a vigorous thing flame is—what"
    },
    {
-    "start": 313.7,
-    "end": 319.1,
-    "text": "There being no pores in the glass, the fluid cannot go in that direction but must pass through its length."
+    "start": 243.549,
+    "end": 248.31900000000002,
+    "text": "power it has of destroying the wax itself when it gets hold of it, and of disturbing"
    },
    {
-    "start": 319.1,
-    "end": 321.34,
-    "text": "Already the fluid is at the top of the tube."
+    "start": 248.319,
+    "end": 254.42999999999998,
+    "text": "its proper form if it comes only too near. But how does the flame get hold of the fuel?"
    },
    {
-    "start": 321.34,
-    "end": 323.83,
-    "text": "Now I can light it and make it serve as a candle."
+    "start": 254.43,
+    "end": 259.23900000000003,
+    "text": "Capillary action conveys the fuel to the part where combustion goes on, and it is deposited"
    },
    {
-    "start": 335.59,
-    "end": 340.63,
-    "text": "The fluid has risen by the capillary action of the salt just as it does through the wick in the candle."
+    "start": 259.239,
+    "end": 263.52,
+    "text": "there, not in a careless way, but very beautifully in the very midst of the center of action"
    },
    {
-    "start": 341.22,
-    "end": 347.86,
-    "text": "Now, the only reason why the candle does not burn all down the sides of the wick is that the melted wax extinguishes the flame."
+    "start": 263.52,
+    "end": 268.62,
+    "text": "which takes place around it. Now, I am going to give you two instances of capillary action."
    },
    {
-    "start": 347.86,
-    "end": 353.5,
-    "text": "You know that a candle, if turned upside down so as to allow the fuel to run upon the wick, will be put out."
+    "start": 268.62,
+    "end": 272.78000000000003,
+    "text": "It is that kind of action or attraction which makes two things that do not dissolve in each"
    },
    {
-    "start": 353.5,
-    "end": 364.32,
-    "text": "The reason is that the flame has not had time to make the fuel hot enough to burn as it does above, where it is carried in small quantities into the wick and has all the effect of the heat exercised upon it."
+    "start": 272.78,
+    "end": 277.85999999999996,
+    "text": "other still hold together. When you wash your hands, you take a towel to wipe off the water;"
    },
    {
-    "start": 364.32,
-    "end": 365.1,
-    "text": "There's another"
+    "start": 277.86,
+    "end": 282.16,
+    "text": "and it is by that kind of wetting, or that kind of attraction which makes the towel become"
    },
    {
-    "start": 365.1,
-    "end": 373.65,
-    "text": "Another condition which you must learn as regards the candle, without which you would not be able fully to understand the science of it, and that is the vaporous condition of the fuel."
+    "start": 282.16,
+    "end": 286.68,
+    "text": "wet with water, that the wick is made wet with the wax. If you throw the towel over"
    },
    {
-    "start": 373.65,
-    "end": 377.37,
-    "text": "In order that you may understand that, let me show you a very pretty experiment."
+    "start": 286.68,
+    "end": 291.53000000000003,
+    "text": "the side of the basin, before long it will draw the water out of the basin like the wick"
    },
    {
-    "start": 377.38,
-    "end": 381.0,
-    "text": "If you blow a candle out carefully, you'll see the vapor rise from it."
+    "start": 291.53,
+    "end": 297.10999999999996,
+    "text": "draws the wax out of the candle. Let me show you another application of the same principle."
    },
    {
-    "start": 381.0,
-    "end": 385.69,
-    "text": "You have, I know, often smelt the vapor of a blowed out candle, and a very bad smell it is."
+    "start": 297.11,
+    "end": 301.3,
+    "text": "You see this hollow glass tube filled with table salt. I’ll fill the dish with some"
    },
    {
-    "start": 385.69,
-    "end": 391.88,
-    "text": "But if you blow it out lightly, you'll be able to see pretty well the vapor into which this solid matter is transformed."
+    "start": 301.3,
+    "end": 303.76,
+    "text": "alcohol colored with red food coloring."
    },
    {
-    "start": 391.88,
-    "end": 399.0,
-    "text": "When I hold a lighted match 2 or 3 inches from the wick, you can observe a train of fire going through the air till it reaches the candle."
+    "start": 311.48,
+    "end": 313.90000000000003,
+    "text": "You see the fluid rising through the salt. There"
    },
    {
-    "start": 399.18,
-    "end": 408.06,
-    "text": "I'm obliged to be quick and ready because if I allow the vapor time to cool, it becomes condensed into a liquid or solid, or the stream of combustible matter gets disturbed."
+    "start": 313.91,
+    "end": 318.03000000000003,
+    "text": "being no pores in the glass, the fluid cannot go in that direction, but must pass through"
    },
    {
-    "start": 422.86,
-    "end": 425.08,
-    "text": "to the shape or form of the flame."
+    "start": 318.03,
+    "end": 322.69,
+    "text": "its length. Already the fluid is at the top of the tube: now I can light it and make it"
    },
    {
-    "start": 425.61,
-    "end": 436.28,
-    "text": "It concerns us much to know about the condition which the matter of the candle finally assumes at the top of the wick, where you have such beauty and brightness as nothing but combustion or flame can produce."
+    "start": 322.69,
+    "end": 325.09,
+    "text": "serve as a candle."
    },
    {
-    "start": 436.28,
-    "end": 445.21,
-    "text": "You have the glittering beauty of gold and silver and the still higher luster of jewels like the ruby and diamond, but none of these rival the brilliancy and beauty of flame."
+    "start": 335.34,
+    "end": 338.82,
+    "text": "The fluid has risen by the capillary action of the salt, just as"
    },
    {
-    "start": 445.61,
-    "end": 447.64,
-    "text": "What diamond can shine like flame?"
+    "start": 338.83,
+    "end": 343.65,
+    "text": "it does through the wick in the candle. Now, the only reason why the candle does not burn"
    },
    {
-    "start": 447.64,
-    "end": 451.59,
-    "text": "It owes its luster at nighttime to the very flame shining upon it."
+    "start": 343.65,
+    "end": 348.21,
+    "text": "all down the sides of the wick is that the melted wax extinguishes the flame. You know"
    },
    {
-    "start": 451.59,
-    "end": 459.84,
-    "text": "The flame shines in darkness, but the light which the diamond has is as nothing until the flames shine upon it when it is brilliant again."
+    "start": 348.21,
+    "end": 352.65999999999997,
+    "text": "that a candle, if turned upside down, so as to allow the fuel to run upon the wick, will"
    },
    {
-    "start": 459.84,
-    "end": 465.51,
-    "text": "The candle alone shines by itself and for itself and for those who have arranged the materials."
+    "start": 352.66,
+    "end": 357.75,
+    "text": "be put out. The reason is that the flame has not had time to make the fuel hot enough to"
    },
    {
-    "start": 465.51,
-    "end": 467.25,
-    "text": "The flame is a bright oblong."
+    "start": 357.75,
+    "end": 361.889,
+    "text": "burn, as it does above, where it is carried in small quantities into the wick, and has"
    },
    {
-    "start": 467.25,
-    "end": 477.52,
-    "text": "Brighter at the top than toward the bottom, with the wick in the middle, and besides the wick in the middle, certain darker parts toward the bottom where the ignition is not so perfect as in the part above."
+    "start": 361.889,
+    "end": 366.09000000000003,
+    "text": "all the effect of the heat exercised upon it. There is another condition which you must"
    },
    {
-    "start": 477.52,
-    "end": 481.3,
-    "text": "Now, let me show you, there's a matter rising about it which you do not see."
+    "start": 366.09,
+    "end": 370.31,
+    "text": "learn as regards the candle, without which you would not be able fully to understand"
    },
    {
-    "start": 482.6,
-    "end": 488.95,
-    "text": "You can actually see streaming round the flame something which is not part of the flame but is ascending and drawing the flame upwards."
+    "start": 370.31,
+    "end": 374.36,
+    "text": "the science of it, and that is the vaporous condition of the fuel. In order that you may"
    },
    {
-    "start": 488.95,
-    "end": 496.05,
-    "text": "There is a current formed which draws the flame out, for the flame which you see is really drawn out by the current and drawn upward to a great height."
+    "start": 374.36,
+    "end": 379.24,
+    "text": "understand that, let me show you a very pretty experiment. If you blow a candle out carefully,"
    },
    {
-    "start": 496.05,
-    "end": 502.17,
-    "text": "How remarkable it is that the thing which is light enough to produce shadows of other objects can be made to throw its own shadow."
+    "start": 379.24,
+    "end": 383.94,
+    "text": "you will see the vapor rise from it. You have, I know, often smelled the vapor of a blown-out"
    },
    {
-    "start": 505.1,
-    "end": 507.77,
-    "text": "You observe the shadow of the candle and of the wick."
+    "start": 383.94,
+    "end": 388.13,
+    "text": "candle—and a very bad smell it is; but if you blow it out lightly, you will be able"
    },
    {
-    "start": 507.77,
-    "end": 511.26,
-    "text": "Then there is a darkish part, and then a part which is more distinct."
+    "start": 388.13,
+    "end": 392.62,
+    "text": "to see pretty well the vapor into which this solid matter is transformed. When I hold a"
    },
    {
-    "start": 511.46,
-    "end": 517.81,
-    "text": "Curiously enough, however, what we see in the shadow as the darkest part of the flame is, in reality, the brightest part."
+    "start": 392.62,
+    "end": 396.889,
+    "text": "lighted match two or three inches from the wick, you can observe a train of fire going"
    },
    {
-    "start": 517.81,
-    "end": 526.36,
-    "text": "And here you see streaming upward the ascending current of hot air, which draws out the flame, supplies it with air, and cools the sides of the cup of melted fuel."
+    "start": 396.889,
+    "end": 401.38,
+    "text": "through the air till it reaches the candle. I am obliged to be quick and ready, because,"
    },
    {
-    "start": 526.63,
-    "end": 529.63,
-    "text": "You know the flame goes up or down according to the current."
+    "start": 401.38,
+    "end": 406.06,
+    "text": "if I allow the vapor time to cool, it becomes condensed into a liquid or solid, or the stream"
    },
    {
-    "start": 529.63,
-    "end": 534.29,
-    "text": "You see then that we have the power in this way of varying the flame in different directions."
+    "start": 406.06,
+    "end": 408.66,
+    "text": "of combustible matter gets disturbed."
    },
    {
-    "start": 534.29,
-    "end": 545.05,
-    "text": "Many of the flames you see here vary in their shape by the currents of air blowing around them in different directions, but we can, if we like, make flames so that they look like fixtures and we can photograph them."
+    "start": 422.24,
+    "end": 426.3,
+    "text": "Now, to the shape or form of the flame. It concerns"
    },
    {
-    "start": 545.19,
-    "end": 552.67,
-    "text": "Indeed, we have to photograph them so that they become fixed to us if we wish to find out everything concerning them."
+    "start": 426.3,
+    "end": 430.12,
+    "text": "us much to know about the condition which the matter of the candle finally assumes at"
    },
    {
-    "start": 552.67,
-    "end": 555.03,
-    "text": "If I take a flame sufficiently large."
+    "start": 430.129,
+    "end": 434.12,
+    "text": "the top of the wick—where you have such beauty and brightness as nothing but combustion"
    },
    {
-    "start": 556.81,
-    "end": 564.06,
-    "text": "It does not keep that homogeneous, that uniform condition of shape, but it breaks out with a power of life which is quite wonderful."
+    "start": 434.12,
+    "end": 438.9,
+    "text": "or flame can produce. You have the glittering beauty of gold and silver, and the still higher"
    },
    {
-    "start": 564.3,
-    "end": 567.1,
-    "text": "In what way does it differ from an ordinary candle?"
+    "start": 438.9,
+    "end": 444.03,
+    "text": "luster of jewels, like the ruby and diamond; but none of these rival the brilliancy and"
    },
    {
-    "start": 567.1,
-    "end": 569.08,
-    "text": "It differs very much in one respect."
+    "start": 444.03,
+    "end": 449.90999999999997,
+    "text": "beauty of flame. What diamond can shine like flame? It owes its luster at night-time to"
    },
    {
-    "start": 569.08,
-    "end": 575.41,
-    "text": "We have a vivacity and power about it, a beauty and a life entirely different from the light presented by a candle."
+    "start": 449.91,
+    "end": 454.62,
+    "text": "the very flame shining upon it. The flame shines in darkness, but the light which the"
    },
    {
-    "start": 575.41,
-    "end": 577.94,
-    "text": "You see those fine tongues of flame rising up."
+    "start": 454.62,
+    "end": 460.15,
+    "text": "diamond has is as nothing until the flame shines upon it, when it is brilliant again."
    },
    {
-    "start": 577.94,
-    "end": 583.82,
-    "text": "You have the same general disposition of the mass of the flame from below upwards, but in addition to that,"
+    "start": 460.15,
+    "end": 465.06899999999996,
+    "text": "The candle alone shines by itself, and for itself, or for those who have arranged the"
    },
    {
-    "start": 583.82,
-    "end": 589.51,
-    "text": "You have this remarkable breaking out into tongues which you do not perceive in the case of a candle."
+    "start": 465.069,
+    "end": 469.46000000000004,
+    "text": "materials. The flame is a bright oblong—brighter at the top than toward the bottom—with the"
    },
    {
-    "start": 589.51,
-    "end": 590.46,
-    "text": "Now, why is this?"
+    "start": 469.46,
+    "end": 473.5,
+    "text": "wick in the middle, and besides the wick in the middle, certain darker parts toward the"
    },
    {
-    "start": 590.46,
-    "end": 594.8,
-    "text": "You have the air creeping in over the edge of the dish forming these tongues."
+    "start": 473.5,
+    "end": 478.55,
+    "text": "bottom, where the ignition is not so perfect as in the part above. Now, let me show you"
    },
    {
-    "start": 594.8,
-    "end": 595.02,
-    "text": "Why?"
+    "start": 478.55,
+    "end": 484.159,
+    "text": "there is a matter rising about it which you do not see. You can actually see streaming"
    },
    {
-    "start": 595.02,
-    "end": 602.17,
-    "text": "Because through the force of the current and the irregularity of the action of the flame, it cannot flow in one uniform stream."
+    "start": 484.159,
+    "end": 487.919,
+    "text": "around the flame something which is not part of the flame, but is ascending and drawing"
    },
    {
-    "start": 602.25,
-    "end": 613.24,
-    "text": "The air flows in so irregularly that you have what would otherwise be a single image broken up into a variety of forms, and each of these little tongues has an independent existence of its own."
+    "start": 487.919,
+    "end": 491.96,
+    "text": "the flame upwards. There is a current formed, which draws the flame out—for the flame"
    },
    {
-    "start": 613.24,
-    "end": 617.17,
-    "text": "Indeed, I might say you have here a multitude of independent candles."
+    "start": 491.96,
+    "end": 496.81899999999996,
+    "text": "which you see is really drawn out by the current, and drawn upward to a great height. How remarkable"
    },
    {
-    "start": 617.17,
-    "end": 623.32,
-    "text": "You must not imagine, because you see these tongues all at once, that the flame is of this particular shape."
+    "start": 496.819,
+    "end": 500.52000000000004,
+    "text": "it is that the thing which is light enough to produce shadows of other objects, can be"
    },
    {
-    "start": 623.53,
-    "end": 626.62,
-    "text": "A flame of that shape is never so at any one time."
+    "start": 500.52,
+    "end": 508.02,
+    "text": "made to throw its own shadow. You observe the shadow of the candle and of the wick;"
    },
    {
-    "start": 626.92,
-    "end": 633.03,
-    "text": "Never is a body of flame like that which you just saw rising from the ball of the shape it appears to you."
+    "start": 508.02,
+    "end": 512.169,
+    "text": "then there is a darkish part and then a part which is more distinct. Curiously enough,"
    },
    {
-    "start": 633.03,
-    "end": 641.21,
-    "text": "It consists of a multitude of different shapes succeeding each other so fast that the eye is only able to take cognizance of them all at once."
+    "start": 512.169,
+    "end": 516.75,
+    "text": "however, what we see in the shadow as the darkest part of the flame is, in reality,"
    },
    {
-    "start": 641.21,
-    "end": 642.94,
-    "text": "They do not occur all at once."
+    "start": 516.75,
+    "end": 521.449,
+    "text": "the brightest part; and here you see streaming upward the ascending current of hot air, which"
    },
    {
-    "start": 642.94,
-    "end": 649.27,
-    "text": "It is only because we see these shapes in such rapid succession that they seem to us to exist all at one time."
+    "start": 521.449,
+    "end": 526.829,
+    "text": "draws out the flame, supplies it with air, and cools the sides of the cup of melted fuel."
    },
    {
-    "start": 649.86,
-    "end": 657.87,
-    "text": "We have thus far spent our time considering the light of the candle, discussing how the fuel gets to the wick and the form of the flame upon combustion."
+    "start": 526.829,
+    "end": 531.02,
+    "text": "You know the flame goes up or down; according to the current. You see, then, that we have"
    },
    {
-    "start": 657.87,
-    "end": 659.82,
-    "text": "But we have more questions to ponder."
+    "start": 531.02,
+    "end": 536.15,
+    "text": "the power in this way of varying the flame in different directions. Many of the flames"
    },
    {
-    "start": 659.82,
-    "end": 661.72,
-    "text": "From where does the brightness come?"
+    "start": 536.15,
+    "end": 540.3389999999999,
+    "text": "you see here vary in their shape by the currents of air blowing around them in different directions;"
    },
    {
-    "start": 662.12,
-    "end": 664.14,
-    "text": "Where does the candle eventually go?"
+    "start": 540.339,
+    "end": 544.7900000000001,
+    "text": "but we can, if we like, make flames so that they look like fixtures, and we can photograph"
    },
    {
-    "start": 664.14,
-    "end": 669.71,
-    "text": "And in a larger sense, how do the products of combustion lead us to a discussion of the atmosphere?"
+    "start": 544.79,
+    "end": 549.54,
+    "text": "them—indeed, we have to photograph them, so that they become fixed to us, if we wish"
    },
    {
-    "start": 669.71,
-    "end": 673.31,
-    "text": "And what is the relationship between combustion and respiration?"
+    "start": 549.54,
+    "end": 557.29,
+    "text": "to find out everything concerning them. If I take a flame sufficiently large, it does"
    },
    {
-    "start": 673.31,
-    "end": 682.81,
-    "text": "I started this lecture by claiming that there is no more open door by which to enter into the study of science than by considering the physical phenomenon of the candle."
+    "start": 557.29,
+    "end": 562.429,
+    "text": "not keep that homogeneous, that uniform condition of shape, but it breaks out with a power of"
    },
    {
-    "start": 683.18,
-    "end": 686.42,
-    "text": "Over the next four lectures, I hope to prove this to you."
+    "start": 562.429,
+    "end": 567.14,
+    "text": "life which is quite wonderful. In what way does it differ from an ordinary candle? It"
+   },
+   {
+    "start": 567.14,
+    "end": 572.23,
+    "text": "differs very much in one respect: we have a vivacity and power about it, a beauty and"
+   },
+   {
+    "start": 572.23,
+    "end": 577.26,
+    "text": "a life entirely different from the light presented by a candle. You see those fine tongues of"
+   },
+   {
+    "start": 577.26,
+    "end": 581.6,
+    "text": "flame rising up. You have the same general disposition of the mass of the flame from"
+   },
+   {
+    "start": 581.6,
+    "end": 586.2090000000001,
+    "text": "below upwards; but, in addition to that, you have this remarkable breaking out into tongues"
+   },
+   {
+    "start": 586.209,
+    "end": 591.209,
+    "text": "which you do not perceive in the case of a candle. Now, why is this? You have the air"
+   },
+   {
+    "start": 591.209,
+    "end": 596.429,
+    "text": "creeping in over the edge of the dish forming these tongues. Why? Because, through the force"
+   },
+   {
+    "start": 596.429,
+    "end": 600.939,
+    "text": "of the current and the irregularity of the action of the flame, it cannot flow in one"
+   },
+   {
+    "start": 600.939,
+    "end": 606.5999999999999,
+    "text": "uniform stream. The air flows in so irregularly that you have what would otherwise be a single"
+   },
+   {
+    "start": 606.6,
+    "end": 611.62,
+    "text": "image, broken up into a variety of forms, and each of these little tongues has an independent"
+   },
+   {
+    "start": 611.62,
+    "end": 617.679,
+    "text": "existence of its own. Indeed, I might say, you have here a multitude of independent candles."
+   },
+   {
+    "start": 617.679,
+    "end": 621.949,
+    "text": "You must not imagine, because you see these tongues all at once, that the flame is of"
+   },
+   {
+    "start": 621.949,
+    "end": 627.709,
+    "text": "this particular shape. A flame of that shape is never so at any one time. Never is a body"
+   },
+   {
+    "start": 627.709,
+    "end": 632.42,
+    "text": "of flame, like that which you just saw rising from the ball, of the shape it appears to"
+   },
+   {
+    "start": 632.42,
+    "end": 637.309,
+    "text": "you. It consists of a multitude of different shapes, succeeding each other so fast that"
+   },
+   {
+    "start": 637.309,
+    "end": 642.4699999999999,
+    "text": "the eye is only able to take cognizance of them all at once. They do not occur all at"
+   },
+   {
+    "start": 642.47,
+    "end": 647.22,
+    "text": "once: it is only because we see these shapes in such rapid succession, that they seem to"
+   },
+   {
+    "start": 647.22,
+    "end": 652.4200000000001,
+    "text": "us to exist all at one time. We have thus far spent our time considering the light of"
+   },
+   {
+    "start": 652.42,
+    "end": 658.15,
+    "text": "the candle, discussing how the fuel gets to the wick and the form of the flame upon combustion."
+   },
+   {
+    "start": 658.15,
+    "end": 662.38,
+    "text": "But we have more questions to ponder. From where does the brightness come? And where"
+   },
+   {
+    "start": 662.38,
+    "end": 667.67,
+    "text": "does the candle eventually go? And in a larger sense, how do the products of combustion lead"
+   },
+   {
+    "start": 667.67,
+    "end": 672.25,
+    "text": "us to a discussion of the atmosphere? And what is the relationship between combustion"
+   },
+   {
+    "start": 672.25,
+    "end": 677.679,
+    "text": "and respiration? I started this lecture by claiming that there is no more open door by"
+   },
+   {
+    "start": 677.679,
+    "end": 682.25,
+    "text": "which to enter into the study of science than by considering the physical phenomena of the"
+   },
+   {
+    "start": 682.25,
+    "end": 686.87,
+    "text": "candle. Over the next four lectures, I hope to prove this to you."
    }
   ],
-  "timing": "segment",
+  "timing": "cue",
   "flags": [],
   "human_translations": {}
  },
  "passages": [
   {
    "i": 0,
-   "start": 18.09,
-   "end": 37.62,
-   "text": "I will tell you in five lectures the chemical history of a candle. There is not a law under which any part of the universe is governed which does not come into play and is touched upon in the chemistry of a candle. There is no better, there is no more open door by which you can enter into the study of science than by considering the physical phenomena of a candle.",
-   "translation": "سأخبركم في خمس محاضرات التاريخ الكيميائي للشمعة. لا يوجد قانون يحكم أي جزء من الكون. التي لا تأتي في اللعب ويتم التطرق إليها في كيمياء شمعة. ليس هناك أفضل من ذلك، لا يوجد باب أكثر انفتاحا من قبل التي يمكنك الدخول في دراسة العلم من خلال النظر في الظواهر الفيزيائية للشمعة."
+   "start": 18.25,
+   "end": 37.48,
+   "text": "I will tell you in five lectures the Chemical History of a Candle. There is not a law under which any part of the universe is governed which does not come into play, and is touched upon in the chemistry of a candle. There is no better, there is no more open door by which you can enter into the study of science, than by considering the physical phenomena of a candle.",
+   "translation": "سأخبركم في خمس محاضرات التاريخ الكيميائي للشمعة. لا يوجد قانون يحكم أي جزء من الكون لا يلعب دورًا، ويتم التطرق إليه في كيمياء الشمعة. ليس هناك باب مفتوح يمكنك من خلاله الدخول في دراسة العلوم أفضل من النظر في الظواهر الفيزيائية للشمعة."
   },
   {
    "i": 1,
-   "start": 37.93,
-   "end": 53.66,
-   "text": "I trust therefore I shall not disappoint you in choosing this for my subject rather than any newer topic which could not be better were it even so good. So now as to the light of the candle. Notice that when the flame runs down the wick to the wax it gets extinguished, but it goes on burning in the part above.",
-   "translation": "لذلك أنا على ثقة من أنني لن أخيب ظنكم في اختيار هذا لموضوعي بدلاً من أي موضوع أحدث. التي لا يمكن أن يكون أفضل حتى لو كانت جيدة جدا. والآن إلى ضوء الشمعة. لاحظ أنه عندما ينزل اللهب إلى الفتيل إلى الشمع، فإنه ينطفئ، لكنه يستمر في الاحتراق في الجزء أعلاه."
+   "start": 37.48,
+   "end": 53.59,
+   "text": "I trust, therefore, I shall not disappoint you in choosing this for my subject rather than any newer topic, which could not be better, were it even so good. So, now, as to the light of the candle. Notice that when the flame runs down the wick to the wax, it gets extinguished, but it goes on burning in the part above.",
+   "translation": "ولذلك، فإنني على ثقة من أنني لن أخيب ظنكم في اختيار هذا الموضوع لموضوعي بدلاً من أي موضوع أحدث، وهو ما لا يمكن أن يكون أفضل، حتى لو كان جيداً جداً. الآن، بالنسبة لضوء الشمعة. لاحظ أنه عندما يمتد اللهب إلى أسفل الفتيل إلى الشمع، فإنه ينطفئ، لكنه يستمر في الاحتراق في الجزء أعلاه."
   },
   {
    "i": 2,
-   "start": 53.8,
-   "end": 73.26,
-   "text": "No, I have no doubt you will ask, how is it that the wax, which will not burn of itself, gets up to the top of the wick where it will burn? We shall presently examine that, but there is a much more wonderful thing about the burning of a candle than this. You have here a solid substance, the fuel, with no vessel to contain it, and how is it that this can get up to the place where the flame is?",
-   "translation": "لا، ليس لدي شك في أنك سوف تسأل، كيف يمكن أن الشمع، التي لن تحترق من نفسها، يحصل على ما يصل إلى الجزء العلوي من الفتيل حيث أنها سوف تحترق؟ سندرس ذلك في الوقت الحالي، ولكن هناك شيء أكثر روعة حول حرق شمعة من هذا. لديك هنا مادة صلبة، الوقود، بدون وعاء لإحتوائه وكيف يمكن لهذا أن يصل إلى المكان الذي توجد فيه الشعلة؟"
+   "start": 53.59,
+   "end": 73.02,
+   "text": "Now, I have no doubt you will ask, how is it that the wax, which will not burn of itself, gets up to the top of the wick, where it will burn? We shall presently examine that; but there is a much more wonderful thing about the burning of a candle than this. You have here a solid substance—the fuel—with no vessel to contain it; and how is it that this can get up to the place where the flame is?",
+   "translation": "الآن، ليس لدي أي شك في أنك سوف تسأل، كيف يمكن للشمع، الذي لن يحترق من نفسه، أن يصل إلى قمة الفتيل، حيث سيحترق؟ سوف ندرس ذلك في الوقت الحاضر؛ ولكن هناك شيء أكثر روعة بكثير عن حرق شمعة من هذا. لديك هنا مادة صلبة - الوقود - مع عدم وجود وعاء لاحتواء ذلك؛ وكيف يمكن أن يصل هذا إلى المكان الذي توجد فيه اللهب؟"
   },
   {
    "i": 3,
-   "start": 73.26,
-   "end": 95.16,
-   "text": "How is it that this solid gets there, it not being a fluid? Or when it's made of fluid, then how is it that it keeps together? This is a wonderful thing about a candle. You see that a beautiful cup is formed. As the air comes to the candle, it moves upwards by the force of current which the heat of the candle produces, and it so cools all the sides of the wax as to keep the edge much cooler than the part within.",
-   "translation": "كيف يمكن لهذه المادة الصلبة أن تصل إلى هناك، وليست سائلة؟ أو عندما يكون مصنوعاً من السوائل، فكيف يمكن أن يبقى معاً؟ هذا شيء رائع عن شمعة. ترى أن يتم تشكيل كوب جميل. عندما يأتي الهواء إلى الشمعة، فإنه يتحرك صعوداً بقوة التيار الذي تنتجه حرارة الشمعة، ويبرد كل جوانب الشمع للحفاظ على الحافة أكثر برودة بكثير من الجزء الداخلي."
+   "start": 73.02,
+   "end": 84.5,
+   "text": "How is it that this solid gets there, it not being a fluid? Or, when it is made a fluid, then how is it that it keeps together? This is a wonderful thing about a candle. You see that a beautiful cup is formed.",
+   "translation": "كيف يمكن لهذه المادة الصلبة أن تصل إلى هناك، وليست سائلة؟ أو، عندما يتم ذلك السائل، ثم كيف يمكن أن يبقى معا؟ هذا شيء رائع عن شمعة. ترى أن يتم تشكيل كوب جميل."
   },
   {
    "i": 4,
-   "start": 95.16,
-   "end": 113.02,
-   "text": "The part within melts by the flame that runs down the wick as far as it can go before it's extinguished, but the part on the outside does not melt. The same force of gravity which holds worlds together holds this fluid in a horizontal position, and if the cup be not horizontal, of course the fluid will run away in guttering.",
-   "translation": "الجزء الذي بداخله يذوب بواسطة اللهب الذي يمتد أسفل الفتيل بقدر ما يمكن أن يذهب قبل أن ينطفئ ولكن الجزء من الخارج لا يذوب. نفس قوة الجاذبية التي تجمع العوالم معاً تحمل هذا السائل في وضع أفقي، وإذا لم يكن الكأس أفقيًا، بالطبع سوف يهرب السائل في الحضيض."
+   "start": 84.5,
+   "end": 103.19,
+   "text": "As the air comes to the candle it moves upwards by the force of current which the heat of the candle produces, and it so cools all the sides of the wax, as to keep the edge much cooler than the part within; the part within melts by the flame that runs down the wick as far as it can go before it is extinguished, but the part on the outside does not melt.",
+   "translation": "عندما يأتي الهواء إلى الشمعة فإنه يتحرك صعودا بقوة التيار الذي تنتجه حرارة الشمعة، ويبرد جميع جوانب الشمع، للحفاظ على حافة أكثر برودة بكثير من الجزء الداخلي؛ الجزء داخل يذوب من اللهب الذي يمتد إلى أسفل الفتيل بقدر ما يمكن أن تذهب قبل أن تنطفئ، ولكن الجزء من الخارج لا تذوب."
   },
   {
    "i": 5,
-   "start": 113.38,
-   "end": 135.86,
-   "text": "You see therefore that the cup is formed by this beautifully, regularly ascending current of air playing upon all sides, which keeps the exterior of the candle cool. No fuel would serve for a candle which has not the property of giving this cup. These beautiful candles, which are irregular and intermittent in their shape, cannot have that nicely formed edge to the cup, which is the great beauty in a candle.",
-   "translation": "لذلك ترى أن الكأس يتكون من هذا بشكل جميل، تصاعد بانتظام تيار الهواء اللعب على جميع الجوانب، والتي تحافظ على الخارج من شمعة باردة. لن يخدم أي وقود شمعة ليس لها خاصية إعطاء هذا الكأس. هذه الشموع الجميلة، والتي هي غير منتظمة ومتقطعة في شكلها، لا يمكن أن يكون ذلك حافة شكلت بشكل جيد إلى الكأس، وهو الجمال العظيم في شمعة."
+   "start": 103.19,
+   "end": 122.1,
+   "text": "The same force of gravity which holds worlds together holds this fluid in a horizontal position, and if the cup be not horizontal, of course the fluid will run away in guttering. You see, therefore, that the cup is formed by this beautifully regular ascending current of air playing upon all sides, which keeps the exterior of the candle cool.",
+   "translation": "نفس قوة الجاذبية التي تربط العوالم معًا تحمل هذا السائل في وضع أفقي، وإذا لم يكن الكوب أفقيًا، فسيهرب السائل بالطبع في الحضيض. ترى، لذلك، أن يتم تشكيل الكأس من قبل هذا التيار الصاعد بشكل جميل منتظم من الهواء اللعب على جميع الجوانب، والتي تحافظ على الخارج من الشمعة باردة."
   },
   {
    "i": 6,
-   "start": 135.86,
-   "end": 154.87,
-   "text": "I hope you will now see that the perfection of a process, that is, its utility, is the better point of beauty about it. It is not the best looking thing, but the best acting thing which is the most advantageous to us. These good looking candles are bad burning ones. There is guttering because of the irregularity of the stream of air and the badness of the cup which is formed thereby.",
-   "translation": "آمل أن ترى الآن أن كمال العملية، أي فائدتها، هو أفضل نقطة من الجمال حول هذا الموضوع. إنه ليس أفضل شيء، ولكنه أفضل شيء في التمثيل وهو الأكثر فائدة لنا. هذه الشموع جيدة المظهر هي تلك حرق سيئة. هناك مزراب بسبب عدم انتظام تيار الهواء وسوء الكأس الذي يتم تشكيله بذلك."
+   "start": 122.1,
+   "end": 141.81,
+   "text": "No fuel would serve for a candle which has not the property of giving this cup. These beautiful candles which are irregular and intermittent in their shape cannot have that nicely-formed edge to the cup which is the great beauty in a candle. I hope you will now see that the perfection of a process—that is, its utility—is the better point of beauty about it.",
+   "translation": "لن يخدم أي وقود شمعة ليس لها خاصية إعطاء هذا الكأس. هذه الشموع الجميلة التي هي غير منتظمة ومتقطعة في شكلها لا يمكن أن يكون لها حافة شكلت بشكل جيد إلى الكأس الذي هو الجمال العظيم في شمعة. آمل أن ترى الآن أن كمال العملية - أي فائدتها - هو أفضل نقطة من الجمال حول هذا الموضوع."
   },
   {
    "i": 7,
-   "start": 154.87,
-   "end": 166.29,
-   "text": "You may see some pretty examples, and I trust you will notice these instances of the action of the ascending current when you have a little gutter running down the side of a candle, making it thicker there. that it is elsewhere.",
-   "translation": "قد ترى بعض الأمثلة الجميلة، وأنا على ثقة من أنك ستلاحظ هذه الحالات من عمل التيار الصاعد. عندما يكون لديك مزراب صغير يركض على جانب الشمعة، مما يجعله أكثر سمكا هناك. أنه في مكان آخر."
+   "start": 141.81,
+   "end": 166.43,
+   "text": "It is not the best looking thing, but the best acting thing, which is the most advantageous to us. These good-looking candles are bad-burning ones. There is guttering because of the irregularity of the stream of air and the badness of the cup which is formed thereby. You may see some pretty examples (and I trust you will notice these instances) of the action of the ascending current when you have a little gutter running down the side of a candle, making it thicker there than it is elsewhere.",
+   "translation": "إنه ليس أفضل شيء، ولكنه أفضل شيء تمثيلي، وهو الأكثر فائدة لنا. هذه الشموع ذات المظهر الجيد هي تلك التي تحترق بشكل سيء. هناك مزراب بسبب عدم انتظام تيار الهواء وسوء الكأس الذي يتم تشكيله بذلك. قد ترى بعض الأمثلة الجميلة (وأنا على ثقة من أنك ستلاحظ هذه الحالات) لعمل التيار الصاعد. عندما يكون لديك مزراب صغير يسير على جانب الشمعة، مما يجعله أكثر سمكًا هناك من أي مكان آخر."
   },
   {
    "i": 8,
-   "start": 166.29,
-   "end": 181.04,
-   "text": "As the candle goes on burning, that keeps its place and forms a little pillar sticking up by the side because as it rises above the rest of the fuel or wax, the air gets better round it and it is more cooled and better able to resist the action of the heat at a little distance.",
-   "translation": "مع استمرار الشمعة في الاحتراق، تحافظ على مكانها وتشكل عمودًا صغيرًا يلتصق بجانبها لأنه كما يرتفع فوق بقية الوقود أو الشمع، والهواء يحصل على نحو أفضل جولة وهو أكثر برودة وأكثر قدرة على مقاومة عمل الحرارة على مسافة صغيرة."
+   "start": 166.43,
+   "end": 181.34,
+   "text": "As the candle goes on burning, that keeps its place and forms a little pillar sticking up by the side, because, as it rises above the rest of the fuel or wax, the air gets better round it, and it is more cooled and better able to resist the action of the heat at a little distance.",
+   "translation": "مع استمرار الشمعة في الاحتراق، تحافظ على مكانها وتشكل عمودًا صغيرًا يلتصق بجانبها، لأنه عندما يرتفع فوق بقية الوقود أو الشمع، الهواء يحصل على نحو أفضل جولة ذلك، وأكثر برودة وأكثر قدرة على مقاومة عمل الحرارة على مسافة صغيرة."
   },
   {
    "i": 9,
-   "start": 181.04,
-   "end": 198.52,
-   "text": "Now, the great mistakes and faults with regard to candles, as in many other things, often brings with them instruction which we should not receive if they had not occurred. We come here to be scientists, and I hope you will always remember that whenever a result happens, especially if it be new, you should say, What is the cause?",
-   "translation": "الآن، الأخطاء والأخطاء الكبيرة فيما يتعلق بالشموع، كما هو الحال في العديد من الأشياء الأخرى، وكثيراً ما يجلب معه تعليمات لا ينبغي أن نتلقاها إذا لم تحدث. لقد أتينا إلى هنا لنكون علماء، وآمل أن تتذكروا دائما أنه كلما حدثت نتيجة، خاصة إذا كانت جديدة، يجب أن تقول، ما هو السبب؟"
+   "start": 181.34,
+   "end": 198.4,
+   "text": "Now, the great mistakes and faults with regard to candles, as in many other things, often brings with them instruction which we should not receive if they had not occurred. We come here to be scientists; and I hope you will always remember that whenever a result happens, especially if it be new, you should say, “What is the cause?",
+   "translation": "الآن، الأخطاء والأخطاء الكبيرة فيما يتعلق بالشموع، كما هو الحال في العديد من الأشياء الأخرى، غالبا ما تجلب معها تعليمات التي لا ينبغي أن نحصل عليها إذا لم تكن قد حدثت. نأتي إلى هنا لنكون علماء؛ وآمل أن تتذكروا دائماً أنه كلما حدثت نتيجة، خاصة إذا كانت جديدة، يجب أن تقولوا: \"ما هو السبب؟"
   },
   {
    "i": 10,
-   "start": 198.52,
-   "end": 220.59,
-   "text": "Why does it occur? And you will, in the course of time, find out the reason. Then there is another point about these candles which will answer a question that is, as to the way in which the fluid gets out of the cup. Up the wick and into the place of combustion. You see that the flames on these burning wicks do not run down to the wax and melt it all away, but keep to their own right place.",
-   "translation": "لماذا يحدث ذلك؟ وسوف، في غضون الوقت، معرفة السبب. ثم هناك نقطة أخرى حول هذه الشموع التي ستجيب على سؤال هو، الطريقة التي يخرج بها السائل من الكأس. حتى الفتيل وإلى مكان الاحتراق. ترى أن النيران على هذه الفتائل المشتعلة لا تصل إلى الشمع ويذوب كل شيء بعيدا، ولكن الحفاظ على مكانها الصحيح."
+   "start": 198.4,
+   "end": 213.09,
+   "text": "Why does it occur?” and you will in the course of time find out the reason. Then, there is another point about these candles which will answer a question; that is, as to the way in which this fluid gets out of the cup, up the wick, and into the place of combustion.",
+   "translation": "لماذا يحدث ذلك؟ \"وسوف تكتشف السبب بمرور الوقت. ثم، هناك نقطة أخرى حول هذه الشموع التي سوف تجيب على سؤال؛ وهذا هو، بالنسبة للطريقة التي يخرج هذا السائل من الكأس، حتى الفتيل، وإلى مكان الاحتراق."
   },
   {
    "i": 11,
-   "start": 220.59,
-   "end": 240.22,
-   "text": "They are fenced off from the fluid below and do not encroach on the cup at the sides. I cannot imagine a more beautiful example than the condition of adjustment under which a candle makes one part subserve to the other to the very end of its action. A combustible thing like that, burning away gradually, never being intruded upon by the flame, is a very beautiful sight.",
-   "translation": "وهي مسيجة من السائل أدناه ولا تتعدى على الكأس في الجانبين. لا أستطيع أن أتخيل مثالا أكثر جمالا من حالة التكيف تحت الذي شمعة يجعل جزء واحد تابعا للآخر إلى نهاية عملها. شيء قابل للاحتراق مثل ذلك، يحترق تدريجياً، ولا يتم اقتحامه من قبل اللهب، هو مشهد جميل للغاية."
+   "start": 213.09,
+   "end": 233.6,
+   "text": "You see that the flames on these burning wicks do not run down to the wax and melt it all away, but keep to their own right place. They are fenced off from the fluid below, and do not encroach on the cup at the sides. I cannot imagine a more beautiful example than the condition of adjustment under which a candle makes one part subserve to the other to the very end of its action.",
+   "translation": "ترى أن اللهب على هذه الفتائل المشتعلة لا ينزل إلى الشمع ويذوبه بعيدًا، ولكن يحتفظ بمكانه الصحيح. وهي مسيجة من السائل أدناه، ولا تتعدى على الكأس في الجانبين. لا أستطيع أن أتخيل مثالا أكثر جمالا من حالة التكيف التي تجعل الشمعة جزءا واحدا إلى آخر حتى نهاية عملها."
   },
   {
    "i": 12,
-   "start": 240.22,
-   "end": 265.03,
-   "text": "Especially when you come to learn what a vigorous thing flame is, what power it has of destroying the wax itself when it gets hold of it, and of disturbing its proper form if it comes only too near. But how does the flame get a hold of the fuel? Capillary action conveys the fuel to the part where combustion goes on, and it is deposited there not in a careless way, but very beautifully in the very midst of the center of action which takes place around it.",
-   "translation": "خاصة عندما تتعلم ما هو لهب الشيء القوي، ما هي القوة التي يمتلكها لتدمير الشمع نفسه إذا كان له الحق في ذلك، وإذا كان له الحق في أن يكون قريبًا جدًا. ولكن كيف يحصل اللهب على الوقود؟ العمل الشعري ينقل الوقود إلى الجزء الذي يستمر فيه الاحتراق، ويتم إيداعه هناك بطريقة غير مهملة، ولكن بشكل جميل جدا في وسط مركز العمل الذي يحدث من حوله."
+   "start": 233.6,
+   "end": 251.3,
+   "text": "A combustible thing like that, burning away gradually, never being intruded upon by the flame, is a very beautiful sight; especially when you come to learn what a vigorous thing flame is—what power it has of destroying the wax itself when it gets hold of it, and of disturbing its proper form if it comes only too near.",
+   "translation": "شيء قابل للاحتراق مثل ذلك، يحترق تدريجياً، لا يتم اقتحامه من قبل اللهب، هو مشهد جميل للغاية؛ خاصة عندما تتعلم ما هو اللهب القوي - ما هي القوة التي يتمتع بها لتدمير الشمع نفسه عندما يتمسك به، وإزعاج شكله الصحيح إذا كان قريبًا جدًا."
   },
   {
    "i": 13,
-   "start": 265.03,
-   "end": 285.19,
-   "text": "Now, I'm going to give you two instances of capillary action. It is that kind of action or attraction which makes two things that do not dissolve in each other still hold together. When you wash your hands, you take a towel to wipe off the water, and it is by that kind of wetting or that kind of attraction which makes the towel become wet with water that the wick is made wet with the wax.",
-   "translation": "الآن، سأعطيكم حالتين من العمل الشعري. هذا النوع من العمل أو الجذب هو الذي يجعل شيئين لا يذوبان في بعضهما البعض. عندما تغسل يديك، تأخذ منشفة لمسح الماء، وذلك عن طريق هذا النوع من الترطيب أو هذا النوع من الجذب الذي يجعل منشفة تصبح رطبة مع الماء أن الفتيل هو الرطب مع الشمع."
+   "start": 251.3,
+   "end": 268.62,
+   "text": "But how does the flame get hold of the fuel? Capillary action conveys the fuel to the part where combustion goes on, and it is deposited there, not in a careless way, but very beautifully in the very midst of the center of action which takes place around it. Now, I am going to give you two instances of capillary action.",
+   "translation": "ولكن كيف يحصل اللهب على الوقود؟ العمل الشعري ينقل الوقود إلى الجزء الذي يستمر فيه الاحتراق، ويتم إيداعه هناك، ليس بطريقة مهملة، ولكن بشكل جميل للغاية في وسط مركز العمل الذي يحدث من حوله. الآن، سأعطيكم حالتين من العمل الشعري."
   },
   {
    "i": 14,
-   "start": 285.19,
-   "end": 299.69,
-   "text": "If you throw the towel over the side of the basin, Before long, it will draw the water out of the basin like the wick draws the wax out of the candle. Let me show you another application of the same principle. You see this hollow glass tube filled with table salt.",
-   "translation": "إذا رميت المنشفة على جانب الحوض، قبل فترة طويلة، سوف يسحب الماء من الحوض مثل الفتيل يسحب الشمع من الشمعة. دعوني أريكم تطبيقاً آخر لنفس المبدأ. ترى هذا الأنبوب الزجاجي المجوف المليء بملح الطعام."
+   "start": 268.62,
+   "end": 285.19,
+   "text": "It is that kind of action or attraction which makes two things that do not dissolve in each other still hold together. When you wash your hands, you take a towel to wipe off the water; and it is by that kind of wetting, or that kind of attraction which makes the towel become wet with water, that the wick is made wet with the wax.",
+   "translation": "هذا النوع من العمل أو الجذب هو الذي يجعل شيئين لا يذوبان في بعضهما البعض. عندما تغسل يديك، تأخذ منشفة لمسح الماء؛ ومن خلال هذا النوع من الترطيب، أو هذا النوع من الجذب الذي يجعل منشفة تصبح رطبة مع الماء، أن الفتيل هو الرطب مع الشمع."
   },
   {
    "i": 15,
-   "start": 299.69,
-   "end": 313.7,
-   "text": "I'll fill the dish with some alcohol colored with red food coloring. You see the fluid rising through the salt.",
-   "translation": "سأملأ الطبق ببعض الكحول الملون مع تلوين الطعام الأحمر. ترى السائل يرتفع من خلال الملح."
+   "start": 285.19,
+   "end": 299.87,
+   "text": "If you throw the towel over the side of the basin, before long it will draw the water out of the basin like the wick draws the wax out of the candle. Let me show you another application of the same principle. You see this hollow glass tube filled with table salt.",
+   "translation": "إذا رميت المنشفة على جانب الحوض، فسوف تسحب الماء من الحوض مثل الفتيل الذي يسحب الشمع من الشمعة. دعوني أريكم تطبيقاً آخر لنفس المبدأ. ترى هذا الأنبوب الزجاجي المجوف المليء بملح الطعام."
   },
   {
    "i": 16,
-   "start": 313.7,
-   "end": 323.83,
-   "text": "There being no pores in the glass, the fluid cannot go in that direction but must pass through its length. Already the fluid is at the top of the tube. Now I can light it and make it serve as a candle.",
-   "translation": "نظرًا لعدم وجود مسام في الزجاج، لا يمكن للسائل أن يسير في هذا الاتجاه ولكن يجب أن يمر عبر طوله. بالفعل السائل في الجزء العلوي من الأنبوب. الآن أستطيع أن أشعلها وجعلها بمثابة شمعة."
+   "start": 299.87,
+   "end": 318.63,
+   "text": "I’ll fill the dish with some alcohol colored with red food coloring. You see the fluid rising through the salt. There being no pores in the glass, the fluid cannot go in that direction, but must pass through its length.",
+   "translation": "سأملأ الطبق ببعض الكحول الملون مع تلوين الطعام الأحمر. ترى السائل يرتفع من خلال الملح. نظرًا لعدم وجود مسام في الزجاج، لا يمكن للسائل أن يسير في هذا الاتجاه، ولكن يجب أن يمر عبر طوله."
   },
   {
    "i": 17,
-   "start": 335.59,
-   "end": 353.5,
-   "text": "The fluid has risen by the capillary action of the salt just as it does through the wick in the candle. Now, the only reason why the candle does not burn all down the sides of the wick is that the melted wax extinguishes the flame. You know that a candle, if turned upside down so as to allow the fuel to run upon the wick, will be put out.",
-   "translation": "وقد ارتفع السائل من خلال العمل الشعري للملح تماما كما يفعل من خلال الفتيل في الشمعة. الآن، السبب الوحيد لماذا الشمعة لا يحرق كل أسفل جوانب الفتيل هو أن الشمع الذائب يطفئ اللهب. أنت تعرف أن شمعة، إذا تحولت رأسا على عقب وذلك للسماح للوقود لتشغيل على الفتيل، سيتم اخماد."
+   "start": 318.63,
+   "end": 325.09,
+   "text": "Already the fluid is at the top of the tube: now I can light it and make it serve as a candle.",
+   "translation": "بالفعل السائل في الجزء العلوي من الأنبوب: الآن يمكنني أن أضيء وجعلها بمثابة شمعة."
   },
   {
    "i": 18,
-   "start": 353.5,
-   "end": 373.65,
-   "text": "The reason is that the flame has not had time to make the fuel hot enough to burn as it does above, where it is carried in small quantities into the wick and has all the effect of the heat exercised upon it. There's another Another condition which you must learn as regards the candle, without which you would not be able fully to understand the science of it, and that is the vaporous condition of the fuel.",
-   "translation": "والسبب هو أن اللهب لم يكن لديه الوقت لجعل الوقود ساخنًا بما يكفي للحرق كما هو مذكور أعلاه، حيث يتم حمله بكميات صغيرة في الفتيل وله كل تأثير الحرارة التي تمارس عليه. هناك شرط آخر يجب أن تتعلمه فيما يتعلق بالشمعة بدونها لن تكون قادرًا تمامًا على فهم علمه، وهذه هي الحالة البخارية للوقود."
+   "start": 335.34,
+   "end": 353.3,
+   "text": "The fluid has risen by the capillary action of the salt, just as it does through the wick in the candle. Now, the only reason why the candle does not burn all down the sides of the wick is that the melted wax extinguishes the flame. You know that a candle, if turned upside down, so as to allow the fuel to run upon the wick, will be put out.",
+   "translation": "لقد ارتفع السائل من خلال العمل الشعري للملح، تمامًا كما يفعل من خلال الفتيل في الشمعة. الآن، السبب الوحيد لعدم حرق الشمعة جميع جوانب الفتيل هو أن الشمع الذائب يطفئ اللهب. أنت تعرف أن شمعة، إذا تحولت رأسا على عقب، وذلك للسماح للوقود لتشغيل على الفتيل، سيتم اخماد."
   },
   {
    "i": 19,
-   "start": 373.65,
-   "end": 391.88,
-   "text": "In order that you may understand that, let me show you a very pretty experiment. If you blow a candle out carefully, you'll see the vapor rise from it. You have, I know, often smelt the vapor of a blowed out candle, and a very bad smell it is. But if you blow it out lightly, you'll be able to see pretty well the vapor into which this solid matter is transformed.",
-   "translation": "لكي تفهموا ذلك دعوني أريكم تجربة جميلة جداً إذا قمت بتفجير شمعة بعناية، سترى البخار يرتفع منه. لديك، وأنا أعلم، في كثير من الأحيان رائحة بخار شمعة انفجرت، ورائحة سيئة للغاية هو عليه. ولكن إذا قمت بتفجيرها بخفة، فستتمكن من رؤية البخار الذي تتحول إليه هذه المادة الصلبة بشكل جيد."
+   "start": 353.3,
+   "end": 373.38,
+   "text": "The reason is that the flame has not had time to make the fuel hot enough to burn, as it does above, where it is carried in small quantities into the wick, and has all the effect of the heat exercised upon it. There is another condition which you must learn as regards the candle, without which you would not be able fully to understand the science of it, and that is the vaporous condition of the fuel.",
+   "translation": "والسبب هو أن اللهب لم يكن لديه الوقت لجعل الوقود ساخنًا بما يكفي للحرق، كما هو الحال أعلاه، حيث يتم حملها بكميات صغيرة في الفتيل، ولها كل تأثير الحرارة التي تمارس عليها. هناك شرط آخر يجب أن تتعلمه فيما يتعلق بالشمعة، والتي بدونها لن تكون قادرًا على فهم علمها تمامًا، وهذا هو حالة البخار للوقود."
   },
   {
    "i": 20,
-   "start": 391.88,
-   "end": 408.06,
-   "text": "When I hold a lighted match 2 or 3 inches from the wick, you can observe a train of fire going through the air till it reaches the candle. I'm obliged to be quick and ready because if I allow the vapor time to cool, it becomes condensed into a liquid or solid, or the stream of combustible matter gets disturbed.",
-   "translation": "عندما أعقد مباراة مضاءة 2 أو 3 بوصات من الفتيل، يمكنك مراقبة قطار من النار يمر عبر الهواء حتى يصل إلى الشمعة. أنا مجبرة على أن أكون سريعة وجاهزة لأنني إذا سمحت لوقت البخار أن يبرد يصبح مكثفًا في سائل أو صلب، أو يتم إزعاج تيار المادة القابلة للاحتراق."
+   "start": 373.38,
+   "end": 391.94,
+   "text": "In order that you may understand that, let me show you a very pretty experiment. If you blow a candle out carefully, you will see the vapor rise from it. You have, I know, often smelled the vapor of a blown-out candle—and a very bad smell it is; but if you blow it out lightly, you will be able to see pretty well the vapor into which this solid matter is transformed.",
+   "translation": "لكي تفهموا ذلك دعوني أريكم تجربة جميلة جداً إذا قمت بتفجير شمعة بعناية، سترى البخار يرتفع منه. لديك، وأنا أعلم، في كثير من الأحيان رائحة بخار شمعة مهب - ورائحة سيئة للغاية هو؛ ولكن إذا قمت بتفجيرها بخفة، فستتمكن من رؤية البخار الذي تتحول إليه هذه المادة الصلبة بشكل جيد."
   },
   {
    "i": 21,
-   "start": 422.86,
-   "end": 445.21,
-   "text": "to the shape or form of the flame. It concerns us much to know about the condition which the matter of the candle finally assumes at the top of the wick, where you have such beauty and brightness as nothing but combustion or flame can produce. You have the glittering beauty of gold and silver and the still higher luster of jewels like the ruby and diamond, but none of these rival the brilliancy and beauty of flame.",
-   "translation": "إلى شكل أو شكل اللهب. يتعلق الأمر بنا كثيرا لمعرفة الحالة التي مسألة الشمعة أخيرا يفترض في الجزء العلوي من الفتيل، حيث يكون لديك مثل هذا الجمال والسطوع لا شيء سوى الاحتراق أو اللهب يمكن أن تنتج. لديك الجمال المتلألئ من الذهب والفضة واللمعان العالي للمجوهرات مثل الياقوت والألماس، لكن لا أحد من هؤلاء ينافس تألق وجمال اللهب."
+   "start": 391.94,
+   "end": 408.66,
+   "text": "When I hold a lighted match two or three inches from the wick, you can observe a train of fire going through the air till it reaches the candle. I am obliged to be quick and ready, because, if I allow the vapor time to cool, it becomes condensed into a liquid or solid, or the stream of combustible matter gets disturbed.",
+   "translation": "عندما أحمل مباراة مضاءة على بعد بوصتين أو ثلاث بوصات من الفتيل، يمكنك مراقبة قطار من النار يمر عبر الهواء حتى يصل إلى الشمعة. أنا مضطر إلى أن أكون سريعًا وجاهزًا، لأنه إذا سمحت بوقت البخار ليبرد، يصبح مكثفًا في سائل أو صلب، أو يتم إزعاج تيار المادة القابلة للاحتراق."
   },
   {
    "i": 22,
-   "start": 445.61,
-   "end": 459.84,
-   "text": "What diamond can shine like flame? It owes its luster at nighttime to the very flame shining upon it. The flame shines in darkness, but the light which the diamond has is as nothing until the flames shine upon it when it is brilliant again.",
-   "translation": "ما الماس يمكن أن يلمع مثل اللهب؟ إنها تدين بريقها ليلاً إلى اللهب الذي يضيء عليها. اللهب يضيء في الظلام، ولكن الضوء الذي الماس لديه هو لا شيء حتى يضيء اللهب عليه عندما تكون رائعة مرة أخرى."
+   "start": 422.24,
+   "end": 445.14,
+   "text": "Now, to the shape or form of the flame. It concerns us much to know about the condition which the matter of the candle finally assumes at the top of the wick—where you have such beauty and brightness as nothing but combustion or flame can produce. You have the glittering beauty of gold and silver, and the still higher luster of jewels, like the ruby and diamond; but none of these rival the brilliancy and beauty of flame.",
+   "translation": "الآن، إلى شكل أو شكل اللهب. إنه يهمنا كثيرًا أن نعرف عن الحالة التي تفترضها أخيرًا مسألة الشمعة في الجزء العلوي من الفتيل - حيث يكون لديك جمال وسطوع لا يمكن أن ينتجه سوى الاحتراق أو اللهب. لديك الجمال المتلألئ للذهب والفضة، واللمعان الأعلى للمجوهرات، مثل الياقوت والألماس؛ لكن لا أحد من هؤلاء ينافس تألق وجمال اللهب."
   },
   {
    "i": 23,
-   "start": 459.84,
-   "end": 477.52,
-   "text": "The candle alone shines by itself and for itself and for those who have arranged the materials. The flame is a bright oblong. Brighter at the top than toward the bottom, with the wick in the middle, and besides the wick in the middle, certain darker parts toward the bottom where the ignition is not so perfect as in the part above.",
-   "translation": "الشمعة وحدها تضيء من تلقاء نفسها وبالنسبة لأولئك الذين رتبوا المواد. اللهب هو مستطيل مشرق. أكثر إشراقا في الأعلى من نحو القاع، مع الفتيل في الوسط، وإلى جانب الفتيل في الوسط بعض الأجزاء الداكنة نحو القاع حيث الإشعال ليست مثالية جدا كما هو الحال في الجزء أعلاه."
+   "start": 445.14,
+   "end": 460.15,
+   "text": "What diamond can shine like flame? It owes its luster at night-time to the very flame shining upon it. The flame shines in darkness, but the light which the diamond has is as nothing until the flame shines upon it, when it is brilliant again.",
+   "translation": "ما الماس يمكن أن يلمع مثل اللهب؟ إنه يدين بريقه ليلاً للشعلة التي تضيء عليه. يضيء اللهب في الظلام، لكن الضوء الذي يحتويه الماس لا شيء حتى يضيء اللهب عليه، عندما يكون رائعًا مرة أخرى."
   },
   {
    "i": 24,
-   "start": 477.52,
-   "end": 496.05,
-   "text": "Now, let me show you, there's a matter rising about it which you do not see. You can actually see streaming round the flame something which is not part of the flame but is ascending and drawing the flame upwards. There is a current formed which draws the flame out, for the flame which you see is really drawn out by the current and drawn upward to a great height.",
-   "translation": "الآن، اسمحوا لي أن تظهر لك، هناك مسألة ارتفاع حول هذا الموضوع الذي لا ترى. يمكنك أن ترى في الواقع يتدفقون حول اللهب شيء ليس جزءا من اللهب ولكن هو الصعود ورسم اللهب صعودا. هناك تشكيل الحالي الذي يوجه اللهب بها، لأن اللهب الذي تراه يسحبه التيار ويسحبه لأعلى إلى ارتفاع كبير."
+   "start": 460.15,
+   "end": 477.38,
+   "text": "The candle alone shines by itself, and for itself, or for those who have arranged the materials. The flame is a bright oblong—brighter at the top than toward the bottom—with the wick in the middle, and besides the wick in the middle, certain darker parts toward the bottom, where the ignition is not so perfect as in the part above.",
+   "translation": "الشمعة وحدها تضيء من تلقاء نفسها، ومن أجلها، أو لأولئك الذين قاموا بترتيب المواد. اللهب هو مستطيل مشرق - أكثر إشراقا في الأعلى من نحو القاع - مع الفتيل في الوسط، وإلى جانب الفتيل في الوسط، بعض الأجزاء الداكنة نحو الأسفل، حيث لا يكون الإشعال مثاليًا كما هو الحال في الجزء أعلاه."
   },
   {
    "i": 25,
-   "start": 496.05,
-   "end": 502.17,
-   "text": "How remarkable it is that the thing which is light enough to produce shadows of other objects can be made to throw its own shadow.",
-   "translation": "كم هو رائع أن هذا الشيء وهو ضوء يكفي لإنتاج ظلال من الأشياء الأخرى يمكن أن يتم لرمي الظل الخاصة بها."
+   "start": 477.38,
+   "end": 496.13,
+   "text": "Now, let me show you there is a matter rising about it which you do not see. You can actually see streaming around the flame something which is not part of the flame, but is ascending and drawing the flame upwards. There is a current formed, which draws the flame out—for the flame which you see is really drawn out by the current, and drawn upward to a great height.",
+   "translation": "الآن، اسمحوا لي أن تظهر لك هناك مسألة ارتفاع حول هذا الموضوع الذي لا ترى. يمكنك أن ترى في الواقع يتدفق حول اللهب شيء ليس جزءا من اللهب، ولكن هو الصعود ورسم اللهب صعودا. هناك شكل حالي، يجذب اللهب للخارج - لأن اللهب الذي تراه يتم سحبه حقًا بواسطة التيار، ويتم سحبه لأعلى إلى ارتفاع كبير."
   },
   {
    "i": 26,
-   "start": 505.1,
-   "end": 526.36,
-   "text": "You observe the shadow of the candle and of the wick. Then there is a darkish part, and then a part which is more distinct. Curiously enough, however, what we see in the shadow as the darkest part of the flame is, in reality, the brightest part. And here you see streaming upward the ascending current of hot air, which draws out the flame, supplies it with air, and cools the sides of the cup of melted fuel.",
-   "translation": "يمكنك مراقبة ظل الشمعة والفتيل. ثم هناك جزء مظلم، ثم جزء أكثر تميزًا. الغريب، مع ذلك، ما نراه في الظل باعتباره أحلك جزء من اللهب هو، في الواقع، الجزء الأكثر سطوعًا. وهنا ترون تدفق تصاعدي للتيار الصاعد للهواء الساخن، الذي يسحب اللهب، يمدها بالهواء، ويبرد جوانب كوب الوقود الذائب."
+   "start": 496.13,
+   "end": 511.34,
+   "text": "How remarkable it is that the thing which is light enough to produce shadows of other objects, can be made to throw its own shadow. You observe the shadow of the candle and of the wick; then there is a darkish part and then a part which is more distinct.",
+   "translation": "كم هو رائع أن الشيء الذي هو خفيف بما فيه الكفاية لإنتاج ظلال من الأشياء الأخرى، يمكن أن يتم رمي ظله الخاص. ترى ظل الشمعة والفتيل؛ ثم هناك جزء مظلم ثم جزء أكثر تميزا."
   },
   {
    "i": 27,
-   "start": 526.63,
-   "end": 545.05,
-   "text": "You know the flame goes up or down according to the current. You see then that we have the power in this way of varying the flame in different directions. Many of the flames you see here vary in their shape by the currents of air blowing around them in different directions, but we can, if we like, make flames so that they look like fixtures and we can photograph them.",
-   "translation": "أنت تعرف أن اللهب يرتفع أو ينخفض وفقا للتيار. ترى بعد ذلك أن لدينا السلطة في هذا الطريق من تغيير اللهب في اتجاهات مختلفة. العديد من النيران التي تراها هنا تختلف في شكلها حسب تيارات الهواء التي تهب حولها في اتجاهات مختلفة، ولكن يمكننا، إذا أردنا، أن نصنع ألسنة اللهب بحيث تبدو وكأنها تركيبات ويمكننا تصويرها."
+   "start": 511.34,
+   "end": 526.83,
+   "text": "Curiously enough, however, what we see in the shadow as the darkest part of the flame is, in reality, the brightest part; and here you see streaming upward the ascending current of hot air, which draws out the flame, supplies it with air, and cools the sides of the cup of melted fuel.",
+   "translation": "الغريب، ومع ذلك، ما نراه في الظل كما أحلك جزء من اللهب هو، في الواقع، ألمع جزء؛ وهنا ترون تدفقا تصاعديا للتيار الصاعد للهواء الساخن، الذي يسحب اللهب، ويزوده بالهواء، ويبرد جوانب كوب من الوقود المذاب."
   },
   {
    "i": 28,
-   "start": 545.19,
-   "end": 555.03,
-   "text": "Indeed, we have to photograph them so that they become fixed to us if we wish to find out everything concerning them. If I take a flame sufficiently large.",
-   "translation": "فعلينا أن نصورهم حتى يثبتوا لنا إذا أردنا أن نعرف كل ما يتعلق بهم. إذا كنت تأخذ لهب كبير بما فيه الكفاية."
+   "start": 526.83,
+   "end": 535.06,
+   "text": "You know the flame goes up or down; according to the current. You see, then, that we have the power in this way of varying the flame in different directions.",
+   "translation": "أنت تعرف أن اللهب يرتفع أو ينخفض؛ وفقا للتيار. ترى، إذن، أن لدينا القوة بهذه الطريقة لتغيير اللهب في اتجاهات مختلفة."
   },
   {
    "i": 29,
-   "start": 556.81,
-   "end": 575.41,
-   "text": "It does not keep that homogeneous, that uniform condition of shape, but it breaks out with a power of life which is quite wonderful. In what way does it differ from an ordinary candle? It differs very much in one respect. We have a vivacity and power about it, a beauty and a life entirely different from the light presented by a candle.",
-   "translation": "إنها لا تحافظ على هذا التجانس، تلك الحالة الموحدة للشكل، لكنها تنفجر بقوة الحياة التي هي رائعة للغاية. كيف تختلف عن الشمعة العادية؟ وهو يختلف كثيرا في جانب واحد. لدينا حيوية وقوة حول هذا الموضوع، جمال وحياة مختلفة تماما عن الضوء الذي تقدمه شمعة."
+   "start": 535.06,
+   "end": 553.14,
+   "text": "Many of the flames you see here vary in their shape by the currents of air blowing around them in different directions; but we can, if we like, make flames so that they look like fixtures, and we can photograph them—indeed, we have to photograph them, so that they become fixed to us, if we wish to find out everything concerning them.",
+   "translation": "العديد من النيران التي تراها هنا تختلف في شكلها حسب تيارات الهواء التي تهب حولها في اتجاهات مختلفة؛ ولكن يمكننا، إذا أردنا، جعل النيران بحيث تبدو وكأنها المباريات، ويمكننا تصويرها - في الواقع، لدينا لتصوير لهم، بحيث تصبح ثابتة بالنسبة لنا، إذا كنا نريد أن نعرف كل شيء عنهم."
   },
   {
    "i": 30,
-   "start": 575.41,
-   "end": 589.51,
-   "text": "You see those fine tongues of flame rising up. You have the same general disposition of the mass of the flame from below upwards, but in addition to that, You have this remarkable breaking out into tongues which you do not perceive in the case of a candle.",
-   "translation": "ترى تلك الألسنة الجميلة من اللهب ترتفع. لديك نفس التصرف العام من كتلة اللهب من أسفل إلى أعلى، ولكن بالإضافة إلى ذلك، لديك هذا الاختراق الرائع إلى ألسنة لا تراها في حالة الشمعة."
+   "start": 553.14,
+   "end": 575.67,
+   "text": "If I take a flame sufficiently large, it does not keep that homogeneous, that uniform condition of shape, but it breaks out with a power of life which is quite wonderful. In what way does it differ from an ordinary candle? It differs very much in one respect: we have a vivacity and power about it, a beauty and a life entirely different from the light presented by a candle.",
+   "translation": "إذا كنت تأخذ لهب كبير بما فيه الكفاية، فإنه لا يحافظ على أن متجانسة، وهذا شرط موحد من الشكل، لكنه ينفجر مع قوة الحياة التي هي رائعة جدا. كيف تختلف عن الشمعة العادية؟ إنه يختلف كثيرًا في جانب واحد: لدينا حيوية وقوة حوله، جمال وحياة مختلفة تمامًا عن الضوء الذي تقدمه الشمعة."
   },
   {
    "i": 31,
-   "start": 589.51,
-   "end": 613.24,
-   "text": "Now, why is this? You have the air creeping in over the edge of the dish forming these tongues. Why? Because through the force of the current and the irregularity of the action of the flame, it cannot flow in one uniform stream. The air flows in so irregularly that you have what would otherwise be a single image broken up into a variety of forms, and each of these little tongues has an independent existence of its own.",
-   "translation": "الآن، لماذا هذا؟ لديك الهواء يزحف على حافة الطبق تشكيل هذه الألسنة. لِماذا؟ لأنه من خلال قوة التيار وعدم انتظام عمل اللهب، فإنه لا يمكن أن يتدفق في تيار واحد موحد. يتدفق الهواء بشكل غير منتظم بحيث يكون لديك ما يمكن أن يكون صورة واحدة مقسمة إلى مجموعة متنوعة من الأشكال، وكل من هذه الألسنة الصغيرة لها وجود مستقل خاص بها."
+   "start": 575.67,
+   "end": 590.25,
+   "text": "You see those fine tongues of flame rising up. You have the same general disposition of the mass of the flame from below upwards; but, in addition to that, you have this remarkable breaking out into tongues which you do not perceive in the case of a candle. Now, why is this?",
+   "translation": "ترى تلك الألسنة الجميلة من اللهب ترتفع. لديك نفس التصرف العام لكتلة اللهب من الأسفل إلى الأعلى؛ ولكن بالإضافة إلى ذلك، لديك هذا الاختراق الرائع في الألسنة التي لا تراها في حالة الشمعة. الآن، لماذا هذا؟"
   },
   {
    "i": 32,
-   "start": 613.24,
-   "end": 633.03,
-   "text": "Indeed, I might say you have here a multitude of independent candles. You must not imagine, because you see these tongues all at once, that the flame is of this particular shape. A flame of that shape is never so at any one time. Never is a body of flame like that which you just saw rising from the ball of the shape it appears to you.",
-   "translation": "في الواقع، قد أقول لديك هنا العديد من الشموع المستقلة. لا يجب أن تتخيل، لأنك ترى هذه الألسنة في وقت واحد، أن اللهب بهذا الشكل الخاص. شعلة من هذا الشكل أبدا ذلك في أي وقت واحد. أبدا هو جسم من اللهب مثل تلك التي رأيت للتو ارتفاع من الكرة من الشكل الذي يبدو لك."
+   "start": 590.25,
+   "end": 613.02,
+   "text": "You have the air creeping in over the edge of the dish forming these tongues. Why? Because, through the force of the current and the irregularity of the action of the flame, it cannot flow in one uniform stream. The air flows in so irregularly that you have what would otherwise be a single image, broken up into a variety of forms, and each of these little tongues has an independent existence of its own.",
+   "translation": "لديك الهواء يزحف على حافة الطبق تشكيل هذه الألسنة. لِماذا؟ لأنه، من خلال قوة التيار وعدم انتظام عمل اللهب، لا يمكن أن تتدفق في تيار واحد موحد. يتدفق الهواء بشكل غير منتظم بحيث يكون لديك ما يمكن أن يكون صورة واحدة، مقسمة إلى مجموعة متنوعة من الأشكال، وكل من هذه الألسنة الصغيرة لها وجود مستقل خاص بها."
   },
   {
    "i": 33,
-   "start": 633.03,
-   "end": 649.27,
-   "text": "It consists of a multitude of different shapes succeeding each other so fast that the eye is only able to take cognizance of them all at once. They do not occur all at once. It is only because we see these shapes in such rapid succession that they seem to us to exist all at one time.",
-   "translation": "وهو يتألف من العديد من الأشكال المختلفة التي تنجح بعضها البعض. بسرعة بحيث تكون العين قادرة على التعرف عليها جميعًا مرة واحدة. فهي لا تحدث في وقت واحد. فقط لأننا نرى هذه الأشكال في تتابع سريع يبدو لنا أنها موجودة في وقت واحد."
+   "start": 613.02,
+   "end": 632.65,
+   "text": "Indeed, I might say, you have here a multitude of independent candles. You must not imagine, because you see these tongues all at once, that the flame is of this particular shape. A flame of that shape is never so at any one time. Never is a body of flame, like that which you just saw rising from the ball, of the shape it appears to you.",
+   "translation": "في الواقع، قد أقول، لديك هنا العديد من الشموع المستقلة. لا يجب أن تتخيل، لأنك ترى هذه الألسنة في وقت واحد، أن اللهب بهذا الشكل الخاص. شعلة من هذا الشكل ليست كذلك في أي وقت من الأوقات. لم يكن أبدًا جسمًا من اللهب، مثل ذلك الذي رأيته للتو يرتفع من الكرة، بالشكل الذي يبدو لك."
   },
   {
    "i": 34,
-   "start": 649.86,
-   "end": 664.14,
-   "text": "We have thus far spent our time considering the light of the candle, discussing how the fuel gets to the wick and the form of the flame upon combustion. But we have more questions to ponder. From where does the brightness come? Where does the candle eventually go?",
-   "translation": "لقد قضينا وقتنا حتى الآن في التفكير في ضوء الشمعة، مناقشة كيفية وصول الوقود إلى الفتيل وشكل اللهب عند الاحتراق. ولكن لدينا المزيد من الأسئلة للتفكير. من أين يأتي السطوع؟ أين تذهب الشمعة في نهاية المطاف؟"
+   "start": 632.65,
+   "end": 648.95,
+   "text": "It consists of a multitude of different shapes, succeeding each other so fast that the eye is only able to take cognizance of them all at once. They do not occur all at once: it is only because we see these shapes in such rapid succession, that they seem to us to exist all at one time.",
+   "translation": "وهو يتألف من العديد من الأشكال المختلفة، ويخلف بعضها البعض بسرعة بحيث تكون العين قادرة فقط على التعرف عليها جميعًا في وقت واحد. إنها لا تحدث دفعة واحدة: فقط لأننا نرى هذه الأشكال في تتابع سريع، يبدو لنا أنها موجودة في وقت واحد."
   },
   {
    "i": 35,
-   "start": 664.14,
-   "end": 682.81,
-   "text": "And in a larger sense, how do the products of combustion lead us to a discussion of the atmosphere? And what is the relationship between combustion and respiration? I started this lecture by claiming that there is no more open door by which to enter into the study of science than by considering the physical phenomenon of the candle.",
-   "translation": "وبمعنى أكبر، كيف تقودنا منتجات الاحتراق إلى مناقشة الغلاف الجوي؟ ما هي العلاقة بين الاحتراق والتنفس؟ بدأت هذه المحاضرة بزعم أنه لا يوجد باب مفتوح بعد الآن التي تدخل في دراسة العلم من خلال النظر في الظاهرة الفيزيائية للشمعة."
+   "start": 648.95,
+   "end": 664.12,
+   "text": "We have thus far spent our time considering the light of the candle, discussing how the fuel gets to the wick and the form of the flame upon combustion. But we have more questions to ponder. From where does the brightness come? And where does the candle eventually go?",
+   "translation": "لقد قضينا وقتنا حتى الآن في النظر في ضوء الشمعة، ومناقشة كيفية وصول الوقود إلى الفتيل وشكل اللهب عند الاحتراق. ولكن لدينا المزيد من الأسئلة للتفكير. من أين يأتي السطوع؟ أين تذهب الشمعة في النهاية؟"
   },
   {
    "i": 36,
-   "start": 683.18,
-   "end": 686.42,
+   "start": 664.12,
+   "end": 682.76,
+   "text": "And in a larger sense, how do the products of combustion lead us to a discussion of the atmosphere? And what is the relationship between combustion and respiration? I started this lecture by claiming that there is no more open door by which to enter into the study of science than by considering the physical phenomena of the candle.",
+   "translation": "وبمعنى أكبر، كيف تقودنا منتجات الاحتراق إلى مناقشة الغلاف الجوي؟ ما هي العلاقة بين الاحتراق والتنفس؟ لقد بدأت هذه المحاضرة من خلال الادعاء بأنه لا يوجد باب مفتوح للدخول في دراسة العلوم أكثر من النظر في الظواهر الفيزيائية للشمعة."
+  },
+  {
+   "i": 37,
+   "start": 682.76,
+   "end": 686.87,
    "text": "Over the next four lectures, I hope to prove this to you.",
    "translation": "خلال المحاضرات الأربعة القادمة، آمل أن أثبت لكم ذلك."
   }
@@ -858,51 +985,51 @@
   "detail": ""
  },
  "summary": {
-  "paragraph": "لاحظ أنه عندما ينزل اللهب إلى الفتيل إلى الشمع، فإنه ينطفئ، لكنه يستمر في الاحتراق في الجزء أعلاه. السبب الوحيد لعدم حرق الشمعة على جانبي الفتيل هو أن الشمع الذائب يطفئ اللهب. لقد قضينا وقتنا حتى الآن في التفكير في ضوء الشمعة، مناقشة كيفية وصول الوقود إلى الفتيل وشكل اللهب عند الاحتراق.",
+  "paragraph": "تعكس كيمياء الشمعة جميع قوانين الطبيعة الأساسية، حيث تعمل كنقطة دخول أساسية في الدراسة العلمية. يتشكل هيكل شبيه بالكأس عند حافة الشمع بسبب الحرارة والتيارات الهوائية، مع وجود شموع على شكل صحيح فقط تحافظ على الاحتراق الفعال؛ غالباً ما يخفي المظهر ضعف تدفق الهواء والأداء. العمل الشعري يرسم الشمع حتى الفتيل، على غرار الماء في منشفة أو الملح في أنبوب زجاجي، وضمان وصول الوقود إلى اللهب. اللهب ساطع في الأعلى، أغمق في القاعدة، ويتم رفعه عن طريق ارتفاع الهواء الساخن، مما يؤدي أيضًا إلى تغيير اتجاهه مع الرياح. تتكسر النيران الكبيرة إلى ألسنة متعددة بسبب تدفق الهواء غير المنتظم، على عكس اللهب الموحد والمستقر لشمعة مصممة بشكل جيد.",
   "points": [
    {
-    "start": 113.38,
-    "passage": 5,
-    "title": "لذلك ترى أن الكأس يتكون من هذا بشكل جميل، تصاعد بانتظام تيار الهواء اللعب على جميع الجوانب، والتي تحافظ على الخارج من شمعة باردة.",
-    "detail": "",
-    "quote": "You see therefore that the cup is formed by this beautifully, regularly ascending current of air playing upon all sides, which keeps the exterior of the candle cool.",
-    "evidence": "extract"
+    "start": 18.249,
+    "passage": 0,
+    "title": "كل قانون عالمي ينعكس في كيمياء الشمعة",
+    "detail": "توضح كيمياء الشمعة جميع القوانين الطبيعية، من الفيزياء إلى الديناميكا الحرارية، مما يجعلها نقطة دخول شاملة في العلوم.",
+    "quote": "There is not a law under which any part of the universe is governed which does not come into play, and is touched upon in the chemistry of a candle.",
+    "evidence": "exact"
    },
    {
-    "start": 202.49,
-    "passage": 10,
-    "title": "هناك نقطة أخرى حول هذه الشموع التي ستجيب على سؤال هو، الطريقة التي يخرج بها السائل من الكأس.",
-    "detail": "",
-    "quote": "Then there is another point about these candles which will answer a question that is, as to the way in which the fluid gets out of the cup.",
-    "evidence": "extract"
+    "start": 141.81,
+    "passage": 7,
+    "title": "الوظيفة تتفوق على المظهر في تصميم الشموع",
+    "detail": "إن فعالية الشمعة في الحرق أكثر أهمية من جاذبيتها البصرية، حيث أن الأشكال غير المنتظمة تؤدي إلى المزراب والأداء الضعيف.",
+    "quote": "It is not the best looking thing, but the best acting thing, which is the most advantageous to us.",
+    "evidence": "exact"
    },
    {
-    "start": 335.59,
-    "passage": 17,
-    "title": "وقد ارتفع السائل من خلال العمل الشعري للملح تماما كما يفعل من خلال الفتيل في الشمعة.",
-    "detail": "",
-    "quote": "The fluid has risen by the capillary action of the salt just as it does through the wick in the candle.",
-    "evidence": "extract"
+    "start": 272.78,
+    "passage": 14,
+    "title": "الفتيل يمتص الشمع من خلال جذب الترطيب",
+    "detail": "يحاكي العمل الشعري مسح المناشف بالأيدي، حيث يبلل الماء المنشفة، مما يسمح بالمثل بسحب الشمع إلى الفتيل.",
+    "quote": "When you wash your hands, you take a towel to wipe off the water; and it is by that kind of wetting, or that kind of attraction which makes the towel become wet with water, that the wick is made wet with the wax.",
+    "evidence": "exact"
    },
    {
-    "start": 482.6,
+    "start": 460.15,
     "passage": 24,
-    "title": "يمكنك أن ترى في الواقع يتدفقون حول اللهب شيء ليس جزءا من اللهب ولكن هو الصعود ورسم اللهب صعودا.",
-    "detail": "",
-    "quote": "You can actually see streaming round the flame something which is not part of the flame but is ascending and drawing the flame upwards.",
-    "evidence": "extract"
+    "title": "اللهب لديه أعلى مشرق ومناطق أقل قتامة",
+    "detail": "يوصف اللهب بأنه مستطيل مشرق، مع سطوع أكبر في الأعلى وإشعال أقل مثالية بالقرب من قاعدة الفتيل.",
+    "quote": "The candle alone shines by itself, and for itself, or for those who have arranged the materials. The flame is a bright oblong—brighter at the top than toward the bottom—with the wick in the middle, and besides the wick in the middle, certain darker parts toward the bottom, where the ignition is not so perfect as in the part above.",
+    "evidence": "exact"
    },
    {
-    "start": 595.02,
-    "passage": 31,
-    "title": "من خلال قوة التيار وعدم انتظام عمل اللهب، لا يمكن أن تتدفق في تيار واحد موحد.",
-    "detail": "",
-    "quote": "Because through the force of the current and the irregularity of the action of the flame, it cannot flow in one uniform stream.",
-    "evidence": "extract"
+    "start": 487.919,
+    "passage": 25,
+    "title": "تيار يسحب اللهب لأعلى",
+    "detail": "يتم رفع اللهب بواسطة تيار تصاعدي من الهواء الساخن الذي يتشكل حوله ويسحبه إلى أعلى.",
+    "quote": "There is a current formed, which draws the flame out—for the flame which you see is really drawn out by the current, and drawn upward to a great height.",
+    "evidence": "exact"
    }
   ],
-  "mode": "extractive",
-  "engine": "LexRank (on this device)",
+  "mode": "written",
+  "engine": "Qwen3-4B-Instruct-2507 + OPUS-MT (on this device)",
   "dropped": 0,
   "unverified_numbers": [],
   "failed": []
@@ -912,75 +1039,34 @@
    {
     "route": "captions",
     "label": "YouTube captions",
-    "status": "skipped",
-    "code": "COOLING",
-    "detail": "refused earlier; next try in 7 min",
-    "ms": 0
-   },
-   {
-    "route": "ytdlp",
-    "label": "yt-dlp captions",
-    "status": "skipped",
-    "code": "COOLING",
-    "detail": "refused earlier; next try in 7 min",
-    "ms": 0
-   },
-   {
-    "route": "supadata",
-    "label": "Supadata API",
-    "status": "skipped",
-    "code": "NO_KEY",
-    "detail": "no API key",
-    "ms": 0
-   },
-   {
-    "route": "cohere",
-    "label": "Cohere Transcribe",
-    "status": "skipped",
-    "code": "NO_KEY",
-    "detail": "no API key",
-    "ms": 0
-   },
-   {
-    "route": "groq",
-    "label": "Groq Whisper",
-    "status": "skipped",
-    "code": "NO_KEY",
-    "detail": "no API key",
-    "ms": 0
-   },
-   {
-    "route": "gemini",
-    "label": "Gemini (by link)",
-    "status": "skipped",
-    "code": "NO_KEY",
-    "detail": "no API key",
-    "ms": 0
-   },
-   {
-    "route": "local",
-    "label": "On-device speech recognition",
     "status": "ok",
     "code": "",
-    "detail": "cohere-transcribe-2.0-nano (int8)",
-    "ms": 183196
+    "detail": "human captions",
+    "ms": 7489
    }
   ],
   "timings": {
-   "probe_ms": 1147,
-   "transcript_ms": 183202,
-   "translation_ms": 29714,
-   "summary_ms": 5903,
-   "total_ms": 219978,
-   "translation_from_ms": 190264,
-   "summary_from_ms": 184360
+   "probe_ms": 1359,
+   "transcript_ms": 7490,
+   "translation_ms": 38678,
+   "summary_ms": 959590,
+   "total_ms": 1007132,
+   "translation_from_ms": 968454,
+   "summary_from_ms": 8858
   },
-  "costs": [],
-  "estimate_usd": 0.1976,
+  "costs": [
+   {
+    "step": "summary",
+    "provider": "Custom model Qwen3-4B-Instruct-2507",
+    "usage": "5,429 in / 1,400 out tokens (price not listed)",
+    "usd": 0.0
+   }
+  ],
+  "estimate_usd": 0.1862,
   "transcript_cached": false,
   "cost_usd": 0.0
  },
- "created_at": 1798618227.1536279,
+ "created_at": 1798673083.217333,
  "version": 1,
  "simulated": false,
  "cached": false,

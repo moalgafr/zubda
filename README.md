@@ -6,11 +6,13 @@ Paste a YouTube link and choose Arabic or English. Zubda returns the transcript 
 
 ![A result: the word زبدة drawn from the video's speech, with key points marked on it](docs/images/result.png)
 
-*In the picture: [The Chemical History of a Candle, lecture one](https://www.youtube.com/watch?v=6W0MHZ4jb4A) by engineerguy, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), transcribed and translated by Zubda.*
+*In the picture: [The Chemical History of a Candle, lecture one](https://www.youtube.com/watch?v=6W0MHZ4jb4A) by engineerguy, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), summarised and translated by Zubda.*
 
 ## See it without installing anything
 
 Double-click [`demo.html`](demo.html). It opens in your browser and holds Zubda's own page with two finished videos, one Arabic and one English, each summarised in both languages. You can read, search and download everything in them. Playing a video there opens YouTube at the right second, because YouTube does not play inside a page that is opened as a file. In the app it plays beside the summary.
+
+The summaries in the demo were written by Qwen3 4B, a free AI model that ran on our old laptop. It also translated the Arabic lecture into English. The English lecture was put into Arabic by the app's offline translator, which does that better than so small a model. The laptop has no graphics card, so the times shown there are long. [You can run the same model](#a-free-ai-model-on-your-own-computer), or use a hosted one with a key. Without either, the app is much faster and its texts are simpler. The [test results](docs/TEST_RESULTS.md#quality-of-the-translations) compare the two.
 
 To process other videos, start the app.
 
@@ -74,9 +76,9 @@ Paste a link, or pick an example on the start page. [Test results](docs/TEST_RES
 
 Only the two lectures in `demo.html` are in this repository as finished results, because their licence (CC BY) allows it. The words of the other videos belong to other people.
 
-## Add a key for better summaries
+## Better texts with an AI model
 
-Without a key, the summary is made of the speaker's own sentences, so it can't claim anything that wasn't said, but it reads like excerpts. The translation comes from a small offline model that copes with standard Arabic and often misreads dialect. One key replaces both.
+Without an AI model, the summary is made of the speaker's own sentences, so it can't claim anything that wasn't said, but it reads like excerpts. The translation comes from a small offline model that copes with standard Arabic and often misreads dialect. One key replaces both, and so does a free model on your own computer.
 
 Copy `.env.example` to `.env`, fill in what you have, and start Zubda again:
 
@@ -87,7 +89,7 @@ Copy `.env.example` to `.env`, fill in what you have, and start Zubda again:
 | `GROQ_API_KEY` | Summaries, translation, and fast speech recognition | Free tier of 8,000 tokens a minute and 30 minutes of speech an hour, so best for short videos |
 | `COHERE_API_KEY` | The most accurate affordable Arabic speech recognition | Free key for tests, 1,000 requests a month |
 | `SUPADATA_API_KEY` | Captions when YouTube refuses your machine | 100 videos a month free |
-| `ZUBDA_OPENAI_BASE_URL` and `ZUBDA_OPENAI_MODEL` | Summaries and translation by a model you run yourself, for example with Ollama | Free, and slow without a graphics card |
+| `ZUBDA_OPENAI_BASE_URL` and `ZUBDA_OPENAI_MODEL` | Summaries and translation by a model you run yourself, as described below | Free, and slow without a graphics card |
 
 In place of `ANTHROPIC_API_KEY` you can also sign in with [`ant auth login`](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart).
 
@@ -95,9 +97,31 @@ Videos you processed without a key don't have to be transcribed again: ask for o
 
 `.env` is ignored by Git, and there are no keys in this repository. The `doctor` command shows what is configured and which routes are ready.
 
+### A free AI model on your own computer
+
+This is how the texts in the demo were made. The model is [Qwen3 4B](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) (Apache-2.0). It needs no account, 2.5 GB on the disk and about 3 GB of memory while it runs.
+
+Download [llama.cpp](https://github.com/ggml-org/llama.cpp/releases) for your system and unpack it. On Windows we used `llama-b13793-bin-win-vulkan-x64.zip`. Put the file [`Qwen3-4B-Instruct-2507-Q4_K_M.gguf`](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/blob/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf) into the same folder. Then open a terminal in that folder (on Windows, PowerShell), start the model and leave the window open:
+
+```bash
+./llama-server -m Qwen3-4B-Instruct-2507-Q4_K_M.gguf -c 8192 -np 1 --cache-ram 0 --temp 0 --port 8090
+```
+
+Put these lines into `.env` and start Zubda again:
+
+```bash
+ZUBDA_OPENAI_BASE_URL=http://127.0.0.1:8090/v1
+ZUBDA_OPENAI_MODEL=Qwen3-4B-Instruct-2507
+ZUBDA_OPENAI_SMALL=true
+```
+
+The third line is for small models. This one writes good English but clumsy Arabic, and it loses track of a long text. With `ZUBDA_OPENAI_SMALL=true` it gets the text in short parts, and English becomes Arabic with the offline translator. Leave the line out if you run a larger model.
+
+On a laptop without a graphics card of its own, add `-dev none -t 4` to the command: here the processor was faster than its built-in graphics. It is slow all the same. A 3-minute lecture took 9 to 12 minutes, and one of 12 minutes about 17. The [test results](docs/TEST_RESULTS.md#the-demo-lectures-with-an-ai-model) have the details.
+
 ## Use it
 
-In the browser, try the examples under the link field. The map of routes below them has a switch for each one: turn a route off, run the same video again, and watch the next one take over. A run goes on when the page is reloaded or closed: open the same address again and it is there.
+In the browser, try the examples under the link field. The map of routes below them has a switch for each one: turn a route off, run the same video again, and watch the next one take over. A run goes on when the page is reloaded or closed: open the same address again and it is there. If Zubda itself is closed in the middle of a long video, start that video again, and it goes on from the last part it finished.
 
 In a terminal, for example with two routes switched off:
 
@@ -115,8 +139,8 @@ As a service: `POST /api/jobs` with `{"url": "...", "lang": "ar"}`, then follow 
 
 1. **Look up the video.** Private, removed, age-restricted and missing videos stop here with an explanation, in under a second.
 2. **Get the words.** Up to seven routes are tried in order until one returns text that passes a quality check.
-3. **Translate** passage by passage, so every line keeps its time. If people have already translated the captions, theirs are used.
-4. **Summarise and check.** The model must quote the transcript for each key point. Code finds the quote, takes the timestamp from it, and drops the point if the quote isn't there.
+3. **Translate** passage by passage, so every line keeps its time. If people have already translated the captions, theirs are used. A line is translated again if the translator cut it short, lost the sense of it, or dropped a "not". If that fails too, it stays in the original language.
+4. **Summarise and check.** The model is asked for one key point from each stretch of the video, and must quote the transcript for it. Code finds the quote and takes the timestamp from it. It drops the point if the quote isn't there, if it states a number nobody said, or if it is in the wrong language. If fewer than four points are left, or one half of the video has none, the model is told what was wrong and asked once more.
 5. **Save.** The same video opens in milliseconds next time.
 
 | Order | Route | Needs | Used when |
@@ -138,7 +162,7 @@ A service that refuses us is left alone for 15 minutes, then for twice as long e
 | A YouTube link and an output language, English or Arabic | Done | Start page, `run` command, API |
 | The source of the text | Done | Every result names it, and lists every route that was tried |
 | Transcript with timestamps, and its translation | Done | Every result, also as SRT, VTT, text, Markdown and JSON |
-| A short paragraph and 4–8 key points with timestamps | Done | Written by an AI model once there is a key. Without one, they are the speaker's own sentences, as in [the samples](docs/samples) |
+| A short paragraph and 4–8 key points with timestamps | Done | Written by an AI model, as in `demo.html`. Without a key or a model of your own, they are the speaker's own sentences |
 | Processing time and estimated cost of each run | Done | Next to every summary, and in detail under *How this ran* |
 | At least two fallbacks that switch by themselves | Done, six | [Fallbacks](docs/TEST_RESULTS.md#fallbacks) |
 | Videos longer than 60 minutes | Done | Two of 75 minutes in the [test results](docs/TEST_RESULTS.md) |
@@ -156,7 +180,7 @@ A service that refuses us is left alone for 15 minutes, then for twice as long e
 
 - **Downloading audio from YouTube is for demonstration only.** YouTube's terms forbid it without permission. The architecture document describes the routes we would use in production.
 - **No real answer yet from the hosted services:** Supadata, Cohere, Groq, Gemini and Claude. No key was available. Their adapters follow the vendors' documentation, and a request with a made-up key reached every service and was refused as expected. Try them with your keys before relying on them.
-- **AI-written summaries** need a key or a model of your own. Without one, summaries are made of the speaker's own sentences, as in the demo and the samples.
+- **AI-written summaries** need a key or a model of your own. The free one behind the demo is small, and it makes [mistakes](docs/TEST_RESULTS.md#quality-of-the-summaries) that no check of ours catches.
 - **Dialect.** Offline translation is usable for standard Arabic and poor for dialect, Egyptian above all.
 - **Speed.** Speech recognition on an old two-core laptop takes between a quarter and half of the video's length, and one video is recognised at a time.
 - **YouTube may refuse you.** During testing it refused a home connection several times, once for more than an hour. Zubda then listens to the audio instead, which takes longer.

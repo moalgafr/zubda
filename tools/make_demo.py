@@ -51,9 +51,9 @@ LICENCE = '<a href="https://creativecommons.org/licenses/by/3.0/"><bdi>CC BY 3.0
 #: The licence of the two lectures asks for this line.
 CREDIT = f"""<footer class="credit">
 <p lang="en" dir="ltr">Lectures by {ARABIC} and {ENGLISH}, licensed {LICENCE}.
-Zubda added the text, translation and summary.</p>
+Zubda added the translations, the summaries and the text of the Arabic one.</p>
 <p lang="ar" dir="rtl">المحاضرتان من قناتي {ARABIC} و{ENGLISH}، برخصة {LICENCE}.
-أما النص والترجمة والملخص فمن عمل زبدة.</p>
+أما الترجمات والملخصات ونص المحاضرة العربية فمن عمل زبدة.</p>
 </footer>"""
 
 

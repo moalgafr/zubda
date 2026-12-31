@@ -4,16 +4,16 @@
 
 ## 1. How YouSumm works
 
-YouSumm is a mobile app without a web version. Its site publishes finished summaries, and each page carries the data that produced it. We read 478 of the 113,307 pages in its sitemap, spread evenly over 22 months ([numbers](evidence/yousumm_pages.json)), plus the store listings and the developer's public replies.
+YouSumm is a mobile app without a web version. Its site publishes finished summaries, and each page carries the data that produced it. We read 478 of the 113,307 pages in its sitemap, spread evenly over 22 months ([numbers](evidence/yousumm_pages.json)), plus the store listings and the developer's public replies. *Verified* means we saw it in that data ourselves, *stated* that the developer says so and we could not test it, and *assumed* that it is our reading.
 
 | | Finding | Basis |
 |---|---|---|
 | Verified | It reads YouTube's captions. 387 of 424 pages that name a method say `youtube`. It lists the tracks (2.4 s), then fetches one (2.9 s). | Page data |
 | Verified | Where a video has both, human captions come before automatic ones (36 of 36). | Page data |
-| Verified | Without captions it does not work. The developer says so in an App Store reply (August 2025). | Store page |
-| Verified | Transcripts are reused: 8% of pages say `supabase`, take 0 s to list tracks and still run the AI steps. | Page data |
-| Verified | Arabic gets no special care: 20 of 23 Arabic videos used automatic captions, none used speech recognition. | Page data |
+| Verified | 20 of 23 Arabic videos used automatic captions, and none used speech recognition. | Page data |
 | Verified | Two AI steps follow: key insights (13.7 s) and reformatting the text (19.1 s). All steps take 45 s at the median, 127 s at the 90th percentile. | Page data |
+| Stated | Without captions it does not work (App Store reply, August 2025). | Store page |
+| Assumed | Transcripts are reused: 8% of pages say `supabase`, take 0 s to list tracks and still run the AI steps. | Page data |
 | Assumed | The caption route is unofficial, because the fields match the open-source `youtube-transcript-api` and the official API can't do this. | Field names |
 | Assumed | Speech recognition was tried and dropped: two pages from March 2025 say `deepgram`, none later. | Page data |
 | Assumed | Long videos are split and processed in parallel: a 1–2 hour video has 60% more insights than a 30–60 minute one in the same time. | Timings |
@@ -55,7 +55,7 @@ The proof of concept puts the free routes first, since it runs on one home conne
 |---|---|---|---|
 | Captions | Supadata, $47 for 30,000 a month | ScrapeCreators, $47 for 25,000, no expiry | `youtube-transcript-api`, `yt-dlp`: free, blocked in data centres |
 | Speech | Cohere Transcribe 2.0 through OpenRouter, $0.09 an hour | ElevenLabs Scribe v2, $0.20, for hard dialect | Cohere's open model on our own GPU, about $540 a month, which pays off above 6,000 hours of audio |
-| Language | Claude Opus 5.6 | Any OpenAI-compatible model | OPUS-MT with extracted sentences: free, and much weaker on dialect |
+| Language | Claude Opus 5.6 | Any OpenAI-compatible model | An open model such as Qwen3 4B, too slow without a graphics card and clumsy in Arabic, or OPUS-MT with extracted sentences, much weaker on dialect |
 
 None of the caption services publishes an Arabic error rate or, except SearchAPI, an uptime promise. That is the reason for two of them and for our own monitoring.
 
@@ -64,11 +64,11 @@ None of the caption services publishes an Arabic error rate or, except SearchAPI
 ![Architecture: the apps talk to an API, which stores jobs and results in Postgres. A worker takes each job through the fallback chain, a quality check, translation and summary, and an evidence check.](architecture.svg)
 
 - **Queue.** Postgres is enough at this volume (`FOR UPDATE SKIP LOCKED`), and one database is one thing less to run. A job is identified by video, language and pipeline version, so asking twice does the work once. Even at three minutes a video, one worker with 8 at a time clears 500 in just over three hours.
-- **Retries.** Every call has a time limit. Temporary failures are tried twice with a pause, then the next route takes over. After three failed runs a job goes to a list a person looks at.
+- **Retries.** Every call has a time limit. Temporary failures are tried twice, then the next route takes over. After three failed runs a person looks at the job. Finished parts of a long video are saved, so a run that was cut short goes on from there.
 - **Caching.** Transcripts and summaries are stored separately, so a second language reuses the transcript. Private, removed and missing videos are remembered for 10 to 60 minutes.
 - **Monitoring.** Alerts on the success rate per route, the share of videos ending without text, the cost per video, the share of points dropped by the evidence check, and a daily run of 20 known videos, half of them Arabic.
 
-The proof of concept has the same parts in one process: SQLite for Postgres, tasks in memory for the queue, the same routes, checks and evidence rules.
+The proof of concept runs the same parts in one process, with SQLite for Postgres and a queue in memory.
 
 ## 6. Monthly cost
 
@@ -89,8 +89,8 @@ We recommend the third row, if Arabic readers can't tell the translations apart 
 |---|---|---|
 | YouTube blocks us | Free routes stop without warning. | Two paid services, rests after refusals, daily test videos. |
 | YouTube's terms | Automated access and downloads are barred, and buying the text from a vendor does not make it ours. | Legal advice before launch. Creator-connected and uploaded content first. Link to the video and play it in YouTube's own player. |
-| Arabic errors | With the free options, a quarter of the words differ from what a person wrote. | Own test set per dialect, stronger model, original text always shown beside the translation. |
-| Invented content | [Published tests](https://github.com/vectara/hallucination-leaderboard) find unsupported claims in 2–12% of model summaries. | Every key point must quote the transcript. Code looks the quote up, takes the time from it, and drops points it can't find. The opening paragraph is checked only for numbers and language, so in production a second model compares it with the transcript, sentence by sentence. |
+| Arabic errors | With the free options, a quarter of the words differ from what a person wrote. | Own test set per dialect, stronger model, original text always shown beside the translation. A line the translator is lost in stays untranslated. |
+| Invented content | [Published tests](https://github.com/vectara/hallucination-leaderboard) find unsupported claims in 2–12% of model summaries. | Every key point must quote the transcript. Code looks the quote up, takes the time from it, and drops points with a missing quote, a number nobody said, or the wrong language. The opening paragraph is checked only for numbers and language, so in production a second model compares it with the transcript, sentence by sentence. |
 | App Store | [Guidelines](https://developer.apple.com/app-store/review/guidelines/) 5.2.2 and 5.2.3 on third-party content and downloads, 5.1.2(i) on sharing data with AI services, 3.1.1 on payments. | No download feature, named AI providers with consent, in-app purchase for credits. YouSumm's approval shows it is possible. |
 | Personal data | YouSumm's public pages expose an internal user id. | Results are private by default, and no user id appears in shared pages. |
 
@@ -98,10 +98,10 @@ We recommend the third row, if Arabic readers can't tell the translations apart 
 
 | Weeks | Work | Done when |
 |---|---|---|
-| 1 | Legal view on sources. Accounts with Supadata, OpenRouter (for Cohere) and Claude. Arabic test set ordered. | The allowed sources are written down |
-| 2–3 | Postgres, queue, worker, sign-in, second caption service, uploads. | 500 mixed videos in a day, 95% with text or a correct reason |
-| 4 | Arabic comparison of speech and translation models. | A model chosen per dialect, from our own numbers |
-| 5 | Monitoring, cost limits, load and failure tests. | Each provider switched off in turn without an outage |
+| 1 | Legal view on sources. Accounts with the providers. Arabic test set ordered. | The allowed sources are written down |
+| 2–3 | Postgres, queue, worker, sign-in, second caption service, uploads. | 500 a day, 95% with text or a correct reason |
+| 4 | Arabic comparison of speech and translation models. | A model per dialect, from our own numbers |
+| 5 | Monitoring, cost limits, load and failure tests. | No outage with any one provider off |
 | 6–8 | iOS app, creator accounts, private beta with 50 people. | App Store approval |
 
 One full-stack engineer and part-time help from an Arabic linguist can do this in about eight weeks.
