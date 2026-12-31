@@ -8,9 +8,11 @@ everything else.
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import os
 import threading
 import time
+from collections.abc import Iterable
 
 import numpy as np
 
@@ -18,7 +20,7 @@ from .. import local
 from ..asr import nano
 from ..audio import SR, Span, as_float, group
 from ..errors import SourceError, VideoError
-from ..models import Transcript, Video
+from ..models import Cue, Transcript, Video
 from ..text import clean, spread
 from .base import Context, Source
 
@@ -70,20 +72,37 @@ class LocalASR(Source):
         except (OSError, RuntimeError) as e:
             raise SourceError("UPSTREAM", f"model could not be loaded: {type(e).__name__}") from e
 
-        total = sum(b - a for a, b in segments)
-        done, began, cues = 0, time.perf_counter(), []
-        wait = Countdown(total)
-        for a, b in segments:
+        maker = f"{name} {lang}"
+        heard: dict[Span, list[Cue]] = {}
+        if saved := ctx.pieces.load(maker):
+            for span in segments:
+                if (text := saved.get(_fingerprint(samples, span))) is not None:
+                    heard[span] = _cues(text, span)
+        before, total = _length(heard), _length(segments)
+        hint = ""
+        if heard:
+            hint = "Continuing where it stopped"
+            ctx.partial([cue for found in heard.values() for cue in found])
+            ctx.note(before / total, hint)
+
+        done, began, wait = 0, time.perf_counter(), Countdown(total - before)
+        for span in segments:
             if stop.is_set():
                 break  # nobody is waiting for the result any more
+            if span in heard:
+                continue
+            a, b = span
             text = clean(speak(as_float(samples[a:b])))
+            ctx.pieces.save(maker, _fingerprint(samples, span), text)
+            heard[span] = _cues(text, span)
             if text:
-                found = spread(text, a / SR, b / SR)
-                cues.extend(found)
-                ctx.partial(found)
+                ctx.partial(heard[span])
             done += b - a
             left = wait.left(done, time.perf_counter() - began)
-            ctx.note(done / total, f"about {_human(left)} left" if left and left > 1 else "")
+            if left is not None:
+                hint = f"about {_human(left)} left" if left > 1 else ""
+            ctx.note((before + done) / total, hint)
+        cues = [cue for span in segments for cue in heard.get(span, ())]
         return Transcript(
             lang=lang,
             origin="speech_recognition",
@@ -139,6 +158,19 @@ class LocalASR(Source):
             return " ".join(p.text for p in parts if p.no_speech_prob < 0.6)
 
         return speak, f"whisper-{ctx.settings.whisper_model}"
+
+
+def _length(spans: Iterable[Span]) -> int:
+    return sum(b - a for a, b in spans)
+
+
+def _fingerprint(samples: np.ndarray, span: Span) -> str:
+    """The same audio always gives the same words, so this is all we need to know them by."""
+    return hashlib.sha256(samples[span[0] : span[1]].tobytes()).hexdigest()
+
+
+def _cues(text: str, span: Span) -> list[Cue]:
+    return spread(text, span[0] / SR, span[1] / SR) if text else []
 
 
 class Countdown:

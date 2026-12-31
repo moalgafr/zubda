@@ -1,4 +1,5 @@
-"""SQLite storage: finished results, reusable transcripts, known failures, route health.
+"""SQLite storage: finished results, reusable transcripts, unfinished work, known failures,
+route health.
 
 One file, no server to run. The queries are simple upserts, so moving to Postgres and Redis
 for production (docs/ARCHITECTURE.md) replaces this module and nothing else.
@@ -23,6 +24,9 @@ CREATE TABLE IF NOT EXISTS transcripts (
 CREATE TABLE IF NOT EXISTS results (
     video_id TEXT, lang TEXT, simulated INTEGER, body TEXT, version INTEGER, created REAL,
     PRIMARY KEY (video_id, lang, simulated));
+CREATE TABLE IF NOT EXISTS pieces (
+    video_id TEXT, step TEXT, maker TEXT, piece TEXT, text TEXT, created REAL,
+    PRIMARY KEY (video_id, step, maker, piece));
 CREATE TABLE IF NOT EXISTS failures (
     video_id TEXT PRIMARY KEY, code TEXT, detail TEXT, until REAL);
 CREATE TABLE IF NOT EXISTS breakers (
@@ -43,7 +47,7 @@ class Store:
         self._ttl = cache_days * 86400
         self._db.execute("PRAGMA journal_mode=WAL")
         if self._db.execute("PRAGMA user_version").fetchone()[0] != SCHEMA_VERSION:
-            for table in ("transcripts", "results", "failures", "breakers", "runs"):
+            for table in ("transcripts", "results", "pieces", "failures", "breakers", "runs"):
                 self._db.execute(f"DROP TABLE IF EXISTS {table}")
             self._db.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
         self._db.executescript(SCHEMA)
@@ -64,6 +68,7 @@ class Store:
             self._run(
                 f"DELETE FROM {table} WHERE created < ? OR version != ?", oldest, PIPELINE_VERSION
             )
+        self._run("DELETE FROM pieces WHERE created < ?", oldest)
         self._run("DELETE FROM failures WHERE until < ?", time.time())
 
     # --- Results -------------------------------------------------------------------
@@ -143,8 +148,34 @@ class Store:
         return out
 
     def forget(self, video_id: str) -> None:
-        for table in ("results", "transcripts", "failures"):
+        for table in ("results", "transcripts", "pieces", "failures"):
             self._run(f"DELETE FROM {table} WHERE video_id=?", video_id)
+
+    # --- Unfinished work (see Pieces) --------------------------------------------------
+
+    def pieces(self, video_id: str, step: str, maker: str) -> dict[str, str]:
+        rows = self._run(
+            "SELECT piece, text FROM pieces WHERE video_id=? AND step=? AND maker=? AND created>?",
+            video_id,
+            step,
+            maker,
+            time.time() - self._ttl,
+        )
+        return {r["piece"]: r["text"] for r in rows}
+
+    def save_piece(self, video_id: str, step: str, maker: str, piece: str, text: str) -> None:
+        self._run(
+            "INSERT OR REPLACE INTO pieces VALUES (?,?,?,?,?,?)",
+            video_id,
+            step,
+            maker,
+            piece,
+            text,
+            time.time(),
+        )
+
+    def drop_pieces(self, video_id: str, step: str) -> None:
+        self._run("DELETE FROM pieces WHERE video_id=? AND step=?", video_id, step)
 
     # --- Known failures --------------------------------------------------------------
 
@@ -222,3 +253,27 @@ class Store:
                 for r in rows
             ],
         }
+
+
+class Pieces:
+    """The finished pieces of one long step, kept until the whole step is done. A run that is
+    cut short, by closing the app for example, then goes on where it stopped.
+
+    ``maker`` is the model at work: what one has done is not mixed into the work of another.
+    Without a store, nothing is kept.
+    """
+
+    def __init__(self, store: Store | None = None, video_id: str = "", step: str = ""):
+        self._store = store
+        self._about = (video_id, step)
+
+    def load(self, maker: str) -> dict[str, str]:
+        return self._store.pieces(*self._about, maker) if self._store else {}
+
+    def save(self, maker: str, piece: str, text: str) -> None:
+        if self._store:
+            self._store.save_piece(*self._about, maker, piece, text)
+
+    def clear(self) -> None:
+        if self._store:
+            self._store.drop_pieces(*self._about)

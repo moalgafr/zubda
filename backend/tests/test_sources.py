@@ -19,6 +19,7 @@ from zubda.sources.hosted_asr import CohereASR, GroqASR
 from zubda.sources.local_asr import Countdown, LocalASR
 from zubda.sources.supadata import URL as SUPADATA
 from zubda.sources.supadata import Supadata
+from zubda.store import Pieces
 
 
 def tracks(*spec):
@@ -308,6 +309,49 @@ async def test_ending_recognition_early_is_quick_and_quiet(ctx, monkeypatch, end
     assert len(heard) < 50
     assert errors == []
     assert not local.turn.locked()
+
+
+async def test_a_run_that_was_cut_short_goes_on_where_it_stopped(ctx, store, monkeypatch):
+    """Listening to an hour takes a quarter of one, and by then the laptop may be closed."""
+    spoken = []
+    monkeypatch.setattr(local, "turn", asyncio.Semaphore(1))
+    noise = np.random.default_rng(1).integers(-9000, 9000, 40 * SR, np.int16)  # no two alike
+
+    async def listen(until=None):
+        progress, loop, enough = [], asyncio.get_running_loop(), asyncio.Event()
+
+        def speak(samples):
+            time.sleep(0.01)
+            spoken.append(len(samples))
+            if len(spoken) == until:
+                loop.call_soon_threadsafe(enough.set)
+            return f"Words from piece {abs(int(samples[0] * 1e6))}."
+
+        monkeypatch.setattr(LocalASR, "_engine", lambda *_: (speak, "fake"))
+        with_audio(ctx, seconds=1)
+        ctx.audio._samples = noise
+        ctx.audio._speech = [(i * 2 * SR, i * 2 * SR + SR // 2) for i in range(20)]
+        ctx.note = lambda done, text: progress.append((done, text))
+        spoken.clear()
+        run = asyncio.create_task(LocalASR().fetch(ctx))
+        if until:
+            await enough.wait()
+            run.cancel()
+        return (await asyncio.gather(run, return_exceptions=True))[0], progress
+
+    whole, _ = await listen()
+    assert len(spoken) == 20
+
+    ctx.pieces = Pieces(store, ctx.video.id, "transcript")
+    cut_short, _ = await listen(until=8)
+    assert isinstance(cut_short, asyncio.CancelledError)
+    before = len(spoken)
+    assert 8 <= before < 20
+
+    rest, progress = await listen()
+    assert len(spoken) == 20 - before, "nothing is listened to twice"
+    assert rest.cues == whole.cues
+    assert progress[0] == (before / 20, "Continuing where it stopped")
 
 
 # --- Gemini ---------------------------------------------------------------------------------

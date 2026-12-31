@@ -27,6 +27,8 @@ class LLM(ABC):
     label: str
     #: How many requests to have open at once.
     parallel: int = 4
+    #: The languages it translates into well enough.
+    into: tuple[str, ...] = ("en", "ar")
 
     def __init__(self, settings: Settings):
         self.settings = settings

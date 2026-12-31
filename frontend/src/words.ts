@@ -129,8 +129,8 @@ const en = {
     }.`,
   dropped: (n: number) =>
     n === 1
-      ? "One suggested point was left out because its quote isn't in the transcript."
-      : `${n} suggested points were left out because their quotes aren't in the transcript.`,
+      ? "One suggested point was left out because it failed the check against the transcript."
+      : `${n} suggested points were left out because they failed the check against the transcript.`,
   numbers: (list: string) => `Check against the video: ${list} was not found in the transcript.`,
 
   transcript: "Transcript",
@@ -283,10 +283,10 @@ const ar: Words = {
     }.`,
   dropped: (n) =>
     n === 1
-      ? "استُبعدت نقطة مقترحة لأن اقتباسها غير موجود في النص."
+      ? "استُبعدت نقطة مقترحة لأنها لم تجتز المطابقة مع النص."
       : n === 2
-        ? "استُبعدت نقطتان مقترحتان لأن اقتباسهما غير موجود في النص."
-        : `استُبعدت ${n} ${n <= 10 ? "نقاط مقترحة" : "نقطة مقترحة"} لأن اقتباساتها غير موجودة في النص.`,
+        ? "استُبعدت نقطتان مقترحتان لأنهما لم تجتازا المطابقة مع النص."
+        : `استُبعدت ${n} ${n <= 10 ? "نقاط مقترحة" : "نقطة مقترحة"} لأنها لم تجتز المطابقة مع النص.`,
   numbers: (list) => `راجع الفيديو: لم نجد ${list} في النص.`,
 
   transcript: "النص",
@@ -314,7 +314,7 @@ const ar: Words = {
 
 const WORDS: Record<Lang, Words> = { en, ar };
 
-/** "claude-opus-5-6" reads better as "Claude Opus 5.6". */
+/** "claude-opus-5-6" reads better as "Claude Opus 5.6", and "Qwen3-4B-Instruct-2507" as "Qwen3 4B". */
 export const modelName = (id: string) =>
   /^(claude|gemini)-/.test(id)
     ? id
@@ -322,11 +322,12 @@ export const modelName = (id: string) =>
         .split("-")
         .map((x) => x[0].toUpperCase() + x.slice(1))
         .join(" ")
-    : id;
+    : id.replace(/^(Qwen[\d.]+)-(\d+B)\b.*/, "$1 $2");
 
 /** The server describes its progress in English. These are the phrases it uses. */
 const NOTES: [RegExp, string][] = [
   [/^Asking YouTube/, "نسأل يوتيوب عن الفيديو"],
+  [/^Translating the summary/, "ترجمة الملخص"],
   [/^Another run/, "معالجة أخرى تستخرج كلام هذا الفيديو الآن"],
   [/^Fetching the audio/, "جلب الصوت"],
   [/^Reading the audio/, "قراءة الصوت"],
@@ -335,6 +336,7 @@ const NOTES: [RegExp, string][] = [
   [/^Downloading .*\((\d+) MB\)/, "تنزيل النموذج مرة واحدة ($1 م.ب)"],
   [/^Identifying the language/, "التعرف على اللغة"],
   [/^Waiting/, "في انتظار انتهاء فيديو آخر"],
+  [/^Continuing/, "نتابع من حيث توقفت المعالجة"],
   [/^about (\d+) min left/, "بقي نحو $1 د"],
   [/^about (\d+) s left/, "بقي نحو $1 ث"],
   [/^Sending (\d+) parts to (.+)/, "إرسال $1 أجزاء إلى $2"],

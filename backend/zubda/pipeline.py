@@ -37,7 +37,7 @@ from .models import (
 )
 from .router import Options, Router
 from .sources import Context, all_sources
-from .store import Store
+from .store import Pieces, Store
 from .summarize import summarize
 from .text import align, base_lang, merge_cues
 from .translate import translate
@@ -115,6 +115,10 @@ class Pipeline:
     def has_llm(self) -> bool:
         return any(e.ready() is None for e in self.engines)
 
+    def _takes_several(self) -> bool:
+        """Whether the model whose turn it is answers more than one request at a time."""
+        return next((e.parallel > 1 for e in self.engines if e.ready() is None), False)
+
     # --- Cache -----------------------------------------------------------------------
 
     def cached(self, req: Request) -> Result | None:
@@ -168,6 +172,7 @@ class Pipeline:
             self.store.log_run(video_id, req.lang, "INTERNAL", total_ms=clock.total())
             raise
         self.store.save_result(result)
+        self._translated(req.lang, video_id).clear()
         self.store.log_run(
             video_id,
             req.lang,
@@ -181,6 +186,9 @@ class Pipeline:
     async def _produce(self, video_id: str, req: Request, emit: Emit, clock: _Clock) -> Result:
         run = Run()
         timings = Timings()
+        kept = self._translated(req.lang, video_id)
+        if req.fresh:
+            kept.clear()
 
         # Two people asking for the same video in different languages share one transcript.
         lock = self._locks.setdefault(video_id, asyncio.Lock())
@@ -213,15 +221,16 @@ class Pipeline:
             began = time.perf_counter()
             timings.translation_from_ms = clock.total()
             missing = [p for p in passages if p.translation is None]
+            about = (video.title, transcript.lang, req.lang, emit, run.costs, kept)
             if human and len(missing) < len(passages):
-                done = await self._translate(missing, video, transcript, req.lang, emit, run.costs)
+                done = await self._translate(missing, *about)
                 done = Translation(
                     status="done" if done.status in ("done", "not_needed") else done.status,
                     engine=" + ".join(filter(None, ["human captions", done.engine])),
                     detail=done.detail,
                 )
             else:
-                done = await self._translate(passages, video, transcript, req.lang, emit, run.costs)
+                done = await self._translate(passages, *about)
             timings.translation_ms = round((time.perf_counter() - began) * 1000)
             emit("translation", done.model_dump())
             return done
@@ -230,9 +239,13 @@ class Pipeline:
             began = time.perf_counter()
             timings.summary_from_ms = clock.total()
 
-            async def to_target(texts: list[str]) -> list[str]:
+            translators: list[str] = []
+
+            async def to_target(texts: list[str], lang: str = transcript.lang) -> list[str]:
                 lines = [Passage(i=i, start=0, end=0, text=t) for i, t in enumerate(texts)]
-                await self._translate(lines, video, transcript, req.lang, None, run.costs)
+                done = await self._translate(lines, video.title, lang, req.lang, None, run.costs)
+                if done.engine and done.engine not in translators:
+                    translators.append(done.engine)
                 return [p.translation or p.text for p in lines]
 
             made = await summarize(
@@ -246,13 +259,15 @@ class Pipeline:
                 costs=run.costs,
                 note=lambda f, t: emit("progress", {"step": "summary", "done": f, "note": t}),
             )
+            if made.mode == "written":  # say who found the words, not only who chose the facts
+                made.engine = " + ".join([made.engine, *translators])
             timings.summary_ms = round((time.perf_counter() - began) * 1000)
             emit("summary", made.model_dump())
             return made
 
-        if self.has_llm():
+        if self._takes_several():
             made, translated = await asyncio.gather(summary(), translation())
-        else:  # both would compete for the same CPU: show the summary first
+        else:  # both would compete for the same computer: show the summary first
             made = await summary()
             translated = await translation()
 
@@ -308,6 +323,9 @@ class Pipeline:
         def partial(cues: list[Cue]) -> None:
             emit("partial", {"cues": [c.model_dump() for c in cues]})
 
+        heard = Pieces(self.store, video_id, "transcript")
+        if req.fresh:
+            heard.clear()
         ctx = Context(
             video=video,
             target=req.lang,
@@ -317,6 +335,7 @@ class Pipeline:
             note=lambda f, t: emit("progress", {"step": "transcript", "done": f, "note": t}),
             partial=partial,
             costs=run.costs,
+            pieces=heard,
         )
         try:
             outcome = await self.router.run(
@@ -331,27 +350,33 @@ class Pipeline:
             video.duration = transcript.cues[-1].end
         if not req.disabled:  # a simulated failure should not degrade what others reuse
             self.store.save_transcript(video, transcript)
+        heard.clear()
         return video, transcript
+
+    def _translated(self, lang: Lang, video_id: str) -> Pieces:
+        return Pieces(self.store, video_id, f"translation {lang}")
 
     async def _translate(
         self,
         passages: list[Passage],
-        video: Video,
-        transcript: Transcript,
+        title: str,
+        spoken: str,
         target: Lang,
         emit: Emit | None,
         costs: list[CostItem],
+        pieces: Pieces | None = None,
     ) -> Translation:
         quiet = emit is None
         return await translate(
             passages,
-            base_lang(transcript.lang),
+            base_lang(spoken),
             target,
             self.engines,
-            title=video.title,
+            title=title,
             offline="offline" in self.settings.llm_order,
             threads=self.settings.threads,
             costs=costs,
+            pieces=pieces,
             note=(lambda *_: None)
             if quiet
             else (lambda f, t: emit("progress", {"step": "translation", "done": f, "note": t})),

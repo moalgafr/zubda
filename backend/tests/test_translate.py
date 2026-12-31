@@ -4,6 +4,7 @@ import pytest
 from conftest import ENGLISH, FakeLLM, cues_from
 from zubda import translate as module
 from zubda.errors import LLMError
+from zubda.store import Pieces
 from zubda.text import merge_cues
 from zubda.translate import acceptable, translate
 
@@ -89,11 +90,40 @@ async def test_failed_engine_hands_over_to_the_next(offline):
     assert offline == []
 
 
+async def test_lines_from_a_run_that_was_cut_short_are_not_translated_again(offline, store):
+    pieces, shown, notes = Pieces(store, "v", "translation ar"), {}, []
+
+    await translate(passages()[:3], "en", "ar", [FakeLLM(everything)], pieces=pieces)
+
+    ps, llm = passages(), FakeLLM(everything)
+    note = lambda done, text: notes.append((done, text))  # noqa: E731
+    t = await translate(ps, "en", "ar", [llm], pieces=pieces, note=note, on_lines=shown.update)
+    assert ids(llm.asked[0][1]) == [p.i for p in ps[3:]]
+    assert [p.translation for p in ps] == [f"{AR} {p.i}" for p in ps]
+    assert set(shown) == {p.i for p in ps}, "the page is told about the old lines too"
+    assert notes[-1] == (1.0, f"Translated {len(ps)} of {len(ps)} passages")
+    assert t.status == "done"
+
+    # The offline model goes on from its own lines, not from those of the better model.
+    await translate(passages()[:2], "en", "ar", [], pieces=pieces)
+    offline.clear()
+    ps = passages()
+    await translate(ps, "en", "ar", [], pieces=pieces)
+    assert [len(texts) for texts in offline] == [len(ps) - 2]
+
+
 async def test_unconfigured_engines_are_not_called(offline):
     off = FakeLLM(everything, down="no API key")
     t = await translate(passages(), "en", "ar", [off])
     assert off.asked == []
     assert t.engine == module.offline_mt.NAME
+
+
+async def test_a_model_is_not_asked_for_a_language_it_writes_badly(offline):
+    llm = FakeLLM(everything)
+    llm.into = ("en",)
+    t = await translate(passages(), "en", "ar", [llm])
+    assert (llm.asked, t.engine) == ([], module.offline_mt.NAME)
 
 
 async def test_same_language_needs_no_translation():
@@ -126,8 +156,13 @@ def test_acceptable():
     assert not acceptable("x", "  ", "ar")
 
 
-def test_offline_lines_lose_words_nobody_said():
-    said = "We led Google Brain for two and a half hours and it grew"
-    line = "قدنا Google Brain لاثنين Meme ونصف ساعة وقد نما it"
-    kept = "قدنا Google Brain لاثنين ونصف ساعة وقد نما"
-    assert module.offline_mt.without_strays(said, line) == kept
+def test_a_translation_that_leaves_out_a_sentence_is_not_acceptable():
+    said = (
+        "I trust therefore I shall not disappoint you in choosing this for my subject. Notice "
+        "that when the flame runs down the wick to the wax it gets extinguished, but it goes on "
+        "burning in the part above."
+    )
+    first = "أعتقد أنني لن أخيب ظنكم في اختيار هذا الموضوع."
+    second = "لاحظوا أن اللهب ينطفئ حين ينزل على الفتيل إلى الشمع، لكنه يظل مشتعلا في الجزء الأعلى."
+    assert acceptable(said, f"{first} {second}", "ar")
+    assert not acceptable(said, first, "ar")

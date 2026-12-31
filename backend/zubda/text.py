@@ -23,7 +23,12 @@ SOUND = re.compile(r"[\[(（【]\s*[^\])）】]{0,40}\s*[\])）】]|[♪♫♬�
 #: TED's volunteers sign the first caption: "Translator: A. Name Reviewer: B. Name".
 _CREDIT = re.compile(r"(transcriber|translator|reviewer|الناسخ|المترجم|المدقق)\s*:", re.IGNORECASE)
 SENTENCE_END = re.compile(r"[.!?؟…。]['\"»”)\]]*$")
-_SENTENCE_SPLIT = re.compile(r"(?<=[.!?؟…。])['\"»”)\]]*\s+")
+#: Not after "Dr.", "etc." or a single letter ("U.S. Army"), nor where a sentence goes on after
+#: a quotation: “Why?” and then.
+_SENTENCE_SPLIT = re.compile(
+    r"(?:(?<=[.!?؟…。])(?<!\b[^\W\d_]\.)(?<!\b(?:Dr|Mr|Ms|St|vs)\.)(?<!\b(?:Mrs|etc)\.)(?<!\bProf\.)"
+    r"|(?<=[.!?؟…。]['\"»”)\]])(?!\s+[a-z]))\s+"
+)
 #: "in, um, Python": the commas belong to the "um". "uh-huh" is an answer and stays.
 _FILLER = {
     lang: re.compile(
@@ -95,34 +100,36 @@ def merge_cues(
 ) -> list[Passage]:
     """Turn 2-second caption fragments into passages of roughly 15 seconds.
 
-    A passage closes at a sentence end once it is long enough, at a real pause, or when
-    it would become too long to read or cite precisely.
+    A passage closes at a sentence end once it is long enough, or at a real pause. Before it
+    would become too long to read or cite precisely, it closes at its last sentence end, and
+    the sentence that was begun goes into the next one.
     """
     out: list[Passage] = []
     buf: list[Cue] = []
 
-    def flush() -> None:
-        text = clean(" ".join(c.text for c in buf))
-        if text:
-            out.append(Passage(i=len(out), start=buf[0].start, end=buf[-1].end, text=text))
-        buf.clear()
+    def lasts(upto: float) -> float:
+        return upto - buf[0].start
 
-    for cue in cues:
-        text = speech_only(cue.text)
-        if not text:
+    def close(k: int) -> None:
+        text = clean(" ".join(c.text for c in buf[:k]))
+        out.append(Passage(i=len(out), start=buf[0].start, end=buf[k - 1].end, text=text))
+        del buf[:k]
+
+    # A caption often holds the end of one sentence and the start of another.
+    for cue in (s for c in cues for s in spread(speech_only(c.text), c.start, max(c.end, c.start))):
+        if not cue.text:
             continue
-        cue = Cue(start=cue.start, end=max(cue.end, cue.start), text=text)
-        if buf:
-            length = buf[-1].end - buf[0].start
-            gap = cue.start - buf[-1].end
-            too_long = cue.end - buf[0].start > longest
-            if too_long or (gap > pause and length > target / 3):
-                flush()
+        if buf and cue.start - buf[-1].end > pause and lasts(buf[-1].end) > target / 3:
+            close(len(buf))
+        while buf and lasts(cue.end) > longest:
+            ends = [k for k, c in enumerate(buf, 1) if SENTENCE_END.search(c.text)]
+            ends = [k for k in ends if lasts(buf[k - 1].end) > target / 3]
+            close(ends[-1] if ends else len(buf))
         buf.append(cue)
-        if buf[-1].end - buf[0].start >= target and SENTENCE_END.search(text):
-            flush()
+        if lasts(cue.end) >= target and SENTENCE_END.search(cue.text):
+            close(len(buf))
     if buf:
-        flush()
+        close(len(buf))
     # Auto-captions overlap the next line; clamp so the timeline never runs backwards.
     for a, b in itertools.pairwise(out):
         a.end = min(a.end, b.start) if b.start > a.start else a.end

@@ -3,7 +3,7 @@ import time
 
 from conftest import make_transcript, make_video
 from zubda.breaker import BLOCKED_FIRST, Breakers
-from zubda.store import Store
+from zubda.store import Pieces, Store
 
 
 class Clock:
@@ -71,6 +71,35 @@ def test_transcript_round_trip_and_expiry(tmp_path):
     s.purge()
     assert s._run("SELECT COUNT(*) n FROM transcripts")[0]["n"] == 0
     s.close()
+
+
+def test_unfinished_work_survives_a_restart(tmp_path):
+    first = Store(tmp_path / "z.db")
+    Pieces(first, "v", "transcript").save("nano ar", "piece 1", "كلمات")
+    first.close()
+
+    second = Store(tmp_path / "z.db")
+    pieces = Pieces(second, "v", "transcript")
+    assert pieces.load("nano ar") == {"piece 1": "كلمات"}
+    assert pieces.load("whisper ar") == {}, "another model may have heard something else"
+    assert Pieces(second, "v", "translation en").load("nano ar") == {}
+    assert Pieces(second, "w", "transcript").load("nano ar") == {}
+
+    pieces.clear()
+    assert pieces.load("nano ar") == {}
+    second.close()
+
+
+def test_unfinished_work_is_not_kept_for_good(store):
+    pieces = Pieces(store, "v", "transcript")
+    pieces.save("nano ar", "piece 1", "words")
+    store._run("UPDATE pieces SET created = created - 31 * 86400")
+    assert pieces.load("nano ar") == {}
+    store.purge()
+    assert store._run("SELECT COUNT(*) n FROM pieces")[0]["n"] == 0
+    pieces.save("nano ar", "piece 1", "words")
+    store.forget("v")
+    assert pieces.load("nano ar") == {}
 
 
 def test_cache_file_from_an_older_version_is_rebuilt(tmp_path):

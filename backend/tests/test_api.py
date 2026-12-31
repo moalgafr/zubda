@@ -12,6 +12,7 @@ from zubda.api import create_app
 from zubda.breaker import Breakers
 from zubda.errors import SourceError, VideoError
 from zubda.export import export
+from zubda.models import Result
 from zubda.pipeline import Pipeline
 from zubda.router import Router
 from zubda.store import Store
@@ -192,11 +193,14 @@ def test_downloads(serve):
     vtt = c.get(f"{base}&format=vtt&text=translation")
     assert vtt.text.startswith("WEBVTT\n\n00:00:00.000 --> ")
     assert "ترجمة" in vtt.text
-    assert c.get(f"{base}&format=json").json()["video"]["id"] == ID
+    r = Result.model_validate(c.get(f"{base}&format=json").json())
+    assert r.video.id == ID
     page = c.get(f"{base}&format=md").text
     assert "&t=12s" in page
     assert "\n  > at least six hours of sun\n" in page  # the words behind a point
     assert "| language model claude-opus-5-6 |" in page
+    r.run.timings.total_ms = 630_220
+    assert "| 10 min 30 s |" in export(r, "md")
     assert c.get(f"{base}&format=txt").text.startswith("[0:00] ")
     assert c.get(f"{base}&format=exe").status_code == 422
 

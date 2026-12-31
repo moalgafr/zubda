@@ -10,6 +10,7 @@ from zubda.text import (
     guess_lang,
     merge_cues,
     phrases,
+    sentences,
     smooth,
     speech_only,
     spread,
@@ -42,6 +43,47 @@ def test_cues_merge_into_readable_passages():
 def test_passages_prefer_to_end_with_a_sentence():
     passages = merge_cues(cues_from("One two three. Four five six. Seven eight. Nine ten.", 8))
     assert all(p.text.endswith(".") for p in passages)
+
+
+def test_a_sentence_that_starts_inside_a_caption_starts_the_next_passage():
+    """Captions break lines by width: "shape. The flame" is the end of one and half of another."""
+    said = "The wax melts and makes a cup of that shape. The flame then draws it up the wick. " * 6
+    words = said.split()
+    lines = [" ".join(words[k : k + 7]) for k in range(0, len(words), 7)]
+    cues = [Cue(start=i * 3, end=i * 3 + 3, text=line) for i, line in enumerate(lines)]
+    passages = merge_cues(cues)
+    assert len(passages) > 1
+    assert all(p.text.startswith("The ") and p.text.endswith(".") for p in passages)
+    assert " ".join(p.text for p in passages) == said.strip()
+
+
+def test_a_sentence_too_long_for_a_passage_is_still_cut():
+    cues = [Cue(start=i * 5, end=i * 5 + 5, text=f"and then part {i}") for i in range(12)]
+    passages = merge_cues([Cue(start=0, end=0, text="Short."), *cues])
+    assert all(p.end - p.start <= 26 for p in passages)
+    assert " ".join(p.text for p in passages).endswith("and then part 11")
+
+
+@pytest.mark.parametrize(
+    ("said", "expected"),
+    [
+        ("He left. She stayed.", ["He left.", "She stayed."]),
+        (
+            "“Why? How?” and you will know. Then go.",
+            ["“Why?", "How?” and you will know.", "Then go."],
+        ),
+        ("He said “no.” Then he left.", ["He said “no.”", "Then he left."]),
+        ("Dr. Smith of the U.S. Army knows J. Doe.", ["Dr. Smith of the U.S. Army knows J. Doe."]),
+        ("Cats, dogs, etc. are fine.", ["Cats, dogs, etc. are fine."]),
+        (
+            "all in small letters. as some engines do.",
+            ["all in small letters.", "as some engines do."],
+        ),
+        ("هل تعلم؟ نعم. شكرا", ["هل تعلم؟", "نعم.", "شكرا"]),
+    ],
+)
+def test_sentences_end_where_a_reader_would_say(said, expected):
+    assert sentences(said) == expected
 
 
 def test_passages_break_at_long_pauses():

@@ -74,3 +74,9 @@ def test_numbers_must_have_been_said():
     assert missing_numbers("They raised 12,500 dollars from 20 people and 75 shops.", said) == []
     assert missing_numbers("They raised 15,000 dollars in 2021.", said) == ["15000", "2021"]
     assert missing_numbers("جمعوا ١٢٬٥٠٠ دولار", said) == []
+
+
+def test_a_digit_in_a_name_is_not_a_number():
+    said = "the water and the carbon dioxide leave the cell"
+    assert missing_numbers("H2O and CO2 leave the cell, as in v1.5.", said) == []
+    assert missing_numbers("They leave after 1.5 hours, و20 دقيقة.", said) == ["1.5", "20"]

@@ -5,7 +5,7 @@ import { Routes } from "./Routes";
 import type { RunState } from "./run";
 import { clock, direction, note, useWords } from "./words";
 
-/** Without a model key the summary is made first, and with one it runs beside the translation. */
+/** The summary comes first, or beside the translation when a hosted model does both at once. */
 const STEPS = ["probe", "transcript", "summary", "translation"] as const;
 
 /** Whether each step is still ahead, under way, or finished. */

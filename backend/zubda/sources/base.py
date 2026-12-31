@@ -14,6 +14,7 @@ from ..config import Settings
 from ..errors import SourceError
 from ..hosted import wrong_key
 from ..models import CostItem, Cue, Lang, Origin, Transcript, Video
+from ..store import Pieces
 
 #: (fraction done, or None when unknown; what is happening)
 Note = Callable[[float | None, str], None]
@@ -32,6 +33,8 @@ class Context:
     #: Called with cues as they are recognised, so the transcript can grow on screen.
     partial: Callable[[list[Cue]], None] = lambda _: None
     costs: list[CostItem] = field(default_factory=list)
+    #: What an earlier run had recognised before it was cut short.
+    pieces: Pieces = field(default_factory=Pieces)
 
 
 #: Seconds a speech route may spend waiting on one request before the next route has its turn.

@@ -45,12 +45,25 @@ def test_local_server_needs_no_key_but_a_model_name():
     assert OpenAICompatible(s, None).ready() is None
 
 
+def test_a_small_model_gets_short_texts_and_no_translation_into_arabic():
+    def custom(**kw):
+        server = {"openai_base_url": "http://127.0.0.1:8090/v1", "openai_model": "any"}
+        return OpenAICompatible(Settings(_env_file=None, **server, **kw), None)
+
+    assert custom().into == ("en", "ar")
+    small = custom(openai_small=True)
+    assert small.into == ("en",)
+    assert small.context_chars < custom().context_chars
+
+
 def test_schema_is_closed_and_inlined():
     shape = strict_schema(Draft)
     assert "$defs" not in json.dumps(shape)
     point = shape["properties"]["points"]["items"]
     assert point["additionalProperties"] is False
     assert point["required"] == ["passage", "quote", "title", "detail"]
+    # The order is the order of writing: a paragraph that follows the points covers them all.
+    assert shape["required"] == ["points", "paragraph"]
 
 
 @respx.mock
@@ -142,17 +155,23 @@ async def test_waiting_ends_when_patience_does(groq, naps):
 
 
 @respx.mock
-async def test_only_a_self_hosted_model_is_given_a_longest_answer(groq):
+async def test_a_self_hosted_model_is_told_what_hosted_ones_know(groq):
     route = respx.post(GROQ).respond(json=completion('{"value": 1}'))
     await groq.ask("summary", "sys", "user", Answer)
-    assert "max_tokens" not in json.loads(route.calls[0].request.content)
+    sent = json.loads(route.calls[0].request.content)
+    assert "max_tokens" not in sent
+    assert sent["messages"][0]["content"] == "sys"
 
     url = "http://localhost:11434/v1"
     route = respx.post(f"{url}/chat/completions").respond(json=completion('{"value": 1}'))
     s = Settings(_env_file=None, openai_base_url=url, openai_model="m")
     async with httpx.AsyncClient() as http:
         await OpenAICompatible(s, http).ask("summary", "sys", "user", Answer)
-    assert json.loads(route.calls[0].request.content)["max_tokens"] == 6000
+    sent = json.loads(route.calls[0].request.content)
+    assert sent["max_tokens"] == 6000
+    # Local servers hold a model to the schema without showing it: one answered with no lines.
+    assert sent["response_format"]["type"] == "json_schema"
+    assert '"value"' in sent["messages"][0]["content"]
 
 
 @respx.mock

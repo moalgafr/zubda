@@ -54,6 +54,9 @@ class Settings(BaseSettings):
     openai_base_url: str | None = None
     openai_api_key: SecretStr | None = None
     openai_model: str | None = None
+    #: For a model of a few billion parameters: it gets the text in short parts, and turning
+    #: English into Arabic is left to the offline translator (docs/TEST_RESULTS.md).
+    openai_small: bool = False
 
     # --- Limits. ---
     max_local_asr_minutes: int = 240

@@ -22,6 +22,12 @@ GOOD = [
     point(5, "Mix compost into the bed two weeks before"),
     point(8, "about seventy days after planting"),
 ]
+EARLY = [
+    point(1, PASSAGES[1].text),
+    point(2, "at least six hours of sun every day"),
+    point(3, "Water the roots, never the leaves"),
+    point(3, "Water the roots"),
+]
 
 
 async def same(texts):
@@ -72,6 +78,75 @@ async def test_number_that_survives_repair_is_flagged_for_the_reader():
     assert s.unverified_numbers == ["900"]
 
 
+async def test_a_number_nobody_said_costs_a_point_its_place():
+    """The quote is real, but the sentence written around it is not."""
+    wrong = point(
+        2, "at least six hours of sun every day", "Nine hours of sun", "They need 9 hours."
+    )
+    llm = FakeLLM(lambda *_: {"paragraph": PARAGRAPH, "points": [wrong, *GOOD[1:]]})
+    s = await run(llm)
+    assert 'never mentions 9, which this point states: "Nine hours of sun"' in llm.asked[1][1]
+    assert not any("9" in p.detail for p in s.points)
+    assert s.dropped == 2
+
+
+async def test_one_point_in_the_wrong_language_is_asked_for_again():
+    titled = [p | {"title": "نقطة مهمة عن الزراعة", "detail": "تفاصيل بالعربية."} for p in GOOD]
+    answers = [
+        {"paragraph": ARABIC_PARAGRAPH, "points": [*titled[:3], GOOD[3]]},
+        {"paragraph": ARABIC_PARAGRAPH, "points": titled},
+    ]
+    llm = FakeLLM(lambda *_: answers.pop(0))
+    s = await summarize(make_video(), PASSAGES, CUES, "en", "ar", [llm], to_target=same)
+    assert 'not written in Modern Standard Arabic: "A point"' in llm.asked[1][1]
+    assert [p.title for p in s.points] == ["نقطة مهمة عن الزراعة"] * 4
+    assert (s.mode, s.dropped) == ("written", 1)
+
+
+async def test_a_summary_that_stops_halfway_is_asked_for_again():
+    answers = [
+        {"paragraph": "Half of it.", "points": EARLY},
+        {"paragraph": PARAGRAPH, "points": GOOD},
+    ]
+    llm = FakeLLM(lambda *_: answers.pop(0))
+    s = await run(llm)
+    assert len(PASSAGES) == 10
+    assert "one each from passages 0 to 1, 2 to 4, 5 to 6 and 7 to 9" in llm.systems[0]
+    assert "from passage 0 to passage 9" in llm.asked[0][1]
+    assert "No key point came from passages 5 to 9." in llm.asked[1][1]
+    assert (s.paragraph, [p.start for p in s.points]) == (PARAGRAPH, [12, 18, 30, 48])
+
+    # If the model insists, its points still count: each of them has its quote.
+    llm = FakeLLM(lambda *_: {"paragraph": PARAGRAPH, "points": EARLY})
+    s = await run(llm)
+    assert (len(llm.asked), len(s.points), s.dropped) == (2, 4, 0)
+
+
+async def test_a_repaired_summary_never_covers_less_than_the_first():
+    answers = [
+        {"paragraph": "They sold 900 plants.", "points": GOOD},
+        {"paragraph": PARAGRAPH, "points": EARLY},
+    ]
+    s = await run(FakeLLM(lambda *_: answers.pop(0)))
+    assert (s.paragraph, [p.start for p in s.points]) == (PARAGRAPH, [12, 18, 30, 48])
+
+
+async def test_filling_up_costs_no_checked_point_its_place():
+    """Points used to be added from everywhere and then cut off at the end of the list."""
+    s = await run(FakeLLM(lambda *_: {"paragraph": PARAGRAPH, "points": GOOD[2:]}))
+    assert [p.start for p in s.points if p.evidence == "exact"] == [30, 48]
+    added = [p.passage for p in s.points if p.evidence == "extract"]
+    assert len(added) == 2
+    assert min(added) < len(PASSAGES) // 2, "taken from the half that had no point yet"
+
+
+async def test_too_many_points_are_thinned_out_evenly():
+    everything = [point(p.i, p.text) for p in PASSAGES]
+    s = await run(FakeLLM(lambda *_: {"paragraph": PARAGRAPH, "points": everything}))
+    assert len(PASSAGES) == 10
+    assert [p.passage for p in s.points] == [0, 3, 6, 9]
+
+
 async def test_points_come_out_in_order_without_repeats():
     s = await run(
         FakeLLM(lambda *_: {"paragraph": PARAGRAPH, "points": [*reversed(GOOD), GOOD[0]]})
@@ -91,6 +166,27 @@ async def test_long_transcript_is_split_for_small_models():
     assert len(llm.asked) > 2
     assert s.paragraph == PARAGRAPH
     assert len(s.points) >= 4
+
+
+async def test_parts_are_equal_and_the_merge_may_not_leave_one_out():
+    """A short part at the end would get as many points as the others."""
+
+    def answer(task, user, schema):
+        if "keep" in schema.model_fields:
+            return {"paragraph": PARAGRAPH, "keep": [0, 1, 4, 5]}
+        return {
+            "paragraph": "Part.",
+            "points": [point(p.i, p.text) for p in PASSAGES if f"[{p.i}]" in user],
+        }
+
+    size = sum(len(p.text) + 8 for p in PASSAGES)
+    llm = FakeLLM(answer, context=size // 2 - 1)
+    s = await run(llm)
+    shown = [sum(f"[{p.i}]" in user for p in PASSAGES) for _, user in llm.asked[:-1]]
+    assert (sum(shown), len(shown), max(shown) - min(shown) <= 1) == (len(PASSAGES), 3, True)
+    offered = llm.asked[-1][1].count("A point: Some detail.")
+    assert offered == len(PASSAGES), "three were asked for, and the merge can choose from more"
+    assert [p.passage for p in s.points] == [0, 3, 6, 9]
 
 
 async def test_failed_model_falls_back_to_the_next():
@@ -123,13 +219,15 @@ async def test_the_model_is_told_which_language_to_quote_in():
 ARABIC_PARAGRAPH = "تُزرع الطماطم من البذور وتحتاج إلى ست ساعات من الشمس وتربة جيدة وعناية منتظمة."
 
 
+ARABIC_POINTS = [
+    p | {"title": "نقطة مهمة عن الزراعة", "detail": "تفاصيل النقطة بالعربية."} for p in GOOD
+]
+
+
 async def test_an_answer_in_the_wrong_language_is_asked_for_again():
-    titled = [
-        p | {"title": "نقطة مهمة عن الزراعة", "detail": "تفاصيل النقطة بالعربية."} for p in GOOD
-    ]
     answers = [
         {"paragraph": PARAGRAPH, "points": GOOD},
-        {"paragraph": ARABIC_PARAGRAPH, "points": titled},
+        {"paragraph": ARABIC_PARAGRAPH, "points": ARABIC_POINTS},
     ]
     llm = FakeLLM(lambda *_: answers.pop(0))
     s = await summarize(make_video(), PASSAGES, CUES, "en", "ar", [llm], to_target=same)
@@ -142,6 +240,70 @@ async def test_a_model_that_keeps_to_the_wrong_language_is_given_up():
     llm = FakeLLM(lambda *_: {"paragraph": PARAGRAPH, "points": GOOD})
     s = await summarize(make_video(), PASSAGES, CUES, "en", "ar", [llm], to_target=same)
     assert (s.mode, [f.code for f in s.failed], len(llm.asked)) == ("extractive", ["BAD_OUTPUT"], 2)
+
+
+def weak_in_arabic(answer) -> FakeLLM:
+    llm = FakeLLM(lambda *_: answer)
+    llm.into = ("en",)
+    return llm
+
+
+async def test_a_model_with_clumsy_arabic_writes_english_and_a_translator_the_arabic():
+    arabic = {
+        PARAGRAPH: ARABIC_PARAGRAPH,
+        "A point.": "عنوان النقطة.",
+        "They sold it.": "بيعت 900 نبتة.",
+    }
+    asked = []
+
+    async def to_target(texts, lang="?"):
+        asked.append((lang, texts))
+        return [arabic.get(t, "تفاصيل.") for t in texts]
+
+    sold = GOOD[3] | {"detail": "They sold it."}
+    llm = weak_in_arabic({"paragraph": PARAGRAPH, "points": [*GOOD[:3], sold]})
+    s = await summarize(make_video(), PASSAGES, CUES, "en", "ar", [llm], to_target=to_target)
+    assert "Write in English." in llm.systems[0]
+    assert (asked[0][0], len(asked[0][1]), len(llm.asked)) == ("en", 9, 1)
+    assert (s.mode, s.paragraph) == ("written", ARABIC_PARAGRAPH)
+    written = [p for p in s.points if p.evidence == "exact"]
+    assert [p.title for p in written] == ["عنوان النقطة"] * 3
+    assert all(g["quote"] in p.quote for p, g in zip(written, GOOD, strict=False))
+    assert s.dropped == 1, "nobody said 900, so the translator may not say it either"
+
+
+async def test_a_sentence_that_got_lost_does_not_cost_the_whole_summary():
+    first, second = "Tomatoes need six hours of sun.", "Water the roots, never the leaves."
+    arabic = {
+        first: "تحتاج الطماطم إلى ست ساعات من الشمس.",
+        "A point.": "هذه نقطة.",
+        "Some detail.": "تفاصيل.",
+    }
+
+    async def to_target(texts, lang="?"):
+        return [arabic.get(t, t) for t in texts]
+
+    points = [*GOOD[:3], GOOD[3] | {"title": "Nobody could translate this title"}]
+    llm = weak_in_arabic({"paragraph": f"{first} {second}", "points": points})
+    s = await summarize(make_video(), PASSAGES, CUES, "en", "ar", [llm], to_target=to_target)
+    assert (s.mode, s.paragraph) == ("written", arabic[first])
+    assert [p.title for p in s.points if p.evidence == "exact"] == ["هذه نقطة"] * 3
+
+
+async def test_about_an_arabic_video_the_same_model_writes_arabic():
+    llm = weak_in_arabic({"paragraph": ARABIC_PARAGRAPH, "points": ARABIC_POINTS})
+    s = await summarize(make_video(), PASSAGES, CUES, "ar", "ar", [llm], to_target=same)
+    assert "Write in Modern Standard Arabic." in llm.systems[0]
+    assert (s.mode, s.paragraph) == ("written", ARABIC_PARAGRAPH)
+
+
+async def test_a_summary_nobody_can_translate_is_not_shown_in_the_wrong_language():
+    async def nothing(texts, lang="en"):
+        return texts
+
+    llm = weak_in_arabic({"paragraph": PARAGRAPH, "points": GOOD})
+    s = await summarize(make_video(), PASSAGES, CUES, "en", "ar", [llm], to_target=nothing)
+    assert (s.mode, [f.code for f in s.failed]) == ("extractive", ["BAD_OUTPUT"])
 
 
 async def test_a_sentence_that_continues_another_is_never_the_gist():

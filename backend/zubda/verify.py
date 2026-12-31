@@ -82,6 +82,8 @@ def moment(quote: str, passage: Passage, cues: list[Cue]) -> float:
 _WORD_VALUES = {fold(w): str(i) for ws in UNITS for i, w in enumerate(ws.split())}
 _WORD_VALUES |= {fold(w): str(20 + 10 * i) for ws in TENS for i, w in enumerate(ws.split())}
 _WORD_VALUES |= {fold(w): value for w, value in BIG.items()}
+#: A number of its own. The 2 in "CO2" belongs to a name.
+_NUMBER = re.compile(r"(?<![A-Za-z\d])(?<!\d\.)\d+(?:\.\d+)?")
 
 
 def missing_numbers(claim: str, source: str) -> list[str]:
@@ -91,7 +93,7 @@ def missing_numbers(claim: str, source: str) -> list[str]:
         _WORD_VALUES[w] for w in spoken.split() if w in _WORD_VALUES
     }
     out = []
-    for number in dict.fromkeys(re.findall(r"\d+(?:\.\d+)?", _digits(claim))):
+    for number in dict.fromkeys(_NUMBER.findall(_digits(claim))):
         parts = number.split(".")
         # "75" is fine if someone said "seventy ... five".
         composed = len(number) == 2 and number[0] + "0" in said and number[1] in said

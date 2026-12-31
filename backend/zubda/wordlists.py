@@ -66,6 +66,21 @@ channel thanks thank guest
 القناة شكرا
 """
 
+#: Words that always say "not", to notice when a translation has lost one. Left out: words with a
+#: second meaning, such as "ما" (what), "ألم" (pain) and "فلم" (film).
+NOT = {
+    "en": "not no never none nobody nothing nor neither cannot without",
+    "ar": "لا فلا ألا لم ولم لن ولن فلن ليس وليس فليس أليس ليست وليست ليسوا لست لسنا لستم مش ومش",
+}
+#: What a translation may use instead.
+OTHER_NOT = {
+    "en": r"""
+nowhere only except unless hardly rarely fail\w* lack\w* abnormal\w* unnatural\w* impossible unable
+unknown unlikely unaware unclear unnecessary unwilling untrue wrong
+""",
+    "ar": "دون بدون بلا غير بغير لغير عدم بعدم لعدم سوى لولا",
+}
+
 #: Position in the list is the value: zero, one, two...
 UNITS = (
     """zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen

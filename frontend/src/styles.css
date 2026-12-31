@@ -1146,13 +1146,13 @@ input[type="range"] {
   grid-area: 1 / 2;
   max-width: 46rem;
 }
-.lines:not([data-view="both"]) li:has(> p[dir="rtl"]) {
+.lines[data-rtl] li {
   grid-template-columns: 1fr 4.5rem;
 }
-.lines:not([data-view="both"]) li:has(> p[dir="rtl"]) .at {
+.lines[data-rtl] .at {
   grid-area: 1 / 2;
 }
-.lines:not([data-view="both"]) p[dir="rtl"] {
+.lines[data-rtl] p {
   grid-area: 1 / 1;
   justify-self: end;
 }
@@ -1350,7 +1350,7 @@ mark[data-quote] {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.35rem;
   }
-  .lines li:has(> p[dir="rtl"]) :is(.at, p),
+  .lines[data-rtl] li :is(.at, p),
   .lines li :is(.at, .original, .translated),
   .lines[data-flip] li :is(.original, .translated),
   .lines:not([data-view="both"]) li :is(.at, p) {

@@ -32,6 +32,10 @@ class Server:
     timeout: int = 300
     #: Longest answer in tokens, if we need to say so. Hosted services have sensible limits.
     longest: int | None = None
+    #: Local servers hold the model to the schema, but don't show it to the model.
+    show_schema: bool = False
+    #: The languages it translates into well enough.
+    into: tuple[str, ...] = ("en", "ar")
 
 
 #: By the name of the key in the settings. Sized for the free tiers.
@@ -64,20 +68,25 @@ class OpenAICompatible(LLM):
         self._server, self._key = self._choose()
         self.label = self._server.label
         self.parallel = self._server.parallel
+        self.into = self._server.into
 
     def _choose(self) -> tuple[Server, str]:
         s = self.settings
         if s.openai_base_url:
-            # A model on someone's laptop: a few words a second, one request at a time, and
-            # a small model can ramble without end.
+            # A model on someone's laptop: a few words a second, one request at a time. This much
+            # text fits into 8,192 tokens with the instructions and the answer, even in Arabic at
+            # 2.4 characters each. A small model can ramble without end, and loses track of a
+            # long text: given 12 minutes at once, it took every point from the first two.
             custom = Server(
                 "Custom model",
                 s.openai_base_url.rstrip("/"),
                 s.openai_model or "",
-                context=24_000,
+                context=4_500 if s.openai_small else 14_000,
                 parallel=1,
                 timeout=1800,
                 longest=6000,
+                show_schema=True,
+                into=("en",) if s.openai_small else ("en", "ar"),
             )
             return custom, s.key("openai") or "none"
         for name, server in PRESETS.items():
@@ -140,7 +149,7 @@ class OpenAICompatible(LLM):
         raise LLMError("BAD_OUTPUT", f"{self.label} never matched the schema")
 
     def _instructions(self, system: str, shape: dict) -> str:
-        if self._json_schema:
+        if self._json_schema and not self._server.show_schema:
             return system
         return (
             f"{system}\n\nAnswer with one JSON object that fits this schema:\n{json.dumps(shape)}"

@@ -23,7 +23,7 @@ describe("wording", () => {
   it("translates the server's progress notes", () => {
     expect(note("Fetching the audio", "ar")).toBe("جلب الصوت");
     expect(note("about 3 min left", "ar")).toBe("بقي نحو 3 د");
-    expect(note("Translated 4 of 9 parts", "ar")).toBe("4 من 9");
+    expect(note("Translated 4 of 9 passages", "ar")).toBe("4 من 9");
     expect(note("Fetching the audio", "en")).toBe("Fetching the audio");
   });
   it("leaves no English in an Arabic note", () => {
@@ -36,12 +36,14 @@ describe("wording", () => {
       "Loading Whisper",
       "Downloading the translation model once (485 MB)",
       "Identifying the language",
+      "Continuing where it stopped",
       "Recognised 1 of 3 parts",
       "Listened to 2 of 5 parts",
       "Summarising part 2 of 4",
       "Translated 4 of 9 passages",
       "Choosing the most central sentences",
       "Adding points from the transcript itself",
+      "Translating the summary",
     ];
     for (const text of notes) expect(note(text, "ar"), text).toMatch(/^[^A-Za-z]+$/);
     expect(note("Sending 3 parts to Groq Whisper", "ar")).toBe("إرسال 3 أجزاء إلى Groq Whisper");
@@ -51,10 +53,13 @@ describe("wording", () => {
     expect(note("Something new", "ar")).toBe("");
   });
   it("names models the way their makers do", () => {
-    expect(["claude-opus-5-6", "gemini-3.5-flash-lite", "OPUS-MT"].map(modelName)).toEqual([
+    const ids = ["claude-opus-5-6", "gemini-3.5-flash-lite", "Qwen3-4B-Instruct-2507", "OPUS-MT", "openai/gpt-oss-120b"];
+    expect(ids.map(modelName)).toEqual([
       "Claude Opus 5.6",
       "Gemini 3.5 Flash Lite",
+      "Qwen3 4B",
       "OPUS-MT",
+      "openai/gpt-oss-120b",
     ]);
   });
   it("knows which languages run right to left", () => {

@@ -7,10 +7,11 @@ import pytest
 from conftest import ENGLISH, FakeLLM, FakeSource, cues_from, make_transcript, make_video
 from zubda.breaker import Breakers
 from zubda.errors import LLMError, SourceError, VideoError
+from zubda.llm import offline_mt
 from zubda.models import Cue
 from zubda.pipeline import MODEL_REST_S, Pipeline, Request
 from zubda.router import Router
-from zubda.store import Store
+from zubda.store import Pieces, Store
 
 ID = "abcdefghijk"
 URL = f"https://youtu.be/{ID}"
@@ -118,6 +119,57 @@ async def test_two_languages_at_once_fetch_one_transcript(build):
     await asyncio.gather(pipe.run(Request(URL, "ar")), pipe.run(Request(URL, "en"), second))
     assert source.calls == 1
     assert notes[0] == "Another run is getting the words of this video"
+
+
+@pytest.mark.parametrize(
+    ("parallel", "order"),
+    [
+        (4, ["summary asked", "translation asked", "summary done", "translation done"]),
+        (1, ["summary asked", "summary done", "translation asked", "translation done"]),
+    ],
+)
+async def test_the_summary_comes_first_from_a_model_that_does_one_thing_at_a_time(
+    build, monkeypatch, parallel, order
+):
+    """Both at once would make the reader wait for the translation to see the summary."""
+    pipe = build([FakeSource("captions", make_transcript())])
+    engine, answer, seen = pipe.engines[0], pipe.engines[0].ask, []
+
+    async def slow(task, *about):
+        seen.append(f"{task} asked")
+        await asyncio.sleep(0.02)
+        seen.append(f"{task} done")
+        return await answer(task, *about)
+
+    monkeypatch.setattr(engine, "ask", slow)
+    engine.parallel = parallel
+    r = await pipe.run(Request(URL, "ar"))
+    assert seen[:4] == order
+    assert (r.summary.mode, r.translation.status) == ("written", "done")
+
+
+async def test_a_model_with_clumsy_arabic_leaves_the_wording_to_the_translator(build, monkeypatch):
+    def in_english(task, user, schema):
+        answer = writer(task, user, schema)
+        points = [p | {"title": "A point", "detail": "Some detail."} for p in answer["points"]]
+        return {"paragraph": "Tomatoes grown from seed need sun and good soil.", "points": points}
+
+    asked = []
+
+    def fake(texts, source, target, on_done, stopped, threads):
+        asked.append((source, target, len(texts)))
+        for k, _ in enumerate(texts):
+            on_done(k, f"جملة عربية من المترجم رقم {k}")
+
+    monkeypatch.setattr(offline_mt, "translate", fake)
+    monkeypatch.setattr(offline_mt, "is_downloaded", lambda *_: True)
+    pipe = build([FakeSource("captions", make_transcript(lang="fr"))], llm=in_english)
+    pipe.engines[0].into = ("en",)
+    r = await pipe.run(Request(URL, "ar"))
+    assert [task for task, _ in pipe.engines[0].asked] == ["summary"]
+    assert asked == [("en", "ar", 9)], "from English, whatever the video is in"
+    assert r.summary.paragraph.startswith("جملة عربية")
+    assert r.summary.engine == f"claude-opus-5-6 + {offline_mt.NAME}"
 
 
 async def test_private_video_fails_clearly_and_is_remembered(build):
@@ -228,6 +280,35 @@ async def test_a_dead_key_does_not_cost_every_visitor_the_wait(build):
     assert not (await pipe.run(Request(URL, "en"))).cached
     assert asked.count("summary") == 3
     assert source.calls == 1, "the transcript is reused every time"
+
+
+async def test_unfinished_work_is_kept_until_the_step_is_done(build):
+    found = []
+
+    async def listens(ctx):
+        found.append(ctx.pieces.load("model"))
+        ctx.pieces.save("model", "piece 1", "words")
+        if len(found) == 1:
+            raise SourceError("UPSTREAM", "cut short")
+        return make_transcript()
+
+    def left():
+        return pipe.store._run("SELECT COUNT(*) n FROM pieces")[0]["n"]
+
+    pipe = build([FakeSource("captions", listens)])
+    with pytest.raises(VideoError):
+        await pipe.run(Request(URL, "ar"))
+    assert left() == 1
+    await pipe.run(Request(URL, "ar"))
+    assert found == [{}, {"piece 1": "words"}]
+    assert left() == 0
+
+    # A fresh run starts from nothing, and a demonstration leaves nothing behind.
+    Pieces(pipe.store, ID, "transcript").save("model", "piece 1", "words")
+    await pipe.run(Request(URL, "ar", fresh=True))
+    await pipe.run(Request(URL, "ar", disabled=frozenset({"ytdlp"})))
+    assert found[2:] == [{}, {}]
+    assert left() == 0
 
 
 async def test_every_run_is_logged(build):

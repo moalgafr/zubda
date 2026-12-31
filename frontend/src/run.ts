@@ -233,7 +233,7 @@ const LOST: Failure = {
   detail: "",
   title: { en: "The connection to this run was lost", ar: "انقطع الاتصال بهذه المعالجة" },
   help: {
-    en: "The server restarted while it was working. Start the video again.",
-    ar: "أُعيد تشغيل الخادم أثناء العمل. ابدأ الفيديو من جديد.",
+    en: "The server restarted while it was working. Start the video again, and it goes on from the last part it finished.",
+    ar: "أُعيد تشغيل الخادم أثناء العمل. ابدأ الفيديو من جديد، وستُستأنف المعالجة من آخر جزء اكتمل.",
   },
 };

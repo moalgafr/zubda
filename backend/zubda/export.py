@@ -27,6 +27,11 @@ def _stamp(seconds: float, comma: bool) -> str:
     return f"{h:02}:{m:02}:{s:02}{',' if comma else '.'}{ms:03}"
 
 
+def _took(ms: int) -> str:
+    s = round(ms / 1000)
+    return f"{s} s" if s < 90 else f"{s // 60} min {s % 60} s"
+
+
 def export(r: Result, fmt: str, translated: bool = False) -> str:
     if fmt == "json":
         return r.model_dump_json(indent=2)
@@ -69,7 +74,7 @@ def _markdown(r: Result) -> str:
         "Text from": f"{r.transcript.origin.replace('_', ' ')}: {r.transcript.detail}",
         "Translation": r.translation.engine or r.translation.status.replace("_", " "),
         "Summary": f"{'language model' if written else 'sentences chosen by'} {r.summary.engine}",
-        "Time": f"{r.run.timings.total_ms / 1000:.0f} s",
+        "Time": _took(r.run.timings.total_ms),
         "Cost": f"${r.run.cost_usd:.2f}" if r.run.cost_usd >= 1 else f"${r.run.cost_usd:.2g}",
     }
     for row in (facts, ["---"] * len(facts), facts.values()):

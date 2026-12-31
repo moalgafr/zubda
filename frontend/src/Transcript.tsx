@@ -131,8 +131,10 @@ export function Transcript(props: TranscriptProps) {
     }),
     [meta.lang, lang],
   );
-  // Arabic stands on the right and English on the left, whichever of them was spoken.
-  const flip = sides.original.dir === "rtl" && sides.translation.dir !== "rtl";
+  // Side by side, Arabic stands on the right and English on the left, whichever was spoken.
+  const flip = shown === "both" && sides.original.dir === "rtl" && sides.translation.dir !== "rtl";
+  // A single column keeps its times on one side, also beside a line that stayed untranslated.
+  const rtl = shown !== "both" && sides[shown].dir === "rtl";
   return (
     <section className="transcript" aria-labelledby="transcript">
       <header className="toolbar">
@@ -188,12 +190,20 @@ export function Transcript(props: TranscriptProps) {
       )}
       {translation?.status === "partial" && <p className="notice">{w.translationPartial}</p>}
 
-      <ol ref={list} className="lines" data-view={shown} data-flip={flip || undefined} dir="ltr">
+      <ol
+        ref={list}
+        className="lines"
+        data-view={shown}
+        data-flip={flip || undefined}
+        data-rtl={rtl || undefined}
+        dir="ltr"
+      >
         {passages.map((p) => (
           <Line
             key={p.i}
             passage={p}
             view={shown}
+            finished={!!translation}
             sides={sides}
             now={p.i === now}
             chosen={chosen?.passage === p.i ? chosen : null}
@@ -216,6 +226,8 @@ type Sides = Record<"original" | "translation", Side>;
 interface LineProps {
   passage: Passage;
   view: View;
+  /** The translator is done: a line it could not translate stays as it was said. */
+  finished: boolean;
   sides: Sides;
   now: boolean;
   chosen: KeyPoint | null;
@@ -228,6 +240,7 @@ interface LineProps {
 const Line = memo(function Line({
   passage: p,
   view,
+  finished,
   sides,
   now,
   chosen,
@@ -236,17 +249,18 @@ const Line = memo(function Line({
   onSeek,
 }: LineProps) {
   const mark = chosen ? quoted(chosen.quote) : null;
+  const untranslated = finished && !p.translation;
   return (
     <li data-now={now || undefined} data-chosen={!!chosen || undefined} data-here={here || undefined}>
       <button type="button" className="at" onClick={() => onSeek(p.start)}>
         <time>{clock(p.start)}</time>
       </button>
-      {view !== "translation" && (
+      {(view !== "translation" || untranslated) && (
         <p className="original" lang={sides.original.lang} dir={sides.original.dir}>
           <Marked text={p.text} pattern={mark ?? pattern} quote={!!mark} />
         </p>
       )}
-      {view !== "original" && (
+      {view !== "original" && !untranslated && (
         <p className="translated" lang={sides.translation.lang} dir={sides.translation.dir}>
           {p.translation ? <Marked text={p.translation} pattern={pattern} quote={false} /> : <span className="blank" />}
         </p>
