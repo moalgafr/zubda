@@ -104,9 +104,7 @@ const en = {
   costTitle: "What it cost",
   free: "Nothing. Every step ran on this computer or a free service.",
   total: "Total",
-  hosted: (usd: string) => `On paid services this video would list at ${usd}.`,
-  perDay: "Videos a day",
-  perMonth: (usd: string) => `${usd} a month, if every video were like this one`,
+  hosted: (usd: string) => `With paid services it would cost about ${usd}.`,
 
   play: "Play the video",
   cannotEmbed: "YouTube doesn't let this video play here.",
@@ -120,7 +118,7 @@ const en = {
   inTranscript: "See it in the transcript",
   written: "Written by an AI model. Every point quotes what was said.",
   extractive: "These are the speaker's own sentences, chosen on this computer.",
-  addKey: "Add a language-model key to get a written summary.",
+  addKey: "Connect an AI model to get a written summary.",
   writeWithAi: "Write it with AI",
   modelFailed: (model: string, code: string) =>
     `${model} was asked for a summary but ${
@@ -258,9 +256,7 @@ const ar: Words = {
   costTitle: "كم كلّف",
   free: "لا شيء. تمت كل الخطوات على هذا الجهاز أو عبر خدمة مجانية.",
   total: "المجموع",
-  hosted: (usd) => `سعر هذا الفيديو على الخدمات المدفوعة ${usd}.`,
-  perDay: "عدد الفيديوهات يوميًا",
-  perMonth: (usd) => `${usd} شهريًا لو كانت كل الفيديوهات مثل هذا`,
+  hosted: (usd) => `لو استُخدمت خدمات مدفوعة لكلّف نحو ${usd}.`,
 
   play: "تشغيل الفيديو",
   cannotEmbed: "لا يسمح يوتيوب بتشغيل هذا الفيديو هنا.",
@@ -274,7 +270,7 @@ const ar: Words = {
   inTranscript: "شاهده في النص",
   written: "كتبها نموذج ذكاء اصطناعي. كل نقطة تقتبس ما قيل فعلًا.",
   extractive: "هذه جمل المتحدث نفسه، اختيرت على هذا الجهاز.",
-  addKey: "أضف مفتاح نموذج لغوي لتحصل على ملخص مكتوب.",
+  addKey: "اربط نموذج ذكاء اصطناعي لتحصل على ملخص مكتوب.",
   writeWithAi: "اكتبه بالذكاء الاصطناعي",
   modelFailed: (model, code) =>
     `طُلب الملخص من ${model}، لكن ${
@@ -314,11 +310,10 @@ const ar: Words = {
 
 const WORDS: Record<Lang, Words> = { en, ar };
 
-/** "claude-opus-5-6" reads better as "Claude Opus 5.6", and "Qwen3-4B-Instruct-2507" as "Qwen3 4B". */
+/** "Qwen3-4B-Instruct-2507" reads better as "Qwen3 4B", and "gemini-3.5-flash-lite" as "Gemini 3.5 Flash Lite". */
 export const modelName = (id: string) =>
-  /^(claude|gemini)-/.test(id)
+  id.startsWith("gemini-")
     ? id
-        .replace(/(\d)-(?=\d)/g, "$1.")
         .split("-")
         .map((x) => x[0].toUpperCase() + x.slice(1))
         .join(" ")
@@ -363,7 +358,6 @@ export function format(ui: Lang) {
   const names = new Intl.DisplayNames([locale], { type: "language" });
   const unit = ui === "ar" ? { ms: "م.ث", s: "ث", min: "د", h: "س" } : { ms: "ms", s: "s", min: "min", h: "h" };
   return {
-    number: (n: number) => number.format(n),
     /** An amount of time: 9 ms, 3.2 s, 3 min 12 s. */
     span(ms: number): string {
       if (ms < 1000) return `${Math.round(ms)} ${unit.ms}`;

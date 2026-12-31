@@ -53,9 +53,8 @@ describe("wording", () => {
     expect(note("Something new", "ar")).toBe("");
   });
   it("names models the way their makers do", () => {
-    const ids = ["claude-opus-5-6", "gemini-3.5-flash-lite", "Qwen3-4B-Instruct-2507", "OPUS-MT", "openai/gpt-oss-120b"];
+    const ids = ["gemini-3.5-flash-lite", "Qwen3-4B-Instruct-2507", "OPUS-MT", "openai/gpt-oss-120b"];
     expect(ids.map(modelName)).toEqual([
-      "Claude Opus 5.6",
       "Gemini 3.5 Flash Lite",
       "Qwen3 4B",
       "OPUS-MT",

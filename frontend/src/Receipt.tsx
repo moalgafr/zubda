@@ -1,4 +1,3 @@
-import { useState } from "react";
 import type { Result, RouteInfo } from "./api";
 import { progress } from "./forecast";
 import { Icon } from "./icons";
@@ -121,14 +120,10 @@ function Times({ result }: { result: Result }) {
   );
 }
 
-const VOLUMES = [50, 100, 200, 500, 1000, 2000, 5000];
-
 function Costs({ result }: { result: Result }) {
   const { w, f } = useWords();
   const { costs, cost_usd: spent, estimate_usd: hosted } = result.run;
-  const [volume, setVolume] = useState(VOLUMES.indexOf(500));
   const paid = costs.filter((c) => c.usd > 0);
-  const each = spent > 0 ? spent : hosted;
   return (
     <div>
       <h3>{w.costTitle}</h3>
@@ -157,22 +152,6 @@ function Costs({ result }: { result: Result }) {
         </table>
       )}
       {hosted > 0 && <p>{w.hosted(f.usd(hosted))}</p>}
-      {each > 0 && (
-        <label className="volume">
-          <span>{w.perDay}</span>
-          <input
-            type="range"
-            min={0}
-            max={VOLUMES.length - 1}
-            value={volume}
-            aria-valuetext={f.number(VOLUMES[volume])}
-            onChange={(e) => setVolume(Number(e.target.value))}
-          />
-          <output>
-            <b>{f.number(VOLUMES[volume])}</b> {w.perMonth(f.usd(each * VOLUMES[volume] * 30))}
-          </output>
-        </label>
-      )}
     </div>
   );
 }
