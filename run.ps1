@@ -31,6 +31,9 @@ function Find-Python {
 # Python's own package for Windows, unpacked next to the environment. Deleting it undoes it.
 function Get-Python {
     $version = '3.13.17'
+    # What api.nuget.org lists as the SHA-512 of exactly this file.
+    $expected = '0E667928BB4F19573C6CD88F65133B2E07B243A5C716F335B56AA66BB9EC6F82' +
+        '328256D22C3A29E23A0276AC5C6A6D786211FEAB524890AD1E56629196C6B29C'
     $target = Join-Path (Split-Path $venv) '.zubda-python'
     $exe = Join-Path $target 'tools\python.exe'
     if (-not (Test-Path -LiteralPath $exe)) {
@@ -45,6 +48,11 @@ function Get-Python {
         try { Invoke-WebRequest $url -OutFile "$part.zip" -UseBasicParsing } catch {
             throw "Could not fetch Python from nuget.org: $_ Check the internet connection, or " +
                 'install Python 3.13 from https://www.python.org/downloads/ and start again.'
+        }
+        if ((Get-FileHash -LiteralPath "$part.zip" -Algorithm SHA512).Hash -ne $expected) {
+            Remove-Item -LiteralPath "$part.zip"
+            throw 'The Python that arrived is not the file its publisher made, so it was deleted. ' +
+                'Start again, or install Python 3.13 from https://www.python.org/downloads/.'
         }
         Add-Type -AssemblyName System.IO.Compression.FileSystem
         [IO.Compression.ZipFile]::ExtractToDirectory("$part.zip", $part)

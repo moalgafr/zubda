@@ -18,26 +18,38 @@ find_python() {
   return 1
 }
 
+checksum() {
+  if command -v sha256sum >/dev/null; then sha256sum "$1"; else shasum -a 256 "$1"; fi | cut -d' ' -f1
+}
+
 # A ready-made build (https://github.com/astral-sh/python-build-standalone), unpacked next to
-# the environment. Deleting it undoes it.
+# the environment. Deleting it undoes it. The checksums are the ones listed with the release.
 get_python() {
   version=3.13.18 release=20261215
   target=$(dirname "$venv")/.zubda-python
   if [ ! -x "$target/python/bin/python3" ]; then
     case "$(uname -s) $(uname -m)" in
-      "Linux x86_64") build=x86_64-unknown-linux-gnu ;;
-      "Linux aarch64") build=aarch64-unknown-linux-gnu ;;
-      "Darwin arm64") build=aarch64-apple-darwin ;;
+      "Linux x86_64") build=x86_64-unknown-linux-gnu
+        expected=ff74eb4cbfedf13968cb04545b4626bbcd1c05bf976f7dbaa625cb5143ef44b7 ;;
+      "Linux aarch64") build=aarch64-unknown-linux-gnu
+        expected=6ba18019c976442543df14609e3c8d32943a85dff417900cea3fc9290a61748d ;;
+      "Darwin arm64") build=aarch64-apple-darwin
+        expected=d48c41b0e03bb060c3a87e18b00e4b1947671fb0286fa6c9066e1637f40c82c8 ;;
       *) echo "Zubda runs on 64-bit Linux and on Macs with an Apple chip, not on $(uname -sm)." >&2; return 1 ;;
     esac
     echo "No suitable Python here, so fetching a private copy of Python $version (about 30 MB)..." >&2
     url=https://github.com/astral-sh/python-build-standalone/releases/download/$release
     url=$url/cpython-$version+$release-$build-install_only_stripped.tar.gz
-    if command -v curl >/dev/null; then fetch="curl -fsSL"
-    elif command -v wget >/dev/null; then fetch="wget -qO-"
+    if command -v curl >/dev/null; then fetch="curl -fsSLo"
+    elif command -v wget >/dev/null; then fetch="wget -qO"
     else echo "Please install curl first, for example with: sudo apt install curl" >&2; return 1; fi
-    rm -rf "$target" && mkdir -p "$target" && $fetch "$url" | tar -xz -C "$target" || {
+    rm -rf "$target" && mkdir -p "$target" && $fetch "$target/python.tar.gz" "$url" || {
       echo "Could not fetch Python from github.com. Check the internet connection." >&2; return 1; }
+    [ "$(checksum "$target/python.tar.gz")" = "$expected" ] || {
+      rm -rf "$target"
+      echo "The Python that arrived is not the file its publisher made, so it was deleted." >&2; return 1; }
+    tar -xzf "$target/python.tar.gz" -C "$target" && rm "$target/python.tar.gz" || {
+      rm -rf "$target"; echo "Could not unpack Python. Is the disk full?" >&2; return 1; }
   fi
   echo "$target/python/bin/python3"
 }
