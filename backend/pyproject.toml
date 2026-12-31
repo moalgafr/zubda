@@ -11,7 +11,6 @@ dependencies = [
     "pydantic-settings>=2.16",
     "youtube-transcript-api>=1.2.6",
     "yt-dlp[default,deno]>=2026.12.12",
-    "anthropic>=2.25",
     "faster-whisper>=1.2.1",
     "onnxruntime>=1.32",
     "sentencepiece>=0.2.3",

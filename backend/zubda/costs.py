@@ -27,9 +27,6 @@ class TokenPrice:
 
 
 TOKENS: dict[str, TokenPrice] = {
-    "claude-opus-5-6": TokenPrice(4.00, 20.00, 0.20),
-    "claude-sonnet-5-6": TokenPrice(2.00, 10.00, 0.10),
-    "claude-haiku-5-5": TokenPrice(0.10, 0.50, 0.01),  # prompts up to 100K tokens
     "gemini-3.5-flash-lite": TokenPrice(0.30, 2.50, 0.03),
     "gemini-helium": TokenPrice(1.50, 7.50, 0.075),
     "openai/gpt-oss-120b": TokenPrice(0.33, 0.71),
@@ -45,6 +42,9 @@ AUDIO: dict[str, float] = {
     "whisper-large-v3-turbo": 0.04,
     "whisper-large-v3": 0.111,
 }
+
+#: The hosted language model that a free run is compared with.
+PAID_MODEL = "gemini-3.5-flash-lite"
 
 #: One caption request on Supadata's Pro plan ($17 for 3,000 credits).
 SUPADATA_CREDIT = 17 / 3000
@@ -105,25 +105,15 @@ def typical_translation(source: int, *, from_arabic: bool) -> Usage:
     return Usage(input=round(source * 1.2), output=round(source * ratio * 1.15))
 
 
-def hosted_estimate(
-    text: str,
-    *,
-    seconds: float,
-    speech: bool,
-    translate: bool,
-    summary_model: str,
-    translate_model: str,
-) -> float:
-    """What this video would list at with hosted providers instead of this machine.
+def hosted_estimate(text: str, *, seconds: float, speech: bool, translate: bool) -> float:
+    """What this video would cost if paid services did the work instead of this machine.
 
     Local runs cost nothing per video, which says little about running the service, so
     each result also carries this figure.
     """
-    source = estimate_tokens(text)
+    source, model = estimate_tokens(text), TOKENS[PAID_MODEL]
     usd = seconds / 3600 * AUDIO["cohere-transcribe-2.0"] if speech else SUPADATA_CREDIT
-    summary, translation = TOKENS.get(summary_model), TOKENS.get(translate_model)
-    if summary:
-        usd += summary.of(typical_summary(source))
-    if translate and translation:
-        usd += translation.of(typical_translation(source, from_arabic=arabic_share(text) > 0.5))
+    usd += model.of(typical_summary(source))
+    if translate:
+        usd += model.of(typical_translation(source, from_arabic=arabic_share(text) > 0.5))
     return round(usd, 4)

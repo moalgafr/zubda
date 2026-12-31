@@ -8,8 +8,8 @@ import respx
 from pydantic import BaseModel, SecretStr
 from zubda.config import Settings
 from zubda.errors import LLMError
+from zubda.llm import engines
 from zubda.llm.base import strict_schema
-from zubda.llm.claude import Claude
 from zubda.llm.openai_compat import PRESETS, OpenAICompatible
 from zubda.summarize import Draft
 
@@ -30,19 +30,35 @@ def completion(text, finish="stop"):
 @pytest.fixture
 async def groq():
     async with httpx.AsyncClient() as http:
-        yield OpenAICompatible(Settings(_env_file=None, groq_api_key=SecretStr("test-value")), http)
+        settings = Settings(_env_file=None, groq_api_key=SecretStr("test-value"))
+        yield OpenAICompatible(settings, http, "groq")
 
 
-def test_nothing_configured_says_so():
-    llm = OpenAICompatible(Settings(_env_file=None), None)
-    assert llm.ready() == "no API key"
+def test_our_own_model_comes_first_and_hosted_ones_step_in():
+    s = Settings(_env_file=None)
+    assert [e.id for e in engines(s, None)] == ["own", "gemini", "groq"]
+    assert [e.ready() for e in engines(s, None)] == [
+        "ZUBDA_OPENAI_BASE_URL is not set",
+        "no API key",
+        "no API key",
+    ]
+    keys = {"gemini_api_key": SecretStr("test-value"), "groq_api_key": SecretStr("test-value")}
+    s = Settings(_env_file=None, llm_order="groq, own, offline", **keys)
+    assert [(e.id, e.ready() is None) for e in engines(s, None)] == [("groq", True), ("own", False)]
 
 
-def test_local_server_needs_no_key_but_a_model_name():
+def test_own_server_needs_no_key_but_a_model_name():
     s = Settings(_env_file=None, openai_base_url="http://localhost:11434/v1/")
     assert OpenAICompatible(s, None).ready() == "ZUBDA_OPENAI_MODEL is not set"
     s = Settings(_env_file=None, openai_base_url="http://localhost:11434/v1", openai_model="m")
     assert OpenAICompatible(s, None).ready() is None
+
+
+def test_a_graphics_card_gets_many_requests_at_once_and_a_laptop_one():
+    server = {"openai_base_url": "http://127.0.0.1:8090/v1", "openai_model": "any"}
+    assert OpenAICompatible(Settings(_env_file=None, **server), None).parallel == 1
+    card = Settings(_env_file=None, openai_parallel=16, **server)
+    assert OpenAICompatible(card, None).parallel == 16
 
 
 def test_a_small_model_gets_short_texts_and_no_translation_into_arabic():
@@ -155,7 +171,7 @@ async def test_waiting_ends_when_patience_does(groq, naps):
 
 
 @respx.mock
-async def test_a_self_hosted_model_is_told_what_hosted_ones_know(groq):
+async def test_our_own_model_is_told_what_hosted_ones_know(groq):
     route = respx.post(GROQ).respond(json=completion('{"value": 1}'))
     await groq.ask("summary", "sys", "user", Answer)
     sent = json.loads(route.calls[0].request.content)
@@ -197,141 +213,3 @@ async def test_cut_off_answer_is_an_error(groq):
     with pytest.raises(LLMError) as e:
         await groq.ask("summary", "sys", "user", Answer)
     assert e.value.code == "BAD_OUTPUT"
-
-
-# --- Claude ---------------------------------------------------------------------------------
-
-
-def message(text, stop="end_turn"):
-    return {
-        "id": "msg_1",
-        "type": "message",
-        "role": "assistant",
-        "model": "claude-opus-5-6",
-        "content": [{"type": "text", "text": text}],
-        "stop_reason": stop,
-        "stop_sequence": None,
-        "usage": {
-            "input_tokens": 100,
-            "output_tokens": 40,
-            "cache_creation_input_tokens": 10,
-            "cache_read_input_tokens": 5,
-        },
-    }
-
-
-@pytest.fixture
-def claude():
-    """The real SDK over a fake wire. It bundles its own HTTP library, so respx can't help."""
-    import anthropic
-    import httpx2
-
-    llm = Claude(Settings(_env_file=None, anthropic_api_key=SecretStr("test-value")))
-    llm.answers, llm.sent = [], []
-
-    def wire(request):
-        llm.sent.append(request)
-        status, body, *headers = llm.answers.pop(0)
-        return httpx2.Response(status, json=body, headers=headers[0] if headers else None)
-
-    llm._client = anthropic.AsyncAnthropic(
-        api_key="test-value",
-        max_retries=0,
-        http_client=httpx2.AsyncClient(transport=httpx2.MockTransport(wire)),
-    )
-    return llm
-
-
-def test_claude_without_credentials(monkeypatch, tmp_path):
-    monkeypatch.setenv("ANTHROPIC_CONFIG_DIR", str(tmp_path / "none"))
-    assert Claude(Settings(_env_file=None)).ready() == "no API key or sign-in"
-
-
-async def test_claude_request_and_answer(claude):
-    claude.answers = [(200, message('{"value": 3}'))]
-    reply = await claude.ask("translation", "sys", "user", Answer)
-    assert reply.data.value == 3
-    assert (reply.usage.input, reply.usage.output, reply.usage.cached) == (110, 40, 5)
-    sent = json.loads(claude.sent[0].content)
-    assert sent["model"] == "claude-opus-5-6"
-    assert sent["output_config"]["effort"] == "low"
-    assert sent["output_config"]["format"]["type"] == "json_schema"
-    assert sent["fallbacks"] == "default"
-    assert "server-side-fallback-2026-07-01" in claude.sent[0].headers["anthropic-beta"]
-    # These are rejected by current models.
-    assert not {"temperature", "top_p", "thinking", "tool_choice"} & set(sent)
-
-
-async def test_claude_refusal_is_an_error_not_a_summary(claude):
-    claude.answers = [(200, message("", stop="refusal"))]
-    with pytest.raises(LLMError) as e:
-        await claude.ask("summary", "sys", "user", Answer)
-    assert "refusal" in e.value.detail
-    assert len(claude.sent) == 1
-
-
-async def test_claude_answer_after_a_fallback_is_read_from_the_last_text(claude):
-    body = message('{"value": 5}') | {"model": "claude-opus-4-8"}
-    hop = {
-        "type": "fallback",
-        "from": {"model": "claude-opus-5-6"},
-        "to": {"model": "claude-opus-4-8"},
-        "trigger": {"type": "refusal", "category": "cyber"},
-    }
-    body["content"] = [{"type": "text", "text": '{"val'}, hop, *body["content"]]
-    claude.answers = [(200, body)]
-    first = {
-        "type": "message",
-        "model": "claude-opus-5-6",
-        "input_tokens": 90,
-        "output_tokens": 7,
-        "cache_creation_input_tokens": 0,
-        "cache_read_input_tokens": 0,
-    }
-    last = first | {"type": "fallback_message", "model": "claude-opus-4-8", "output_tokens": 40}
-    body["usage"]["iterations"] = [first, last]
-    claude.answers = [(200, body)]
-    reply = await claude.ask("summary", "sys", "user", Answer)
-    assert (reply.data.value, reply.model) == (5, "claude-opus-4-8")
-    assert (reply.usage.input, reply.usage.output) == (180, 47)  # both attempts are billed
-
-
-async def test_claude_answer_that_breaks_the_schema_is_asked_again(claude):
-    claude.answers = [
-        (200, message('{"value": ', stop="schema_enforcement_failed")),
-        (200, message('{"value": 4}')),
-    ]
-    assert (await claude.ask("summary", "sys", "user", Answer)).data.value == 4
-
-
-async def test_claude_does_not_wait_for_hours(claude, monkeypatch):
-    monkeypatch.setattr("zubda.llm.claude.PATIENCE", 0.05)
-    full = {"type": "error", "error": {"type": "rate_limit_error", "message": "later"}}
-    claude.answers = [(429, full, {"retry-after": "7200"})]
-    claude._client = claude._client.with_options(max_retries=2)
-    with pytest.raises(LLMError) as e:
-        await claude.ask("summary", "sys", "user", Answer)
-    assert e.value.detail == "Claude took too long"
-    assert len(claude.sent) == 1
-
-
-OWN_LIMIT = (
-    "You have reached your specified API usage limits. You will regain access on 2027-01-01."
-)
-
-
-@pytest.mark.parametrize(
-    ("status", "says", "code"),
-    [
-        (400, "messages: field required", "UPSTREAM"),
-        (400, OWN_LIMIT, "QUOTA"),
-        (401, "no", "AUTH"),
-        (429, "no", "QUOTA"),
-        (529, "no", "UPSTREAM"),
-    ],
-)
-async def test_claude_errors(claude, status, says, code):
-    claude.answers = [(status, {"type": "error", "error": {"type": "x", "message": says}})]
-    with pytest.raises(LLMError) as e:
-        await claude.ask("summary", "sys", "user", Answer)
-    assert e.value.code == code

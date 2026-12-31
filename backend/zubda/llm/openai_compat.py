@@ -1,7 +1,8 @@
-"""Any other model behind the common ``/chat/completions`` shape.
+"""AI models behind the common ``/chat/completions`` interface.
 
-Covers Gemini and Groq (both have free tiers), OpenRouter, and local servers such as
-Ollama or llama.cpp. Plain HTTP on purpose: one small request does not need another SDK.
+Our own server comes first: llama.cpp or Ollama on a laptop, vLLM on a graphics card. Gemini and
+Groq, which both have free tiers, take over when it fails or isn't there. Plain HTTP on purpose:
+one small request does not need an SDK.
 """
 
 from __future__ import annotations
@@ -58,49 +59,45 @@ PRESETS = {
 }
 
 
-class OpenAICompatible(LLM):
-    id = "openai"
+def own(s: Settings) -> Server:
+    """The model we run ourselves. This much text fits into 8,192 tokens with the instructions
+    and the answer, even in Arabic at 2.4 characters each. A small model can ramble without end,
+    and loses track of a long text: given 12 minutes at once, it took every point from the
+    first two."""
+    return Server(
+        "Own model",
+        (s.openai_base_url or "").rstrip("/"),
+        s.openai_model or "",
+        context=4_500 if s.openai_small else 14_000,
+        parallel=s.openai_parallel,
+        timeout=1800,
+        longest=6000,
+        show_schema=True,
+        into=("en",) if s.openai_small else ("en", "ar"),
+    )
 
-    def __init__(self, settings: Settings, http: httpx.AsyncClient):
+
+class OpenAICompatible(LLM):
+    def __init__(self, settings: Settings, http: httpx.AsyncClient, name: str = "own"):
         super().__init__(settings)
+        self.id = name
         self._http = http
         self._json_schema = True
-        self._server, self._key = self._choose()
+        self._server = PRESETS.get(name) or own(settings)
+        self._key = settings.key(name if name in PRESETS else "openai")
         self.label = self._server.label
         self.parallel = self._server.parallel
         self.into = self._server.into
 
-    def _choose(self) -> tuple[Server, str]:
-        s = self.settings
-        if s.openai_base_url:
-            # A model on someone's laptop: a few words a second, one request at a time. This much
-            # text fits into 8,192 tokens with the instructions and the answer, even in Arabic at
-            # 2.4 characters each. A small model can ramble without end, and loses track of a
-            # long text: given 12 minutes at once, it took every point from the first two.
-            custom = Server(
-                "Custom model",
-                s.openai_base_url.rstrip("/"),
-                s.openai_model or "",
-                context=4_500 if s.openai_small else 14_000,
-                parallel=1,
-                timeout=1800,
-                longest=6000,
-                show_schema=True,
-                into=("en",) if s.openai_small else ("en", "ar"),
-            )
-            return custom, s.key("openai") or "none"
-        for name, server in PRESETS.items():
-            if s.has(name):
-                return server, s.key(name)
-        return Server("OpenAI-compatible model", "", "", 0, 1), ""
-
     def ready(self) -> str | None:
+        if self.id in PRESETS:
+            return None if self._key else "no API key"
         if not self._server.url:
-            return "no API key"
-        return None if self.model("summary") else "ZUBDA_OPENAI_MODEL is not set"
+            return "ZUBDA_OPENAI_BASE_URL is not set"
+        return None if self._server.model else "ZUBDA_OPENAI_MODEL is not set"
 
     def model(self, task: Task) -> str:
-        return self.settings.openai_model or self._server.model
+        return self._server.model
 
     @property
     def context_chars(self) -> int:
@@ -170,7 +167,7 @@ class OpenAICompatible(LLM):
                 f"{self._server.url}/chat/completions",
                 patience=PATIENCE,
                 json=body,
-                headers={"Authorization": f"Bearer {self._key}"},
+                headers={"Authorization": f"Bearer {self._key or 'none'}"},
                 timeout=self._server.timeout,
             )
         except httpx.HTTPError as e:

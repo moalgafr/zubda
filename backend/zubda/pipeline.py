@@ -279,8 +279,6 @@ class Pipeline:
             seconds=video.duration or passages[-1].end,
             speech=transcript.origin == "speech_recognition",
             translate=translated.status != "not_needed" and not human,
-            summary_model=self.settings.claude_summary_model,
-            translate_model=self.settings.claude_translate_model,
         )
         return Result(
             video=video,

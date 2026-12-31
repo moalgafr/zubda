@@ -141,7 +141,7 @@ class Run(BaseModel):
     attempts: list[Attempt] = Field(default_factory=list)
     timings: Timings = Field(default_factory=Timings)
     costs: list[CostItem] = Field(default_factory=list)
-    #: What the same work would list at with the hosted providers we recommend.
+    #: What the same work would cost with paid services.
     estimate_usd: float = 0.0
     transcript_cached: bool = False
 

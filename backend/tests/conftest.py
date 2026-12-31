@@ -106,7 +106,7 @@ class FakeLLM(LLM):
         return self.down
 
     def model(self, task):
-        return "claude-opus-5-6"
+        return "gemini-3.5-flash-lite"
 
     async def ask(self, task, system, user, schema):
         self.asked.append((task, user))
@@ -114,7 +114,7 @@ class FakeLLM(LLM):
         data = self.answer(task, user, schema)
         if isinstance(data, LLMError):
             raise data
-        return Reply(schema.model_validate(data), Usage(1000, 200), "claude-opus-5-6")
+        return Reply(schema.model_validate(data), Usage(1000, 200), "gemini-3.5-flash-lite")
 
 
 @pytest.fixture
@@ -159,7 +159,5 @@ def no_network(request, monkeypatch):
 @pytest.fixture(autouse=True)
 def no_real_keys(monkeypatch):
     """The developer's own keys must never leak into a test run."""
-    for name in ("ANTHROPIC", "GROQ", "GEMINI", "GOOGLE", "COHERE", "CO", "SUPADATA"):
+    for name in ("GROQ", "GEMINI", "GOOGLE", "COHERE", "CO", "SUPADATA"):
         monkeypatch.delenv(f"{name}_API_KEY", raising=False)
-    monkeypatch.delenv("ANTHROPIC_AUTH_TOKEN", raising=False)
-    monkeypatch.delenv("ANTHROPIC_BASE_URL", raising=False)

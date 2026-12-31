@@ -198,7 +198,7 @@ def test_downloads(serve):
     page = c.get(f"{base}&format=md").text
     assert "&t=12s" in page
     assert "\n  > at least six hours of sun\n" in page  # the words behind a point
-    assert "| language model claude-opus-5-6 |" in page
+    assert "| language model gemini-3.5-flash-lite |" in page
     r.run.timings.total_ms = 630_220
     assert "| 10 min 30 s |" in export(r, "md")
     assert c.get(f"{base}&format=txt").text.startswith("[0:00] ")

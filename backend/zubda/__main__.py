@@ -147,7 +147,7 @@ def _show(r: Result) -> None:
             f"Time          {t.total_ms / 1000:.1f}s (transcript {t.transcript_ms / 1000:.1f}s, "
             f"translation {t.translation_ms / 1000:.1f}s, summary {t.summary_ms / 1000:.1f}s)"
         )
-    print(f"Cost          ${r.run.cost_usd:.4f} (hosted equivalent ${r.run.estimate_usd:.4f})")
+    print(f"Cost          ${r.run.cost_usd:.4f} (with paid services ${r.run.estimate_usd:.4f})")
 
 
 async def _doctor() -> int:
@@ -164,7 +164,7 @@ async def _doctor() -> int:
         until = pipe.breakers.open_until(*source.upstreams)
         state = why or ("paused after being refused" if until else "ready")
         print(f"  {'-' if why else '+'} {source.label:<30} {state}")
-    print("Language engines, in order")
+    print("AI models, in order")
     for e in pipe.engines:
         why = e.ready()
         print(f"  {'-' if why else '+'} {e.label:<30} {why or e.model('summary')}")

@@ -185,7 +185,7 @@ def create_app(settings: Settings | None = None, pipe: Pipeline | None = None) -
 
     @app.get("/api/system")
     async def system(request: Request):
-        """Routes in order with their health, language engines, and local model status."""
+        """Routes in order with their health, AI models, and the models on this computer."""
         pipe: Pipeline = request.app.state.pipeline
         sources = all_sources()
 

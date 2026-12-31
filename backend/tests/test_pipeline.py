@@ -169,7 +169,7 @@ async def test_a_model_with_clumsy_arabic_leaves_the_wording_to_the_translator(b
     assert [task for task, _ in pipe.engines[0].asked] == ["summary"]
     assert asked == [("en", "ar", 9)], "from English, whatever the video is in"
     assert r.summary.paragraph.startswith("جملة عربية")
-    assert r.summary.engine == f"claude-opus-5-6 + {offline_mt.NAME}"
+    assert r.summary.engine == f"gemini-3.5-flash-lite + {offline_mt.NAME}"
 
 
 async def test_private_video_fails_clearly_and_is_remembered(build):

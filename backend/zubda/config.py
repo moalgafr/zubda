@@ -29,7 +29,6 @@ class Settings(BaseSettings):
     gemini_api_key: SecretStr | None = Field(
         None, validation_alias=AliasChoices("GEMINI_API_KEY", "GOOGLE_API_KEY")
     )
-    anthropic_api_key: SecretStr | None = Field(None, validation_alias="ANTHROPIC_API_KEY")
 
     # --- Transcript routes, tried left to right. ---
     routes: str = "captions,ytdlp,supadata,cohere,groq,gemini,local"
@@ -42,18 +41,20 @@ class Settings(BaseSettings):
     arabic_auto_captions: str = Field("accept", pattern="^(accept|escalate)$")
 
     # --- Models. One setting per job so cost and quality can be tuned separately. ---
-    llm_order: str = "claude,openai,offline"
-    claude_summary_model: str = "claude-opus-5-6"
-    claude_translate_model: str = "claude-opus-5-6"
+    #: Who writes and translates, tried left to right: our own AI model, two hosted ones, and
+    #: the offline method, which always works.
+    llm_order: str = "own,gemini,groq,offline"
     cohere_asr_model: str = "cohere-transcribe-2.0"
     groq_asr_model: str = "whisper-large-v3-turbo"
     gemini_model: str = "gemini-3.5-flash-lite"
     whisper_model: str = "base"
-    #: Any OpenAI-compatible chat endpoint (Groq, Gemini, OpenRouter, Ollama, llama.cpp...).
-    #: Left empty, a Groq or Gemini key is used automatically if there is one.
+    #: Our own AI model, behind any server that speaks the OpenAI chat format: llama.cpp or
+    #: Ollama on a laptop, vLLM on a graphics card.
     openai_base_url: str | None = None
     openai_api_key: SecretStr | None = None
     openai_model: str | None = None
+    #: How many requests that server answers at once: one on a laptop, many on a graphics card.
+    openai_parallel: int = Field(1, ge=1)
     #: For a model of a few billion parameters: it gets the text in short parts, and turning
     #: English into Arabic is left to the offline translator (docs/TEST_RESULTS.md).
     openai_small: bool = False

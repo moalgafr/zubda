@@ -3,6 +3,7 @@
 import pytest
 from zubda.costs import (
     AUDIO,
+    PAID_MODEL,
     SUPADATA_CREDIT,
     Usage,
     audio_cost,
@@ -11,23 +12,15 @@ from zubda.costs import (
     token_cost,
 )
 
-OPUS = "claude-opus-5-6"
-
 
 def estimate(text="word " * 1500, **changes):
-    asked = {
-        "seconds": 600,
-        "speech": False,
-        "translate": False,
-        "summary_model": OPUS,
-        "translate_model": OPUS,
-    }
+    asked = {"seconds": 600, "speech": False, "translate": False}
     return hosted_estimate(text, **(asked | changes))
 
 
 def test_tokens_are_billed_at_list_price():
-    item = token_cost("summary", "Claude", OPUS, Usage(1_000_000, 100_000, 500_000))
-    assert item.usd == pytest.approx(4 + 2 + 0.10)
+    item = token_cost("summary", "Gemini", PAID_MODEL, Usage(1_000_000, 100_000, 500_000))
+    assert item.usd == pytest.approx(0.30 + 0.25 + 0.015)
     assert item.usage == "1,500,000 in / 100,000 out tokens"
 
 
@@ -51,4 +44,4 @@ def test_the_hosted_estimate_adds_up_step_by_step():
     captions, speech = estimate(), estimate(speech=True)
     assert captions > SUPADATA_CREDIT
     assert speech - captions == pytest.approx(0.09 / 6 - SUPADATA_CREDIT, abs=1e-4)
-    assert estimate(translate=True) > 2 * captions
+    assert estimate(translate=True) > captions
